@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">NuonStudio</title>
+  <defs>
+    <linearGradient id="slate" x1="15%" y1="15%" x2="85%" y2="95%">
+      <stop stop-color="#C2CDD9"/>
+      <stop offset=".5" stop-color="#8799AE"/>
+      <stop offset="1" stop-color="#5E7186"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop stop-color="#38BDF8"/>
+      <stop offset=".5" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0369A1"/>
+    </linearGradient>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.25"/>
+      <feOffset dy="1.03"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <g transform="translate(3.84 3.84) scale(0.88)">
+      <path fill="url(#slate)" d="M 9.50 54.00 Q 5.29 54.00 6.17 49.88 L 13.40 16.19 Q 14.39 11.58 17.18 15.38 L 42.63 50.19 Q 45.41 54.00 40.69 54.00 L 38.45 54.00 Q 33.73 54.00 30.95 50.19 L 21.36 37.08 Q 19.51 34.54 18.85 37.61 L 16.21 49.88 Q 15.33 54.00 11.11 54.00 Z"/>
+      <path fill="url(#sky)" d="M 54.50 10.00 Q 58.71 10.00 57.83 14.12 L 50.60 47.81 Q 49.61 52.42 46.82 48.62 L 21.37 13.81 Q 18.59 10.00 23.31 10.00 L 25.55 10.00 Q 30.27 10.00 33.05 13.81 L 42.64 26.92 Q 44.49 29.46 45.15 26.39 L 47.79 14.12 Q 48.67 10.00 52.89 10.00 Z"/>
+    </g>
+  </g>
+</svg>
