@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuonStudio — Independent Software Studio</title>
+  <meta name="description" content="Independent software studio crafting beyond-native desktop software on Nuon, our in-house rendering engine — minimal memory, ultra-low power, zero WebView." />
+  <link rel="icon" type="image/svg+xml" href="./assets/nuonstudio.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --bg-glow: rgba(14, 165, 233, 0.11);
+      --surface: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --text: #0f172a;
+      --strong: #020617;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(2, 132, 199, 0.09);
+      --btn-hover: rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="dark"] {
+      --bg: #0c1018;
+      --bg-glow: rgba(56, 189, 248, 0.13);
+      --surface: #131926;
+      --border: rgba(255, 255, 255, 0.09);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.22);
+      --text: #e2e8f0;
+      --strong: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-fg: #06131f;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --btn-hover: rgba(255, 255, 255, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(ellipse 75% 45% at 78% -5%, var(--bg-glow), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 24px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; text-decoration: none; color: var(--strong); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .nav a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
+    .nav a:hover { color: var(--strong); }
+    .ext { font-size: 0.85em; opacity: 0.65; }
+    .ctrl-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      height: 30px; padding: 0 11px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .ctrl-btn:hover { background: var(--btn-hover); }
+    .icon-btn { width: 30px; padding: 0; }
+    .hero { margin-bottom: 52px; }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.16; letter-spacing: -0.03em; margin-bottom: 18px; color: var(--strong); }
+    .lead { font-size: 17px; color: var(--muted); max-width: 720px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 36px 0 56px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+    .stat strong { display: block; font-size: 24px; color: var(--strong); letter-spacing: -0.02em; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .section-title { font-size: 20px; margin-bottom: 18px; letter-spacing: -0.01em; color: var(--strong); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+    }
+    .card-head { display: flex; align-items: center; gap: 12px; }
+    .card-head img { width: 42px; height: 42px; border-radius: 10px; }
+    .card h3 { font-size: 19px; color: var(--strong); }
+    .tag { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; margin-left: auto; }
+    .card p { font-size: 14px; color: var(--muted); flex: 1; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 9px 16px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); color: var(--text);
+    }
+    .btn:hover { background: var(--btn-hover); }
+    .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+    .btn.primary:hover { filter: brightness(1.06); background: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding-top: 24px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--strong); }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: block; }
+    body.zh span[data-lang="zh"], body.zh a[data-lang="zh"] { display: inline; }
+    .sun-icon { display: none; }
+    html[data-theme="dark"] .sun-icon { display: block; }
+    html[data-theme="dark"] .moon-icon { display: none; }
+  </style>
+  <script>
+    (function () {
+      let saved = null;
+      try { saved = localStorage.getItem("nuonstudio_theme"); } catch {}
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./assets/nuonstudio.svg" alt="NuonStudio" />
+        <span>NuonStudio</span>
+      </a>
+      <nav class="nav">
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="mailto:nuonstudio.dev@gmail.com">
+          <span data-lang="en">Contact</span><span data-lang="zh">联系我们</span>
+        </a>
+        <button class="ctrl-btn icon-btn" id="toggleTheme" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="toggleLang" type="button">中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 data-lang="en">Beyond-native software,<br />built on our own engine.</h1>
+      <h1 data-lang="zh">独立软件工作室，<br />以纯自研引擎打造超越原生的软件。</h1>
+      <p class="lead" data-lang="en">
+        NuonStudio builds a suite of desktop applications on Nuon, our in-house rendering engine. Engineered to scale from kilobyte-footprint embedded microcontrollers to full-featured desktop software, Nuon pairs fast GPU rendering with minimal memory usage and ultra-low power consumption — outperforming Electron, Tauri, Qt, and native toolkits like SwiftUI and AppKit.
+      </p>
+      <p class="lead" data-lang="zh">
+        NuonStudio 基于纯自研渲染引擎 Nuon 打造一系列桌面软件。Nuon 从底层渲染管线与内存模型出发，可从数十 KB 级嵌入式 MCU 平滑扩展至全功能桌面端，兼顾极速 GPU 渲染效率、极低内存占用与极致节能表现，在流畅度与资源克制上全面超越 Electron、Tauri、Qt 及原生 SwiftUI / AppKit 等界面框架。
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><strong>~26 KB</strong><span data-lang="en">Minimal embedded core</span><span data-lang="zh">嵌入式最小内核</span></div>
+      <div class="stat"><strong>&lt; 300 KB</strong><span data-lang="en">UI framework memory</span><span data-lang="zh">UI 框架内存占用</span></div>
+      <div class="stat"><strong>&lt; 1 ms</strong><span data-lang="en">HiDPI frame redraw</span><span data-lang="zh">高分屏重绘耗时</span></div>
+      <div class="stat"><strong>0% CPU</strong><span data-lang="en">Event-driven, zero idle wakeups</span><span data-lang="zh">事件驱动，空闲零唤醒</span></div>
+    </section>
+
+    <h2 class="section-title" data-lang="en">Products &amp; Technology</h2>
+    <h2 class="section-title" data-lang="zh">产品与技术</h2>
+
+    <section class="cards">
+      <article class="card">
+        <div class="card-head">
+          <img src="./assets/nuonstudio.svg" alt="Nuon Engine" />
+          <h3><span data-lang="en">Nuon Engine</span><span data-lang="zh">Nuon 引擎</span></h3>
+          <span class="tag"><span data-lang="en">In-House · Scalable</span><span data-lang="zh">纯自研 · 可扩展</span></span>
+        </div>
+        <p data-lang="en">
+          Scalable, in-house 2D rendering engine built in Rust — spanning ~26 KB embedded MCUs to Apple Metal and cross-platform desktop applications with minimal memory, ultra-low power, and sub-millisecond redraw.
+        </p>
+        <p data-lang="zh">
+          基于 Rust 构建的纯自研可扩展 2D 渲染引擎，支持从数十 KB 级嵌入式 MCU（最小内核约 26 KB）一路扩展至 Apple Metal 与跨平台桌面应用，主打极低内存、极致节能与亚毫秒级渲染效率。
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="mailto:nuonstudio.dev@gmail.com">
+            <span data-lang="en">Licensing Inquiries</span><span data-lang="zh">商业授权咨询</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="./assets/gitui.svg" alt="GitUI" />
+          <h3>GitUI</h3>
+          <span class="tag"><span data-lang="en">Flagship · Ultra-Light</span><span data-lang="zh">旗舰软件 · 超小体积</span></span>
+        </div>
+        <p data-lang="en">
+          Our flagship Git desktop client powered by Nuon — remarkably small installer, instant startup, and millisecond-level responsiveness even on massive repositories. Covers full Git workflows plus SSH remote workspaces, an integrated terminal, native Markdown &amp; rich media review, and more.
+        </p>
+        <p data-lang="zh">
+          首款基于 Nuon 打造的旗舰 Git 桌面客户端——极小安装包、瞬启零卡顿，面对超大仓库依然毫秒级响应；覆盖完整 Git 工作流，并内置 SSH 远程工作区、集成终端与原生 Markdown / 富媒体审阅等进阶能力。
+        </p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://github.com/NuonStudio/GitUI/releases" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Releases</span><span data-lang="zh">下载版本</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn" href="https://github.com/NuonStudio/GitUI" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Learn More</span><span data-lang="zh">查看详情</span> <span class="ext" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>© 2026 NuonStudio</span>
+      <div>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true">↗</span></a> ·
+        <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const langBtn = document.getElementById("toggleLang");
+    function applyLang(zh) {
+      document.body.classList.toggle("zh", zh);
+      document.documentElement.lang = zh ? "zh-CN" : "en";
+      document.title = zh
+        ? "NuonStudio — 独立软件工作室"
+        : "NuonStudio — Independent Software Studio";
+      langBtn.textContent = zh ? "EN" : "中文";
+    }
+    const savedLang = (() => { try { return localStorage.getItem("nuonstudio_lang"); } catch { return null; } })();
+    const initZh = savedLang ? savedLang === "zh" : (navigator.language || "").toLowerCase().startsWith("zh");
+    applyLang(initZh);
+    langBtn.addEventListener("click", () => {
+      const zh = !document.body.classList.contains("zh");
+      applyLang(zh);
+      try { localStorage.setItem("nuonstudio_lang", zh ? "zh" : "en"); } catch {}
+    });
+
+    const themeBtn = document.getElementById("toggleTheme");
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("nuonstudio_theme", next); } catch {}
+    });
+  </script>
+</body>
+</html>

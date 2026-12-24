@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="nuon-bg" cx="72%" cy="20%" r="88%">
+      <stop offset="0%" stop-color="#132236"/>
+      <stop offset="55%" stop-color="#0A0F18"/>
+      <stop offset="100%" stop-color="#06080D"/>
+    </radialGradient>
+    <linearGradient id="nuon-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="nuon-slate" x1="15%" y1="15%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#8A99AE"/>
+    </linearGradient>
+    <linearGradient id="nuon-cyan" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#nuon-bg)" stroke="url(#nuon-border)" stroke-width="9.6"/>
+  <path d="M 121.04 388.00 Q 95.68 388.00 101.04 363.28 L 144.40 161.12 Q 150.40 133.44 167.04 156.32 L 319.76 365.20 Q 336.48 388.00 308.16 388.00 L 294.72 388.00 Q 266.40 388.00 249.68 365.20 L 192.16 286.48 Q 181.04 271.28 177.04 289.68 L 161.28 363.28 Q 156.00 388.00 130.64 388.00 Z" fill="url(#nuon-slate)"/>
+  <path d="M 390.96 124.00 Q 416.32 124.00 410.96 148.72 L 367.60 350.88 Q 361.60 378.56 344.96 355.68 L 192.24 146.80 Q 175.52 124.00 203.84 124.00 L 217.28 124.00 Q 245.60 124.00 262.32 146.80 L 319.84 225.52 Q 330.96 240.72 334.96 222.32 L 350.72 148.72 Q 356.00 124.00 381.36 124.00 Z" fill="url(#nuon-cyan)"/>
+</svg>
