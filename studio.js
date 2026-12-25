@@ -15,6 +15,7 @@ function updateLabels() {
   themeButton.setAttribute('aria-label', zh
     ? (dark ? '切换到浅色模式' : '切换到深色模式')
     : (dark ? 'Use light mode' : 'Use dark mode'));
+  if (commits.length) showDiff();
   menu.setAttribute('aria-label', zh ? '导航菜单' : 'Menu');
   document.title = zh ? title.dataset.titleZh : englishTitle;
   document.querySelector('meta[name="description"]').content =
@@ -32,7 +33,6 @@ themeButton.addEventListener('click', () => {
   save('theme', root.dataset.theme);
   updateLabels();
 });
-updateLabels();
 
 function setMenu(open) {
   nav.classList.toggle('open', open);
@@ -56,20 +56,29 @@ if (location.protocol === 'file:') {
   });
 }
 
-// Sample diffs for the interactive commit history.
-const examples = [
-  ['app', 'let theme = Theme::default();', 'let theme = Theme::dark();'],
-  ['theme', 'let accent = Color::BLUE;', 'let accent = Color::CYAN;'],
-  ['layout', 'let line_height = 18;', 'let line_height = 20;'],
-  ['text', 'let font = Font::SERIF;', 'let font = Font::SYSTEM;']
-];
+// Sample document and code changes for the interactive commit history.
 const commits = document.querySelectorAll('.history button');
+const examples = [
+  { file: 'review.md', en: ['Authors should sign off.', 'Authors must sign off.'], zh: ['建议由作者签字。', '必须由作者签字。'] },
+  { file: 'review.md', en: ['One reviewer', 'Two reviewers'], zh: ['一人审阅', '两人审阅'] },
+  { file: 'src/layout.rs', en: ['let line_height = 18;', 'let line_height = 20;'] },
+  { file: 'src/text.rs', en: ['let font = Font::SERIF;', 'let font = Font::SYSTEM;'] }
+];
+let selected = 0;
+
+function showDiff() {
+  const sample = examples[selected];
+  const [before, after] = root.lang === 'zh-CN' && sample.zh ? sample.zh : sample.en;
+  document.querySelector('.diff code').textContent = sample.file;
+  document.querySelector('.remove').textContent = '−  ' + before;
+  document.querySelector('.add').textContent = '+  ' + after;
+}
+
 commits.forEach((button, index) => {
   button.addEventListener('click', () => {
-    const [file, before, after] = examples[index];
+    selected = index;
     commits.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelector('.diff code').textContent = 'src/' + file + '.rs';
-    document.querySelector('.remove').textContent = '−  ' + before;
-    document.querySelector('.add').textContent = '+  ' + after;
+    showDiff();
   });
 });
+updateLabels();
