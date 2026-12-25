@@ -8,7 +8,9 @@
   <link rel="icon" href="../assets/gitui.svg" type="image/svg+xml">
   <script src="../preferences.js"></script>
   <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="../gitui/demo.css">
   <script src="../studio.js" defer></script>
+  <script src="../gitui/demo.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,22 +38,23 @@
     </div>
   </header>
   <main>
-    <section class="wrap product-hero">
+    <section class="wrap git-hero">
       <div class="copy">
-        <div class="product-name">GitUI <span>for Mac</span></div>
-        <h1 data-en>Every frame counts.<br><span>So does every watt.</span></h1>
+        <div class="product-name"><img src="../assets/gitui.svg" width="42" height="42" alt="">GitUI <span>for Mac</span></div>
+        <h1 data-en>Every frame counts. <br><span>So does every watt.</span></h1>
         <h1 data-zh>每一帧，都要快。<br><span>每一瓦，都要省。</span></h1>
-        <p data-en>AI can rewrite a proposal in minutes. A single word can change its meaning. GitUI helps you find exactly what changed in your documents, designs and code, and when.</p>
-        <p data-zh>AI 可以在几分钟内改写一份方案。改变原意的，可能只有两个字。用 GitUI 追溯文档、设计稿和代码的版本历史，找到关键的那次修改。</p>
+        <p data-en>Trace years of changes to your documents, designs and code, down to a single digit.</p>
+        <p data-zh>翻看文档、设计稿和代码的版本历史，连一个数字的改动也能看清。</p>
         <div class="actions">
           <a href="#performance" class="primary"><span data-en>Performance</span><span data-zh>了解性能</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="#pro"><span data-en>Explore Pro</span><span data-zh>探索专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
-      <div class="git-art" aria-hidden="true">
-        <img src="../assets/gitui.svg" width="320" height="320" alt="">
-      </div>
+      <figure class="stage workspace">
+        <figcaption><span data-en>Select a commit to see what changed.</span><span data-zh>选择一条提交，查看改动。</span></figcaption>
+      </figure>
     </section>
+
     <section class="wrap story" id="performance">
       <div class="intro">
         <h2 data-en>Years of history.<br>One smooth scroll.</h2>
@@ -68,6 +71,18 @@
       </div>
     </section>
 
+    <section class="wrap story review" id="review">
+      <div class="intro">
+        <h2 data-en>AI changed a thousand lines.<br><span>One might matter most.</span></h2>
+        <h2 data-zh>AI 改了上千行。<br>你在意的，<span>可能只有一行。</span></h2>
+        <p data-en>One extra zero takes a forecast from 10,000 users to 100,000. Select a commit in GitUI to see exactly when that number changed and who changed it.</p>
+        <p data-zh>多了一个零，预计用户数就从一万变成了十万。沿着提交记录回看，谁在什么时候改了这个数字，一目了然。</p>
+      </div>
+      <figure class="stage closeup">
+        <figcaption><span data-en>Try selecting another commit to compare revisions.</span><span data-zh>试着选择另一条提交，对比前后的变化。</span></figcaption>
+      </figure>
+    </section>
+
     <section class="wrap story" id="pro">
       <div class="intro">
         <h2 data-en>See a typo?<br>Fix it right there.</h2>
@@ -77,7 +92,7 @@
       </div>
       <figure class="readme-demo">
         <div class="window">
-          <div class="titlebar"><i></i>README.md</div>
+          <div class="filebar">README.md</div>
           <div class="diff">
             <pre class="remove">−  # Studio</pre>
             <label class="add">+  # <input id="heading" value="NuonStudio" aria-label="README.md" maxlength="22" spellcheck="false"></label>
