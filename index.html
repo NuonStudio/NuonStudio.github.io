@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-title-zh="NuonStudio — 原生桌面应用">NuonStudio — Native desktop apps</title>
-  <meta name="description" content="NuonStudio is an independent software studio building lightweight native desktop apps with Nuon, our own rendering engine written in Rust.">
+  <title data-title-zh="NuonStudio — 嵌入式图形与原生桌面应用">NuonStudio — Embedded graphics and native desktop apps</title>
+  <meta name="description" content="NuonStudio builds Nuon, a cross-platform 2D rendering engine for embedded devices and desktop apps, and GitUI for Mac.">
   <link rel="icon" href="./assets/nuonstudio.svg" type="image/svg+xml">
   <script src="./preferences.js"></script>
   <link rel="stylesheet" href="./studio.css">
@@ -20,9 +20,9 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="./assets/nuonstudio.svg" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
-        <a href="./gitui/">GitUI</a>
         <a href="./nuon/">Nuon <span data-en>Engine</span><span data-zh>引擎</span></a>
-        <a href="mailto:nuonstudio.dev@gmail.com"><span data-en>Contact</span><span data-zh>联系我们</span></a>
+        <a href="./gitui/">GitUI</a>
+        <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Licensing</span><span data-zh>商业咨询</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </nav>
       <div class="tools">
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -40,49 +40,41 @@
       <div class="copy">
         <h1 data-en>Native apps.<br><span>Light by design.</span></h1>
         <h1 data-zh>轻快的体验，<br><span>从底层开始。</span></h1>
-        <p data-en>NuonStudio is an independent studio building desktop apps with Nuon, our own rendering engine written in Rust.</p>
-        <p data-zh>NuonStudio 是一家独立软件工作室。<span>我们用自研渲染引擎 Nuon 打造原生桌面应用。</span></p>
+        <p data-en>We’re an independent software studio building Nuon, a rendering engine for embedded devices and native desktop apps.</p>
+        <p data-zh>NuonStudio 是一家独立软件工作室。<span>从嵌入式设备到桌面应用，轻快源自 Nuon。</span></p>
         <div class="actions">
-          <a class="primary" href="#gitui"><span data-en>Explore GitUI</span><span data-zh>探索 GitUI</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#nuon"><span data-en>Nuon Engine</span><span data-zh>了解 Nuon 引擎</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a class="primary" href="#nuon"><span data-en>Nuon Engine</span><span data-zh>探索 Nuon 引擎</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#gitui"><span data-en>Explore GitUI</span><span data-zh>了解 GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
       <div class="art" aria-hidden="true"></div>
     </section>
 
-    <section class="wrap" id="gitui" aria-labelledby="gitui-title">
-      <div class="metrics">
-        <dl>
-          <div>
-            <dt><span data-en>GitUI binary for macOS</span><span data-zh>GitUI 二进制体积</span></dt>
-            <dd><small>≈</small>13 <span>MB</span></dd>
-          </div>
-          <div>
-            <dt><span data-en>5,000-commit graph layout</span><span data-zh>5,000 条提交的布局耗时</span></dt>
-            <dd><small>≈</small>1.2 <span>ms</span></dd>
-          </div>
-          <div>
-            <dt><span data-en>Partial redraw at 2×</span><span data-zh>Retina 局部重绘耗时</span></dt>
-            <dd><small>&lt;</small>1 <span>ms</span></dd>
-          </div>
-          <div>
-            <dt><span data-en>CPU usage at idle</span><span data-zh>空闲时 CPU 占用</span></dt>
-            <dd>0<span>%</span></dd>
-          </div>
-        </dl>
-        <details>
-          <summary><span data-en>GitUI test conditions</span><span data-zh>GitUI 测试条件</span><svg aria-hidden="true"><use href="#forward"/></svg></summary>
-          <p data-en>Measured on macOS with Apple Silicon at 2560 × 1600 (Retina 2×). Size refers to the arm64 release binary. Redraw time covers the changed region when switching commits. GitUI uses no timers to refresh an idle window.</p>
-          <p data-zh>测试环境为 Apple Silicon Mac，分辨率为 2560 × 1600（Retina 2×）。体积指 arm64 发行版二进制文件大小。重绘耗时仅统计切换提交时界面变化的区域。窗口空闲时，GitUI 不使用定时器刷新界面。</p>
-        </details>
+    <section id="nuon" class="wrap feature">
+      <div class="intro">
+        <h2>Nuon <span data-en>Engine</span><span data-zh>引擎</span></h2>
+        <h3 data-en>One design. Every pixel in place.</h3>
+        <h3 data-zh>跨越平台，精确到每个像素。</h3>
+        <p data-en>We put 20 years of rendering experience into Nuon. From smartwatches to in-car displays, our cross-platform 2D engine keeps interfaces responsive on a tight power and memory budget.</p>
+        <p data-zh>Nuon 是一款凝聚了 20 年渲染经验的跨平台 2D 引擎，尤其适合对功耗和内存要求严苛的嵌入式产品。从智能手表到车载中控，轻触即应，滑动跟手。</p>
+        <div class="actions">
+          <a class="primary" href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Commercial licensing</span><span data-zh>咨询商业授权</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="./nuon/"><span data-en>Inside Nuon</span><span data-zh>了解引擎</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
       </div>
+      <div class="layers" aria-hidden="true">
+        <div class="stack"><i></i><i></i><i></i><i><img src="./assets/nuonstudio.svg" width="160" height="160" alt=""></i></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="gitui" aria-labelledby="gitui-title">
       <div class="feature">
         <div class="intro">
           <h2 id="gitui-title"><img src="./assets/gitui.svg" width="60" height="60" alt="">GitUI</h2>
-          <h3 data-en>Switch commits. Redraw in under a millisecond.</h3>
-          <h3 data-zh>切换提交，局部重绘不到一毫秒。</h3>
-          <p data-en>We built a native Git client for Mac in pure Rust, right down to the rendering engine. Fly through the commit graph and edit right in the diff. Pause to read and the UI stops waking the CPU.</p>
-          <p data-zh>从渲染引擎到 Git 客户端，全部用 Rust 自研。在数千条提交间流畅切换，发现问题，直接在差异视图里改。停下来读代码时，界面停止刷新，空闲 CPU 占用实测为 0%。</p>
+          <h3 data-en>Every frame counts. So does every watt.</h3>
+          <h3 data-zh>每一帧，都要快。每一瓦，都要省。</h3>
+          <p data-en>When did “should” become “must”? Trace changes to your documents, designs and code with GitUI for Mac. Scroll smoothly through years of history. When you stop to read, GitUI rests, too.</p>
+          <p data-zh>「建议」是什么时候变成「必须」的？用 GitUI 追溯文档、设计稿和代码的演进。快速翻过几年的改动，依然流畅跟手。停下来细读一行字，GitUI 也跟着安静下来。</p>
           <a class="link" href="./gitui/"><span data-en>Discover GitUI and GitUI Pro</span><span data-zh>了解 GitUI 和专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
         <figure>
@@ -97,33 +89,19 @@
                   <circle cx="49" cy="60" r="6" fill="#c399fc"/>
                 </g>
               </svg>
-              <button type="button" aria-pressed="true">Merge branch 'theme' <code>fe917c1</code></button>
-              <button type="button" aria-pressed="false">Update accent color <code>54c9af2</code></button>
-              <button type="button" aria-pressed="false">Adjust line height <code>c5b2f43</code></button>
-              <button type="button" aria-pressed="false">Set default font <code>88e71bd</code></button>
+              <button type="button" aria-pressed="true"><span data-en>Require sign-off</span><span data-zh>调整签字要求</span> <code>fe917c1</code></button>
+              <button type="button" aria-pressed="false"><span data-en>Revise review policy</span><span data-zh>修订审阅流程</span> <code>54c9af2</code></button>
+              <button type="button" aria-pressed="false"><span data-en>Adjust line height</span><span data-zh>调整行高</span> <code>c5b2f43</code></button>
+              <button type="button" aria-pressed="false"><span data-en>Set default font</span><span data-zh>设置默认字体</span> <code>88e71bd</code></button>
             </div>
             <div class="diff" aria-live="polite">
-              <code>src/app.rs</code>
-              <pre class="remove">−  let theme = Theme::default();</pre>
-              <pre class="add">+  let theme = Theme::dark();</pre>
+              <code>review.md</code>
+              <pre class="remove">−  Authors should sign off.</pre>
+              <pre class="add">+  Authors must sign off.</pre>
             </div>
           </div>
-          <figcaption><span data-en>Interactive example · Select a commit to see the diff.</span><span data-zh>交互示意 · 选择一条提交，查看代码差异。</span></figcaption>
+          <figcaption><span data-en>Interactive example · Select a commit to see the diff.</span><span data-zh>交互示意 · 选择一条提交，查看改动。</span></figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section id="nuon" class="wrap feature">
-      <div class="intro">
-        <h2>Nuon <span data-en>Engine</span><span data-zh>引擎</span></h2>
-        <h3 data-en>Always ready. Rarely busy.</h3>
-        <h3 data-zh>随时响应，无需时刻运转。</h3>
-        <p data-en>Nuon takes its name from ν (nu), the symbol for the neutrino, and “on.” Our Rust engine scales from an embedded core of about 26 KB to Metal on Mac. Every pixel is drawn locally, and only where something changed.</p>
-        <p data-zh>Nuon 的名字来自中微子的符号 ν（nu）和 on，寓意轻盈与随时响应。从约 26 KB 的嵌入式内核到 Mac 上的 Metal 加速渲染，Nuon 始终在本地绘制，只重绘发生变化的区域。</p>
-        <a class="link" href="./nuon/"><span data-en>Inside Nuon</span><span data-zh>探索 Nuon 的设计</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
-      </div>
-      <div class="layers" aria-hidden="true">
-        <div class="stack"><i></i><i></i><i></i><i><img src="./assets/nuonstudio.svg" width="160" height="160" alt=""></i></div>
       </div>
     </section>
   </main>

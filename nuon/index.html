@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-title-zh="Nuon — 纯本地 2D 渲染引擎">Nuon — Local 2D rendering</title>
-  <meta name="description" content="NuonStudio’s in-house 2D rendering engine for embedded and desktop interfaces, written in Rust.">
+  <title data-title-zh="Nuon — 嵌入式与跨平台 2D 渲染引擎">Nuon — 2D rendering for embedded devices and desktop apps</title>
+  <meta name="description" content="A lightweight Rust rendering engine for wearables, smart appliances, in-car displays, industrial instruments and desktop software.">
   <link rel="icon" href="../assets/nuonstudio.svg" type="image/svg+xml">
   <script src="../preferences.js"></script>
   <link rel="stylesheet" href="../studio.css">
@@ -20,8 +20,8 @@
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/nuonstudio.svg" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
-        <a href="../gitui/">GitUI</a>
         <a href="#top" aria-current="page">Nuon <span data-en>Engine</span><span data-zh>引擎</span></a>
+        <a href="../gitui/">GitUI</a>
         <a href="mailto:nuonstudio.dev@gmail.com"><span data-en>Contact</span><span data-zh>联系我们</span></a>
       </nav>
       <div class="tools">
@@ -41,11 +41,11 @@
         <div class="product-name">Nuon <span data-en>Engine</span><span data-zh>引擎</span></div>
         <h1 data-en>Light by nature.<br><span>Ready on demand.</span></h1>
         <h1 data-zh>轻如微粒，<br><span>随时响应。</span></h1>
-        <p data-en>Nuon is a 2D rendering engine built from scratch in Rust. It draws every pixel on your device, from an embedded display to a high-resolution Mac desktop.</p>
-        <p data-zh>Nuon 是我们用纯 Rust 从零打造的 2D 渲染引擎。从嵌入式小屏到 Mac 的高分屏，每个像素都在设备本地绘制，无需联网。</p>
+        <p data-en>Nuon is a cross-platform 2D rendering engine written entirely in Rust. It brings 20 years of graphics expertise to embedded devices and desktop apps. All rendering happens on the device, even offline.</p>
+        <p data-zh>我们把 20 年的渲染经验写进了 Nuon。从嵌入式设备到桌面应用，这款纯 Rust 自研的 2D 引擎在设备本地完成绘制，无需联网。</p>
         <div class="actions">
-          <a href="#design" class="primary"><span data-en>Design principles</span><span data-zh>设计理念</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine"><span data-en>Licensing</span><span data-zh>咨询授权</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="primary" href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Commercial licensing</span><span data-zh>咨询商业授权</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#applications"><span data-en>Applications</span><span data-zh>应用场景</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
       <div class="layers" aria-hidden="true">
@@ -53,34 +53,82 @@
       </div>
     </section>
 
+    <section class="wrap story" id="applications">
+      <div class="intro">
+        <div class="product-name"><span data-en>Applications</span><span data-zh>应用场景</span></div>
+        <h2 data-en>Small screens.<br>Every touch counts.</h2>
+        <h2 data-zh>小屏幕，<br>也要流畅跟手。</h2>
+        <p data-en>Embedded devices have limited memory, processing power and battery life. Nuon is designed to respond instantly to a tap, keep scrolling smooth and save power when the screen is still.</p>
+        <p data-zh>在嵌入式设备上，内存、算力和电量都很宝贵。我们希望你轻点时立刻得到回应，滑动时画面连贯，停下来时也能省电。</p>
+      </div>
+      <ul class="applications">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4M12 8v4l3 2M21 10v3"/></svg>
+          <div>
+            <h3 data-en>Wearables</h3><h3 data-zh>智能穿戴</h3>
+            <p data-en>Glance at your pace or trace your route on a sports watch.</p>
+            <p data-zh>抬腕看配速，滑动表盘回看运动轨迹。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9h5M6 13h3"/><circle cx="16" cy="12" r="3"/></svg>
+          <div>
+            <h3 data-en>Smart appliances</h3><h3 data-zh>智能家电</h3>
+            <p data-en>Browse recipes on an oven display or fine-tune the temperature on a wall panel.</p>
+            <p data-zh>在烤箱屏幕上翻阅食谱，用墙面温控器微调室温。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l2.4-5A2 2 0 0 1 7.2 5h9.6a2 2 0 0 1 1.8 1L21 11v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2M1 9h2m18 0h2"/></svg>
+          <div>
+            <h3 data-en>Automotive displays</h3><h3 data-zh>车机与座舱</h3>
+            <p data-en>Move between maps, music and climate controls on the center display.</p>
+            <p data-zh>在车载中控屏上切换导航、音乐与空调控制。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 12h5l2-4 4 8 2-4h7"/></svg>
+          <div>
+            <h3 data-en>Industrial displays and controls</h3><h3 data-zh>工业仪表与控制面板</h3>
+            <p data-en>Inspect waveforms on a handheld meter or track machine status on a factory floor.</p>
+            <p data-zh>在手持仪表上查看波形，在产线面板上跟踪设备状态。</p>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M6 7l3 3-3 3m6 0h5"/></svg>
+          <div>
+            <h3 data-en>Desktop software</h3><h3 data-zh>专业桌面软件</h3>
+            <p data-en>Scroll through project history and compare revisions side by side in GitUI.</p>
+            <p data-zh>在 GitUI 里翻阅项目历史，并排对比两个版本的改动。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <section class="wrap story" id="design">
       <div class="name-art" aria-hidden="true">ν <span>+</span> on</div>
       <div class="intro">
         <h2 data-en>The name behind the engine.</h2>
         <h2 data-zh>Nuon，名字的由来。</h2>
-        <p data-en>Take ν (nu), the symbol for the neutrino, and add “on.” The first is a reminder to travel light. The second is a promise to be ready. We want an engine that responds the moment you act and stays quiet while you think.</p>
-        <p data-zh>Nu 取自中微子的符号 ν，代表轻盈。On 代表随时响应。我们希望引擎能跟上手指划过触控板的速度，也能在你停下来思考时，把算力和电量留给你。</p>
+        <p data-en>Nuon combines ν (nu), the symbol for the neutrino, with “on.” The name captures our aim to keep the engine lightweight and ready to respond, from a tap on a watch to a swipe on a trackpad.</p>
+        <p data-zh>Nu 取自中微子的符号 ν，代表轻盈。On 代表随时响应。从轻点表盘到划过触控板，我们希望每一次操作都能立刻得到回应。</p>
       </div>
     </section>
 
     <section class="wrap story">
       <div class="intro">
-        <h2 data-en>The fastest pixel is the one you never redraw.</h2>
-        <h2 data-zh>每一帧，<br>只画变化的部分。</h2>
-        <p data-en>Select a different commit in GitUI. The selection and diff change, but most of the window stays the same. Nuon sends just the changed regions to Metal. Stop interacting and there’s no timer asking for another frame.</p>
-        <p data-zh>在 GitUI 里切换提交，选中行和差异视图会变化，窗口里大部分内容却保持原样。Nuon 只把变化的区域交给 Metal 重绘。界面静止后，没有定时器催它再画一帧。</p>
+        <h2 data-en>One design.<br>Every pixel in place.</h2>
+        <h2 data-zh>跨越平台，<br>精确到每个像素。</h2>
+        <p data-en>At the same size and scale, text wraps in the same place and icons stay aligned with their labels, whichever platform you choose.</p>
+        <p data-zh>一行文字在哪里换行，一枚图标与文字如何对齐。在相同尺寸和缩放比例下，换个平台，这些细节依然如你所设计。</p>
         <a class="link" href="../gitui/"><span data-en>See Nuon in GitUI</span><span data-zh>了解搭载 Nuon 的 GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
       </div>
-      <div class="points">
-        <h3>≈ 26 KB</h3>
-        <p data-en>Our smallest rendering core for embedded devices. Keeping the core small leaves memory for the application itself.</p>
-        <p data-zh>面向嵌入式设备的最小渲染内核体积。即使在资源有限的设备上，也为应用留出更多空间。</p>
-        <h3>&lt; 1 ms</h3>
-        <p data-en>Typical partial redraw when switching commits in GitUI on an Apple Silicon Mac at 2560 × 1600 (Retina 2×). This measures drawing the changed regions only.</p>
-        <p data-zh>在 Apple Silicon Mac 上，GitUI 切换提交时的典型局部重绘耗时。测试分辨率为 2560 × 1600（Retina 2×），只计绘制变化区域的时间。</p>
-        <h3>0 Hz</h3>
-        <p data-en>GitUI’s idle refresh rate. When the interface has nothing new to show, Nuon waits for the next event.</p>
-        <p data-zh>GitUI 空闲时的定时刷新频率。没有内容需要更新时，Nuon 静候下一次事件。</p>
+      <div class="intro">
+        <h2 data-en>Native speed is<br>our starting point.</h2>
+        <h2 data-zh>原生是起点。<br>超越原生是目标。</h2>
+        <p data-en>For the same app, we aim to deliver a smaller download than a Flutter build and faster interactions than GPUI or even a native Mac app built with Swift and AppKit.</p>
+        <p data-zh>做同一款应用，我们希望它比 Flutter 版本更轻巧，响应快过 GPUI，甚至超越用 Swift 和 AppKit 打造的原生 Mac 应用。</p>
+        <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Discuss commercial licensing</span><span data-zh>咨询商业授权</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
   </main>

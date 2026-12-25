@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-title-zh="GitUI — 原生 Mac Git 客户端">GitUI — Native Git for Mac</title>
-  <meta name="description" content="A pure Rust Git client for Mac with sub-millisecond partial redraws, inline editing and SSH workspaces.">
+  <meta name="description" content="Trace changes to documents, designs and code with GitUI, a native Git client for Mac.">
   <link rel="icon" href="../assets/gitui.svg" type="image/svg+xml">
   <script src="../preferences.js"></script>
   <link rel="stylesheet" href="../studio.css">
@@ -20,8 +20,8 @@
     <div class="wrap bar">
       <a class="brand" href="../"><img src="../assets/nuonstudio.svg" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
-        <a href="#top" aria-current="page">GitUI</a>
         <a href="../nuon/">Nuon <span data-en>Engine</span><span data-zh>引擎</span></a>
+        <a href="#top" aria-current="page">GitUI</a>
         <a href="mailto:nuonstudio.dev@gmail.com"><span data-en>Contact</span><span data-zh>联系我们</span></a>
       </nav>
       <div class="tools">
@@ -41,10 +41,10 @@
         <div class="product-name">GitUI <span>for Mac</span></div>
         <h1 data-en>Every frame counts.<br><span>So does every watt.</span></h1>
         <h1 data-zh>每一帧，都要快。<br><span>每一瓦，都要省。</span></h1>
-        <p data-en>A native Git client built entirely in Rust. We wrote our own rendering engine so you can fly through thousands of commits, then stop to read without keeping the CPU busy.</p>
-        <p data-zh>从渲染引擎到 Git 客户端，我们用纯 Rust 从头构建。连续滚动数千条提交，目标是零掉帧。停下来读代码，界面不再定时唤醒 CPU。</p>
+        <p data-en>AI can rewrite a proposal in minutes. A single word can change its meaning. GitUI helps you find exactly what changed in your documents, designs and code, and when.</p>
+        <p data-zh>AI 可以在几分钟内改写一份方案。改变原意的，可能只有两个字。用 GitUI 追溯文档、设计稿和代码的版本历史，找到关键的那次修改。</p>
         <div class="actions">
-          <a href="#performance" class="primary"><span data-en>Performance</span><span data-zh>查看实测</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#performance" class="primary"><span data-en>Performance</span><span data-zh>了解性能</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="#pro"><span data-en>Explore Pro</span><span data-zh>探索专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
@@ -52,58 +52,28 @@
         <img src="../assets/gitui.svg" width="320" height="320" alt="">
       </div>
     </section>
-    <div class="wrap metrics" id="performance">
-      <dl>
-        <div>
-          <dt><span data-en>GitUI binary for macOS</span><span data-zh>GitUI 二进制体积</span></dt>
-          <dd><small>≈</small>13 <span>MB</span></dd>
-        </div>
-        <div>
-          <dt><span data-en>5,000-commit graph layout</span><span data-zh>5,000 条提交的布局耗时</span></dt>
-          <dd><small>≈</small>1.2 <span>ms</span></dd>
-        </div>
-        <div>
-          <dt><span data-en>Partial redraw at 2×</span><span data-zh>Retina 局部重绘耗时</span></dt>
-          <dd><small>&lt;</small>1 <span>ms</span></dd>
-        </div>
-        <div>
-          <dt><span data-en>CPU usage at idle</span><span data-zh>空闲时 CPU 占用</span></dt>
-          <dd>0<span>%</span></dd>
-        </div>
-      </dl>
-      <details>
-        <summary><span data-en>GitUI test conditions</span><span data-zh>GitUI 测试条件</span><svg aria-hidden="true"><use href="#forward"/></svg></summary>
-        <p data-en>Measured on macOS with Apple Silicon at 2560 × 1600 (Retina 2×). Size refers to the arm64 release binary. Redraw time covers the changed region when switching commits. GitUI uses no timers to refresh an idle window.</p>
-        <p data-zh>测试环境为 Apple Silicon Mac，分辨率为 2560 × 1600（Retina 2×）。体积指 arm64 发行版二进制文件大小。重绘耗时仅统计切换提交时界面变化的区域。窗口空闲时，GitUI 不使用定时器刷新界面。</p>
-      </details>
-    </div>
-    <section class="wrap story">
+    <section class="wrap story" id="performance">
       <div class="intro">
-        <h2 data-en>Beyond native is the goal.</h2>
-        <h2 data-zh>原生是起点。<br>超越原生是目标。</h2>
-        <p data-en>We set out to build a smaller, faster Git client than we could with Electron, Tauri or GPUI. We want to beat even a native Swift and AppKit implementation. So we kept AppKit for window management and wrote our own renderer.</p>
-        <p data-zh>我们想让 GitUI 比用 Electron、Tauri 或 GPUI 开发的同类应用更小、更快，甚至超越用 Swift 和 AppKit 编写的原生应用。为此，我们保留了 AppKit 的窗口管理，把界面绘制交给自研引擎 Nuon。</p>
+        <h2 data-en>Years of history.<br>One smooth scroll.</h2>
+        <h2 data-zh>几年的改动，<br>轻轻一滑。</h2>
+        <p data-en>We built Nuon on 20 years of rendering experience. In GitUI, it draws a frame in less than a millisecond on average. You can feel the difference as you scroll through years of changes.</p>
+        <p data-zh>我们把 20 年的渲染经验写进了 Nuon。在 GitUI 里，平均每帧绘制耗时不到一毫秒。沿着提交记录回看项目的来龙去脉，画面流畅跟手。</p>
         <a class="link" href="../nuon/"><span data-en>Inside Nuon</span><span data-zh>了解 Nuon 引擎</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
       </div>
-      <div class="points">
-        <h3 data-en>Keep up with your scroll.</h3>
-        <h3 data-zh>跟得上每一次滚动。</h3>
-        <p data-en>GitUI lays out 5,000 commits in about 1.2 ms. When you select a commit, Metal redraws just the changed region in under 1 ms. Our target is zero dropped frames, even on a long scroll.</p>
-        <p data-zh>绘制一张包含 5,000 条提交的分支图，布局计算约需 1.2 毫秒。选中另一条提交，Nuon 通过 Metal 只重绘变化的区域，典型耗时不到 1 毫秒。</p>
-        <h3 data-en>Stop when you stop.</h3>
-        <h3 data-zh>停下来，不多画一帧。</h3>
-        <p data-en>No idle refresh timer. No bundled browser or JavaScript runtime. The arm64 binary is about 13 MB and the static UI arena uses less than 300 KB.</p>
-        <p data-zh>界面由事件驱动，静止时定时刷新频率为 0 Hz。GitUI 也不依赖 WebView 或 JavaScript 运行时。arm64 二进制文件约 13 MB，静态 UI 内存池占用不到 300 KB。</p>
+      <div class="intro">
+        <h2 data-en>Pause to read.<br>GitUI pauses, too.</h2>
+        <h2 data-zh>停下来细读，<br>GitUI 也安静下来。</h2>
+        <p data-en>Take your time with a sentence or a single line of code. While the view stays still, GitUI lets the processor rest to save battery power.</p>
+        <p data-zh>一句措辞，一行代码，值得慢慢推敲。画面静止时，GitUI 也让处理器歇一歇，把电量留给接下来的工作。</p>
       </div>
     </section>
 
     <section class="wrap story" id="pro">
       <div class="intro">
-        <div class="product-name">GitUI Pro</div>
-        <h2 data-en>Spot a change.<br>Make it right there.</h2>
+        <h2 data-en>See a typo?<br>Fix it right there.</h2>
         <h2 data-zh>看到哪一行，<br>就改哪一行。</h2>
-        <p data-en>Fix a typo right in a staged or unstaged diff. For a larger change, open the built-in editor. With Pro, our native Markdown renderer previews your README and shows changes to the document’s structure and content.</p>
-        <p data-zh>审阅时发现拼写错误？直接在已暂存或未暂存的差异块里改，多行也可以。改动更多，就打开内置编辑器。专业版还支持 Markdown 语义对比，用自研渲染器直接预览 README，连标题层级的变化都一目了然。</p>
+        <p data-en>Edit a few lines directly in the diff or open the built-in text editor to revise a whole document. Both are free. Pro adds native Markdown previews and semantic diffs so you can check the structure of your README as well as the wording.</p>
+        <p data-zh>改几行字，直接在差异视图里动手。重写一段说明，打开内置文本编辑器。两种方式都免费。专业版还能用自研渲染器预览 README，通过 Markdown 语义对比检查标题层级和正文变化。</p>
       </div>
       <figure class="readme-demo">
         <div class="window">
@@ -126,19 +96,24 @@
       <div class="intro">
         <h2 data-en>Same workspace.<br>Different machine.</h2>
         <h2 data-zh>切到远程，<br>照常工作。</h2>
-        <p data-en>Connect to a Linux server or another Mac over SSH with Pro. A lightweight Rust agent runs Git on the remote machine. You get the familiar graph, diff, editor and terminal, without cloning the repository to your Mac.</p>
+        <p data-en>Connect to a Linux server or another Mac over SSH with Pro. A lightweight Rust agent runs Git on the remote machine. Use the same commit graph, diff viewer, editor and terminal without cloning the repository to your Mac.</p>
         <p data-zh>用专业版通过 SSH 连接 Linux 服务器或另一台 Mac。轻量的 Rust 代理在远端执行 Git 操作，无需把仓库克隆到本机。看提交图、审阅差异、修改文件、打开终端，和在本地一样顺手。</p>
       </div>
       <div class="points">
         <h3>GitUI Free</h3>
-        <p data-en>Work offline with up to three local repositories. Includes inline diff editing, the code editor and three-way conflict resolution. No sign-in or telemetry.</p>
-        <p data-zh>最多管理 3 个本地仓库，支持差异块编辑、内置代码编辑器和三路冲突合并。纯离线，无需登录，零遥测。</p>
+        <p data-en>Free covers everyday version control for up to three local repositories. Browse history, edit text, resolve conflicts and commit offline. No sign-in or telemetry.</p>
+        <p data-zh>日常版本管理，免费版就够用。最多管理 3 个本地仓库，查看历史、编辑文本、解决冲突和提交改动都能离线完成。无需登录，零遥测。</p>
         <h3>GitUI Pro</h3>
         <p data-en>Unlimited local repositories, SSH workspaces, a tabbed terminal and visual rebase. Review Markdown, images, SVGs and text changes in office documents.</p>
         <p data-zh>不限本地仓库数量，支持 SSH 远程工作区、多标签终端和可视化变基。还能对比 Markdown、图片、SVG 和办公文档中的文本改动。</p>
         <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=GitUI%20Pro"><span data-en>Ask about the 14-day trial</span><span data-zh>咨询 14 天免费试用</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
+    <aside class="wrap support">
+      <p data-en>If GitUI makes your day a little easier, even a small contribution helps us keep improving it.</p>
+      <p data-zh>如果 GitUI 让你的日常工作轻松了一点，欢迎小额赞助，支持我们继续打磨它。</p>
+      <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=Sponsor%20GitUI"><span data-en>Email us about sponsoring GitUI</span><span data-zh>发邮件支持 GitUI</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+    </aside>
   </main>
   <script>
     const heading = document.querySelector('#heading');
