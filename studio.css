@@ -103,27 +103,8 @@ h3 { margin: 26px 0 14px; font-size: clamp(21px, 2vw, 28px); line-height: 1.35; 
 .intro p { font-size: 17px; line-height: 1.7; }
 .link { color: var(--link); margin-top: 24px; }
 figure { min-width: 0; background: radial-gradient(ellipse, #2870fa38, transparent 72%); }
-.window {
-  background: linear-gradient(120deg, #1d222c, #0d1017);
-  color: #ebedf4;
-  border: 1px solid #ffffff38;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 24px 65px -24px #1658bc55, 0 12px 18px -8px #0002;
-  font-size: 14px;
-}
-.titlebar { position: relative; text-align: center; font-weight: 550; padding: 13px; border-bottom: 1px solid #ffffff17; }
-.titlebar i { position: absolute; left: 18px; top: calc(50% - 5px); width: 10px; height: 10px; background: #ff6059; border-radius: 50%; box-shadow: 17px 0 #ffbe36, 34px 0 #2ccc48; }
-.history { position: relative; }
-.history button { width: 100%; height: 40px; padding: 0 19px 0 78px; justify-content: space-between; }
-.history button:hover { background: #ffffff08; }
-.history button:focus-visible { outline-offset: -3px; }
-.history button[aria-pressed="true"] { background: #296dd059; color: white; }
 code, pre { font: 13px/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; }
-.history code { color: #adb9cd; }
-.graph { width: 78px; height: 160px; position: absolute; pointer-events: none; stroke-width: 2.2; }
-.diff { border-top: 1px solid #ffffff1a; padding: 12px 0 20px; background: #080b11a6; }
-.diff code { display: block; color: #a8b4c5; padding: 0 22px 10px; }
+.diff { padding: 12px 0 20px; }
 pre { white-space: pre-wrap; padding: 3px 22px; }
 .remove { color: #ffb1ba; background: #f144601f; }
 .add { color: #7ae1ac; background: #1fc8821f; }
@@ -166,18 +147,6 @@ nav [aria-current] { color: var(--link); }
 .product-name span { color: var(--secondary); font-weight: 450; }
 .product-hero h1 { font-size: clamp(36px, 4.65vw, 64px); }
 .product-hero .layers { grid-area: auto; --size: clamp(190px, 24vw, 320px); }
-.git-art { display: grid; place-items: center; position: relative; }
-.git-art::before {
-  content: "";
-  position: absolute;
-  width: 130%;
-  aspect-ratio: 1.2;
-  mask-image: radial-gradient(ellipse, black 42%, transparent 71%);
-  background: radial-gradient(ellipse at 40% 35%, #9354ff4d, transparent 48%),
-              radial-gradient(ellipse at 66% 43%, #28e7ca40, transparent 48%),
-              radial-gradient(ellipse at 45% 73%, #ff775138, transparent 39%);
-}
-.git-art img { position: relative; width: min(70%, 332px); height: auto; filter: drop-shadow(0 24px 30px #0004); }
 .story { padding-block: clamp(64px, 7.5vw, 108px); grid-template-columns: 45% 47%; border-top: 1px solid var(--rule); }
 .story h2 { display: block; font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 24px; line-height: 1.2; }
 .story h2[data-zh] { line-height: 1.32; }
@@ -200,8 +169,8 @@ nav [aria-current] { color: var(--link); }
   font: 13px/1.65 ui-monospace, monospace;
 }
 .readme-demo input { width: 100%; min-width: 0; border: none; color: inherit; background: transparent; font: inherit; }
-.readme-demo .preview { padding: 22px; border-top: 1px solid #ffffff25; color: #bfc7d7; }
-.preview strong { display: block; color: #fff; font-size: 28px; min-height: 1.5em; overflow-wrap: anywhere; margin-block: 10px; }
+.readme-demo .preview { padding: 22px; border-top: 1px solid var(--edge); color: var(--quiet); }
+.preview strong { display: block; color: var(--ink); font-size: 28px; min-height: 1.5em; overflow-wrap: anywhere; margin-block: 10px; }
 .name-art {
   font-size: clamp(80px, 10vw, 135px);
   font-weight: 580;
@@ -219,7 +188,6 @@ nav [aria-current] { color: var(--link); }
   .actions { font-size: 15px; gap: 18px; }
   .primary { padding: 12px 18px; gap: 8px; }
   .copy p, .copy p[data-zh] { max-width: 44vw; }
-  .history code { display: none; }
 }
 @media (max-width: 760px) {
   .bar { height: 62px; }
@@ -239,8 +207,6 @@ nav [aria-current] { color: var(--link); }
   .product-hero { grid-template-columns: 100%; text-align: center; gap: 40px; padding-bottom: 52px; }
   .product-hero h1 { font-size: clamp(28px, 9.3vw, 54px); }
   .product-hero .layers { --size: clamp(154px, 44vw, 215px); }
-  .git-art img { width: min(56%, 250px); }
-  .git-art::before { width: min(105%, 450px); }
   .name-art { font-size: 86px; }
   .feature, #nuon, .story { grid-template-columns: 100%; padding: 56px 0; gap: 40px; max-width: 540px; margin: auto; }
   .intro p { font-size: 16px; }

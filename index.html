@@ -8,7 +8,9 @@
   <link rel="icon" href="./assets/nuonstudio.svg" type="image/svg+xml">
   <script src="./preferences.js"></script>
   <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./gitui/demo.css">
   <script src="./studio.js" defer></script>
+  <script src="./gitui/demo.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -70,37 +72,15 @@
     <section class="wrap" id="gitui" aria-labelledby="gitui-title">
       <div class="feature">
         <div class="intro">
-          <h2 id="gitui-title"><img src="./assets/gitui.svg" width="60" height="60" alt="">GitUI</h2>
-          <h3 data-en>Every frame counts. So does every watt.</h3>
-          <h3 data-zh>每一帧，都要快。每一瓦，都要省。</h3>
-          <p data-en>When did “should” become “must”? Trace changes to your documents, designs and code with GitUI for Mac. Scroll smoothly through years of history. When you stop to read, GitUI rests, too.</p>
-          <p data-zh>「建议」是什么时候变成「必须」的？用 GitUI 追溯文档、设计稿和代码的演进。快速翻过几年的改动，依然流畅跟手。停下来细读一行字，GitUI 也跟着安静下来。</p>
+          <h2 id="gitui-title"><img src="./assets/gitui.svg" width="60" height="60" alt="">GitUI <span>for Mac</span></h2>
+          <h3 data-en>AI changed a thousand lines.<br>One might matter most.</h3>
+          <h3 data-zh>AI 改了上千行。<br>你在意的，可能只有一行。</h3>
+          <p data-en>Follow the history of your documents, designs and code. See how your project evolved and find the one line that made a difference.</p>
+          <p data-zh>从文档、设计稿到代码，每一次修改都有迹可循。用 GitUI 看清项目如何演进，找到真正重要的那一行。</p>
           <a class="link" href="./gitui/"><span data-en>Discover GitUI and GitUI Pro</span><span data-zh>了解 GitUI 和专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
-        <figure>
-          <div class="window">
-            <div class="titlebar"><i></i>studio / main</div>
-            <div class="history">
-              <svg class="graph" viewBox="0 0 78 160" aria-hidden="true">
-                <path stroke="#64b5ff" d="M25 20v140"/>
-                <path stroke="#c399fc" d="M25 20c0 22 24 13 24 40v40c0 23-24 15-24 40"/>
-                <g stroke="#171e2d" stroke-width="2.5" fill="#64b5ff">
-                  <circle cx="25" cy="20" r="6"/><circle cx="25" cy="100" r="6"/><circle cx="25" cy="140" r="6"/>
-                  <circle cx="49" cy="60" r="6" fill="#c399fc"/>
-                </g>
-              </svg>
-              <button type="button" aria-pressed="true"><span data-en>Require sign-off</span><span data-zh>调整签字要求</span> <code>fe917c1</code></button>
-              <button type="button" aria-pressed="false"><span data-en>Revise review policy</span><span data-zh>修订审阅流程</span> <code>54c9af2</code></button>
-              <button type="button" aria-pressed="false"><span data-en>Adjust line height</span><span data-zh>调整行高</span> <code>c5b2f43</code></button>
-              <button type="button" aria-pressed="false"><span data-en>Set default font</span><span data-zh>设置默认字体</span> <code>88e71bd</code></button>
-            </div>
-            <div class="diff" aria-live="polite">
-              <code>review.md</code>
-              <pre class="remove">−  Authors should sign off.</pre>
-              <pre class="add">+  Authors must sign off.</pre>
-            </div>
-          </div>
-          <figcaption><span data-en>Interactive example · Select a commit to see the diff.</span><span data-zh>交互示意 · 选择一条提交，查看改动。</span></figcaption>
+        <figure class="stage compact">
+          <figcaption><span data-en>Select a commit to see what changed.</span><span data-zh>选择一条提交，查看改动。</span></figcaption>
         </figure>
       </div>
     </section>
