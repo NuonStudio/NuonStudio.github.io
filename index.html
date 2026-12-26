@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="homeTitleTag">NuonStudio — Embedded graphics and native desktop apps</title>
-  <meta name="description" content="NuonStudio builds Nuon, a cross-platform 2D rendering engine for embedded devices and desktop apps, and GitUI for Mac.">
+  <meta name="description" content="We refuse to waste a single byte or a single CPU cycle. That’s why we built the n series, a new generation of native apps powered by our own Nuon rendering engine.">
   <link rel="icon" href="./assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="./preferences.js?v=19"></script>
-  <link rel="stylesheet" href="./studio.css?v=17">
+  <script src="./preferences.js?v=24"></script>
+  <link rel="stylesheet" href="./studio.css?v=19">
   <link rel="stylesheet" href="./gitui/demo.css?v=15">
   <script src="./locales/en.js?v=17" defer></script>
-  <script src="./studio.js?v=13" defer></script>
+  <script src="./studio.js?v=16" defer></script>
   <script src="./gitui/demo.js?v=13" defer></script>
 </head>
 <body id="top">
@@ -26,7 +26,7 @@
       <a class="brand" href="#top"><img src="./assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
         <a href="./nuon/">Nuon <span data-i18n="engine">Engine</span></a>
-        <a href="./gitui/">GitUI</a>
+        <a data-product href="./gitui/">GitUI</a>
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
       </nav>
       <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
@@ -58,8 +58,8 @@
   <main>
     <section class="wrap hero">
       <div class="copy">
-        <h1 data-i18n="homeHero">Native apps.<br><span>Light by design.</span></h1>
-        <p data-i18n="homeIntro">We’re an independent studio building Nuon, a 2D rendering engine for embedded displays and native apps, and GitUI for Mac.</p>
+        <h1 data-i18n="homeHero">Built for speed.<br><span>Tuned to the byte.</span></h1>
+        <p data-i18n="homeIntro">We refuse to waste a single byte or a single CPU cycle. <span>That’s why we built the <a href="./nuon/#design">n series</a>, a new generation of native apps powered by our own Nuon rendering engine.</span></p>
         <div class="actions">
           <a class="primary" href="./nuon/"><span data-i18n="exploreNuon">Nuon Engine</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="#gitui"><span data-i18n="exploreGit">Explore GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
@@ -89,6 +89,17 @@
           <use href="#nuon-mark"/>
         </svg>
       </button>
+    </section>
+
+    <section class="wrap manifesto" aria-labelledby="why">
+      <div>
+        <h2 id="why" data-i18n="whyStudio">Why NuonStudio?</h2>
+        <p data-i18n="studioStance">Electron and Tauri belong in the dustbin of history.</p>
+      </div>
+      <div>
+        <h3 data-i18n="studioQuestion">Hardware gets faster every year. Why should software get slower?</h3>
+        <p data-i18n="studioProof">Our Nuon engine draws GitUI’s interface. Scrolling through commits on our test Mac took just <strong>0.1&nbsp;ms</strong> of drawing time per frame on average. When we stopped to read the code, GitUI’s CPU usage dropped to <strong>0%</strong>.</p>
+      </div>
     </section>
 
     <section id="nuon" class="wrap feature">

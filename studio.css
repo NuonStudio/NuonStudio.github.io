@@ -66,19 +66,62 @@ header { border-bottom: 1px solid var(--rule); position: relative; z-index: 2; }
 .bar { height: 76px; justify-content: space-between; font-size: 14px; font-weight: 500; }
 .brand { font-size: 21px; font-weight: 650; letter-spacing: -.045em; gap: 10px; }
 nav { gap: clamp(18px, 2.5vw, 38px); margin-inline: clamp(28px, 4vw, 72px) auto; }
-nav [aria-current] { position: relative; }
-nav [aria-current]::after {
+nav > a, .products > button { position: relative; white-space: nowrap; }
+nav > a[aria-current]::after, .products:has([aria-current]) > button::after {
   content: "";
   position: absolute;
   inset: auto 0 -.36em;
   height: 2px;
   background: var(--link);
 }
+.products { position: relative; }
+.products > button { gap: 9px; }
+.products > button::before {
+  content: "";
+  order: 1;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.products > button[aria-expanded=true] { color: var(--link); }
+.products > button[aria-expanded=true]::before { transform: translateY(2px) rotate(225deg); }
+#product-list {
+  position: absolute;
+  inset: calc(100% + 18px) auto auto 50%;
+  transform: translateX(-50%);
+  width: min(330px, 90vw);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: 0 14px 44px -12px #07162f38, 0 4px 10px -5px #07162f1a;
+  padding: 7px;
+}
+#product-list ul { list-style: none; }
+#product-list a, .upcoming {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 1.35;
+}
+#product-list strong { font-size: 16px; letter-spacing: -.025em; font-weight: 600; }
+#product-list small, .upcoming span { font-size: 13px; color: var(--secondary); font-weight: 400; }
+#product-list small { display: block; margin-top: 2px; }
+#product-list a svg { width: 19px; height: 19px; color: var(--link); }
+#product-list a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 8%, transparent); outline-offset: -2px; }
+#product-list a[aria-current] { color: var(--link); }
+.terminal-icon { width: 40px; height: 40px; margin: -2px; }
+.upcoming span { font-size: 12px; }
 .contact { gap: 8px; min-height: 40px; }
 .contact strong { font-size: 15px; font-weight: 600; letter-spacing: -.015em; }
 .contact svg { width: 18px; height: 18px; color: var(--link); }
 .contact:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 761px) and (max-width: 1080px) {
+@media (min-width: 761px) and (max-width: 1140px) {
+  nav { margin-left: 24px; gap: 20px; }
   .contact span { display: none; }
   .contact strong { font-size: 14px; }
 }
@@ -114,6 +157,33 @@ p { color: var(--secondary); text-wrap: pretty; }
 .copy p { font-size: clamp(16px, 1.43vw, 20px); line-height: 1.58; margin-top: 26px; max-width: min(42vw, 490px); letter-spacing: -.013em; }
 .copy p:lang(zh) { line-height: 1.78; max-width: min(40vw, 480px); font-size: clamp(16px, 1.35vw, 19px); }
 .copy p span { display: block; }
+.hero .copy p > span { display: block; }
+.hero .copy p span span { display: inline-block; }
+.hero .copy p > span:last-child { margin-top: 6px; text-wrap: balance; }
+.hero .copy p a { display: inline; color: var(--link); font-weight: 600; white-space: nowrap; }
+.hero .copy p a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.manifesto {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(46px, 5vw, 72px);
+}
+.manifesto h2 { font-size: 16px; color: var(--link); font-weight: 600; letter-spacing: -.01em; }
+.manifesto h2 + p {
+  font-size: clamp(27px, 3vw, 41px);
+  font-weight: 620;
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  margin-top: 16px;
+  color: var(--text);
+  text-wrap: balance;
+}
+.manifesto h2 + p:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.32; }
+.manifesto h3 { margin: 0 0 12px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 600; }
+.manifesto h3 + p { line-height: 1.75; font-size: clamp(16px, 1.3vw, 18px); }
+.manifesto strong { color: var(--link); font-weight: 600; white-space: nowrap; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin-top: 36px; font-weight: 500; }
 .primary, .licensing {
   background: var(--action);
@@ -371,6 +441,8 @@ footer span { margin-right: auto; }
   color: var(--accent);
 }
 .name-art span { font-size: .66em; vertical-align: .12em; font-weight: 300; }
+#design .intro p + p { margin-top: 14px; }
+#design .intro strong { color: var(--link); font-weight: 600; }
 
 @media (max-width: 960px) {
   .wrap { width: 90%; }
@@ -381,7 +453,8 @@ footer span { margin-right: auto; }
   .primary { padding: 12px 18px; gap: 8px; }
   .copy p, .copy p:lang(zh) { max-width: 44vw; }
 }
-@media (min-width: 761px) and (max-width: 840px) {
+@media (min-width: 761px) and (max-width: 890px) {
+  .bar, .contact strong { font-size: 13px; }
   .brand { font-size: 18px; gap: 6px; }
   .brand img { width: 30px; height: 30px; }
   nav { gap: 14px; margin-left: 18px; }
@@ -399,9 +472,16 @@ footer span { margin-right: auto; }
   .brand img { width: 30px; height: 30px; }
   #menu { display: inline-flex; }
   .tools { gap: 5px; }
-  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg); border-block: 1px solid var(--rule); padding: 20px 5%; }
-  nav.open { margin: 0; display: flex; justify-content: space-around; }
+  nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg); border-block: 1px solid var(--rule); padding: 12px 5%; font-size: clamp(12px, 3.6vw, 15px); }
+  nav.open { margin: 0; display: flex; justify-content: space-around; gap: 8px; }
+  nav > a, .products > button { padding-block: 10px; }
+  nav > a[aria-current]::after, .products:has([aria-current]) > button::after { bottom: 3px; }
+  .products { position: static; }
+  #product-list { top: calc(100% - 2px); max-height: calc(100dvh - 175px); overflow: auto; }
   .hero { min-height: 0; flex-direction: column; text-align: center; }
+  .manifesto { max-width: 540px; grid-template-columns: 100%; gap: 24px; }
+  .manifesto h2 + p { font-size: clamp(25px, 7.6vw, 38px); }
+  .manifesto h3 { font-size: 18px; }
   .copy { padding: 52px 0 0; }
   h1 { font-size: clamp(36px, 10.4vw, 60px); }
   .copy p, .copy p:lang(zh) { max-width: 430px; margin: 18px auto 0; font-size: 16px; text-wrap: balance; }
@@ -423,6 +503,7 @@ footer span { margin-right: auto; }
   .language svg { display: none; }
   .bar .tools { gap: 2px; }
   .copy p span { display: inline; }
+  #product-list a, .upcoming { gap: 9px; padding-inline: 8px; }
   .actions { font-size: 13px; }
   .primary { padding-inline: 14px; }
   .licensing strong { font-size: clamp(14px, 4.1vw, 15px); }

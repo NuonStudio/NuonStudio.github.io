@@ -3,6 +3,37 @@ const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
 const languagePicker = document.querySelector('#toggleLang');
 
+// Keep each page’s direct GitUI link as a fallback and share one product list.
+const gituiLink = nav.querySelector('[data-product]');
+const products = document.createElement('div');
+products.className = 'products';
+const productAssets = new URL('assets/', document.currentScript.src);
+products.innerHTML = `
+  <button type="button" aria-expanded="false" aria-controls="product-list" data-i18n="products">Products</button>
+  <div id="product-list" hidden>
+    <ul>
+      <li></li>
+      <li class="upcoming">
+        <img class="terminal-icon" src="${productAssets}nterm.svg" width="36" height="36" alt="">
+        <div><strong>nTerm</strong><small data-i18n="termDescription">Free terminal for Mac</small></div>
+        <span data-i18n="comingSoon">Coming soon</span>
+      </li>
+      <li class="upcoming">
+        <img src="${productAssets}nread.svg" width="36" height="36" alt="">
+        <div><strong>nRead</strong><small data-i18n="readerDescription">Reading app</small></div>
+        <span data-i18n="comingSoon">Coming soon</span>
+      </li>
+    </ul>
+  </div>`;
+gituiLink.replaceWith(products);
+gituiLink.innerHTML = `
+  <img src="${productAssets}gitui.svg" width="36" height="36" alt="">
+  <div><strong>GitUI</strong><small data-i18n="gitDescription">Git client for Mac</small></div>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`;
+products.querySelector('li').append(gituiLink);
+const productButton = products.querySelector('button');
+const productList = products.querySelector('#product-list');
+
 // English page copy lives in the HTML so the site also works without JavaScript.
 const pageText = Array.from(document.querySelectorAll('[data-i18n]'), element => ({
   element, key: element.dataset.i18n, original: element.innerHTML,
@@ -106,6 +137,7 @@ for (const event of ['keydown', 'blur']) {
   languagePicker.addEventListener(event, () => languageLabel.classList.remove('pointer-focus'));
 }
 languagePicker.addEventListener('change', () => {
+  setMenu(false);
   saveChoice('lang', browserLanguage(), languagePicker.value);
   changeLanguage(languagePicker.value);
 });
@@ -141,19 +173,43 @@ window.addEventListener('pageshow', event => {
 });
 
 function setMenu(open) {
+  if (!open) setProducts(false);
+  if (nav.classList.contains('open') === open) return;
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
 }
 
+function setProducts(open) {
+  if (productList.hidden === !open) return;
+  productButton.setAttribute('aria-expanded', String(open));
+  productList.hidden = !open;
+}
+
+menu.addEventListener('click', event => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open && event.detail === 0) nav.querySelector('a').focus();
+});
+productButton.addEventListener('click', () => setProducts(productList.hidden));
 document.addEventListener('click', event => {
-  setMenu(menu.contains(event.target) && !nav.classList.contains('open'));
+  if (menu.contains(event.target)) return;
+  if (!products.contains(event.target) || event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+  else if (!products.contains(event.target)) setProducts(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
+  if (event.key !== 'Escape') return;
+  if (!productList.hidden) {
+    setProducts(false);
+    productButton.focus();
+  } else if (nav.classList.contains('open')) {
     setMenu(false);
     menu.focus();
   }
 });
+window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
 document.querySelectorAll('.copy-email').forEach(button => {
   const address = button.previousElementSibling.querySelector('strong');
