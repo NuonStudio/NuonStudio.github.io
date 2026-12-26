@@ -1,8 +1,47 @@
 const root = document.documentElement;
-function preference(name, fallback) {
-  try { return localStorage.getItem('nuonstudio_' + name) || fallback; }
-  catch { return fallback; }
+const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+const systemTheme = () => darkScheme.matches ? 'dark' : 'light';
+
+// Manual choices last for this tab, only while the environment stays the same.
+function preference(name, system) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('nuonstudio_' + name));
+    if (saved?.system === system) return saved.value;
+    if (saved) sessionStorage.removeItem('nuonstudio_' + name);
+  } catch {}
+  return system;
 }
-root.dataset.theme = preference('theme', 'dark');
-const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
-root.lang = preference('lang', browserLang) === 'zh' ? 'zh-CN' : 'en';
+function saveChoice(name, system, value = system) {
+  try {
+    const key = 'nuonstudio_' + name;
+    if (value === system) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, JSON.stringify({ system, value }));
+  } catch {}
+}
+root.dataset.theme = preference('theme', systemTheme());
+
+const locales = {};
+const languageLabels = { en: 'EN', zh: '中文', ja: '日本語', ko: '한국어', de: 'DE', fr: 'FR' };
+const preferencesURL = new URL(document.currentScript.src);
+const supported = lang => Object.hasOwn(languageLabels, lang);
+function browserLanguage() {
+  const tags = navigator.languages?.length ? navigator.languages : [navigator.language];
+  return tags.map(tag => tag.split('-')[0].toLowerCase()).find(supported) || 'en';
+}
+function preferredLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang');
+  return supported(requested) ? requested : preference('lang', browserLanguage());
+}
+const initialLanguage = preferredLanguage();
+
+// Load only the selected dictionary. Classic scripts work in the offline ZIP as well.
+function loadLocale(lang) {
+  if (!supported(lang) || lang === 'en' || locales[lang]) return Promise.resolve();
+  return new Promise(resolve => {
+    const script = document.createElement('script');
+    script.src = new URL('locales/' + lang + '.js' + preferencesURL.search, preferencesURL);
+    script.onload = script.onerror = resolve;
+    document.head.append(script);
+  });
+}
+const localeReady = loadLocale(initialLanguage);

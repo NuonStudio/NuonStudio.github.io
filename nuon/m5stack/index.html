@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="m5TitleTag">Nuon vs LVGL — M5StickC Plus2 benchmarks</title>
+  <meta name="description" content="Nuon and LVGL 9.6.1 on the same M5StickC Plus2. Compare first-frame time, animation performance and application frame rates.">
+  <link rel="icon" href="../../assets/nuonstudio.svg?v=2" type="image/svg+xml">
+  <script src="../../preferences.js?v=19"></script>
+  <link rel="stylesheet" href="../../studio.css?v=17">
+  <link rel="stylesheet" href="./benchmark.css?v=8">
+  <link rel="stylesheet" href="./device.css?v=2">
+  <link rel="stylesheet" href="./control.css?v=3">
+  <script src="../../locales/en.js?v=17" defer></script>
+  <script src="./widget.js?v=2" defer></script>
+  <script src="../../studio.js?v=13" defer></script>
+  <script src="./device.js" defer></script>
+  <script src="./control.js?v=3" defer></script>
+  <script src="./signals.js" defer></script>
+  <script src="./motion.js" defer></script>
+  <script src="./simulator.js?v=5" defer></script>
+  <script src="./benchmark.js?v=8" defer></script>
+</head>
+<body id="top" class="m5-report">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H6a3 3 0 0 0-3 3v7a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../"><img src="../../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../" aria-current="location">Nuon <span data-i18n="engine">Engine</span></a>
+        <a href="../../gitui/">GitUI</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap showdown" id="m5stack">
+      <div class="copy">
+        <div class="board-id">
+          <svg aria-hidden="true"><use href="#chip"/></svg>
+          M5StickC Plus2
+          <span data-i18n="onDevice">On-device test</span>
+        </div>
+        <h1 class="match-title">Nuon <i>vs</i> LVGL</h1>
+        <p data-i18n="testIntro">Same ESP32, same UI, two tuned builds. Nuon won all five tests. <a href="#impact">How can saving 52.8 ms on the first frame save energy?<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+        <noscript>Signals 01 · Frame time · Nuon 1.10–1.17 ms · LVGL 9.6.1 7.81–8.06 ms · 6.96×</noscript>
+      </div>
+    </section>
+
+    <section class="wrap comparisons" id="results">
+      <div class="section-top">
+        <div>
+          <div class="overline"><span data-i18n="fiveTests">Five on-device tests</span></div>
+          <h2 data-i18n="speedTitle">Up to <span>6.96×</span> the rendering speed</h2>
+        </div>
+        <div class="legend"><span>Nuon</span><span>LVGL 9.6.1</span></div>
+      </div>
+      <p data-i18n="dualMeters">With stereo meters and a heatmap updating together, Nuon took 1.10–1.17 ms per frame and LVGL took 7.81–8.06 ms. Shorter bars mean faster rendering.</p>
+      <div id="plots"></div>
+      <div class="footnote">
+        <p data-i18n="scale">Bars use the midpoint of each measured range, scaled within each test. Speed ratios come from the same benchmark report. Both signal tests ran at a steady 45 °C with the heater off.</p>
+      </div>
+      <div class="impact">
+        <div>
+          <h3 data-i18n="impactTitle"><span>Experience</span> Ready for the next refresh.</h3>
+          <p data-i18n="impact">A 60 Hz screen refreshes every 16.7 ms. While scrolling 1,000 rows, Nuon took about <strong>7.7 ms</strong> per frame and LVGL took 21.7 ms. Nuon could draw and submit a frame within one refresh interval, leaving time for input and sensor readings.</p>
+        </div>
+        <div id="impact" tabindex="-1" aria-labelledby="power-heading">
+          <h3 id="power-heading" data-i18n="powerTitle"><span>Power</span> Small savings add up.</h3>
+          <p data-i18n="firstPower">The first frame is ready <strong>52.8 ms</strong> sooner. On devices that wake the display frequently, average power can drop if the chip can lower its clock speed or return to sleep sooner after each draw.</p>
+          <p data-i18n="power">The 3.3 ms saved per frame on the Control screen may be hard to see. At 60 updates per second, that adds up to about <strong>200 ms</strong> less time drawing and submitting frames each second. Device power savings were not measured.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap footprint" id="code-size">
+      <div class="footprint-grid">
+        <div>
+          <div class="overline"><span data-i18n="maintenanceTitle">Code and maintenance</span></div>
+          <h2 data-i18n="linesTitle"><span>417 fewer lines</span> of UI code</h2>
+          <div class="measure">
+            <div class="lane"><strong>Nuon</strong><div><i style="width:30.27%"></i></div><span>181 <span data-i18n="lines">lines</span></span></div>
+            <div class="lane"><strong>LVGL 9.6.1</strong><div><i style="width:100%"></i></div><span>598 <span data-i18n="lines">lines</span></span></div>
+          </div>
+          <p data-i18n="maintenanceIntro">Nuon used about 70% less UI code for the same four screens, dialog and notification. Each control’s definition shows which state it depends on. That makes it easier to see which controls a change affects and avoid missing an update.</p>
+          <a href="../#development" class="link"><span data-i18n="compareCode">Compare Nuon and LVGL code</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div>
+          <div class="overline"><span data-i18n="ramLabel">Resident RAM for framework and app</span></div>
+          <h2 data-i18n="ramTitle"><span>62.7% less</span> resident RAM</h2>
+          <div class="measure">
+            <div class="lane"><strong>Nuon</strong><div><i style="width:37.28%"></i></div><span data-number="33.4">33.4 KiB</span></div>
+            <div class="lane"><strong>LVGL 9.6.1</strong><div><i style="width:100%"></i></div><span data-number="89.6">89.6 KiB</span></div>
+          </div>
+          <p data-i18n="ramIntro">In this build, Nuon’s Rust UI and rendering core run without heap allocations. The framework and app reserve 56.2 KiB less RAM, leaving room for sensor data or other tasks.</p>
+        </div>
+      </div>
+      <div class="footnote">
+        <p data-i18n="linesScope">NuonStudio counted layout, styling and state updates by module, including both Signals views. Counts exclude blank lines, comments, custom drawing and driver integration. They apply to these two implementations.</p>
+        <p data-i18n="ramScope">Both RAM figures include display buffers and exclude shared system and driver overhead. The LVGL build reserves a 64 KiB pool within its 89.6 KiB total. These are resident footprints. Peak usage was not measured.</p>
+      </div>
+    </section>
+    <section class="wrap methodology" id="method">
+      <div>
+        <div class="overline"><span data-i18n="conditions">Test conditions</span></div>
+        <h2 data-i18n="tuneTitle">Two tuned builds.</h2>
+        <p data-i18n="hardware">LVGL has broad hardware support. Both <a href="https://community.nxp.com/t5/i-MX-RT-Crossover-MCUs-Knowledge/LVGL-Benchmark-Performance-Optimization/ta-p/2252208">NXP</a> and <a href="https://docs.espressif.com/projects/esp-techpedia/en/latest/esp-friends/advanced-development/lcd-application-note/gui-optimization-summary.html">Espressif</a> publish LVGL optimizations for their platforms.</p>
+        <p data-i18n="tuning">NuonStudio tuned both builds, matched the UI, animations and inputs, removed LVGL’s default 30 FPS cap and disabled debug overhead. On this board, Nuon was still faster.</p>
+      </div>
+      <dl class="specs">
+        <div><dt><span data-i18n="board">Shared board</span></dt><dd><a href="https://docs.m5stack.com/en/core/StickC-Plus2">M5Stack M5StickC Plus2 <svg aria-hidden="true"><use href="#external"/></svg></a></dd></div>
+        <div><dt><span data-i18n="processor">Processor</span></dt><dd>ESP32-PICO-V3-02 · 240 MHz</dd></div>
+        <div><dt><span data-i18n="display">Display</span></dt><dd>ST7789V2 · 240 × 135 · RGB565</dd></div>
+        <div><dt><span data-i18n="bus">Display bus</span></dt><dd>SPI · 80 MHz</dd></div>
+        <div><dt><span data-i18n="optimization">Compiler optimization</span></dt><dd>Nuon / LVGL 9.6.1 · <span class="flag">-O3</span></dd></div>
+      </dl>
+    </section>
+    <aside class="wrap measurement-note">
+      <p data-i18n="refresh"><strong>Logical FPS and screen refresh</strong>　FPS counts updates submitted by the application each second. Both builds sent pixels to the physical display over 80 MHz SPI. Visible updates also depend on the panel’s refresh rate. The <a href="https://www.mouser.com/datasheet/2/744/ST7789V2-3314280.pdf#page=287">ST7789V2 controller defaults to about 60 Hz</a>. We did not measure the panel’s refresh rate separately.</p>
+      <p data-i18n="measurement"><strong>Measurements</strong>　NuonStudio tested each build on the same board and logged results over serial. First frame covers the first full-screen draw after initialization. Frame time covers drawing and submission. Percentages and FPS differences use range midpoints. Only timings were reported for the list. The interactive simulation is separate from the hardware measurements.</p>
+    </aside>
+    <section class="wrap licensing-end" id="contact">
+      <div>
+        <h2 data-i18n="useNuon">Bring Nuon to your product.</h2>
+        <p data-i18n="contactIntro">Email us about your chip, display specifications and power budget.</p>
+        <p data-i18n="serviceIntro">We offer commercial Nuon licenses and technical services. We also build custom software and help teams improve stability and performance while reducing device power consumption.</p>
+      </div>
+      <div class="licensing">
+        <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Licensing%20and%20Services">
+          <span class="mail-label"><span data-i18n="serviceInquiry">Licensing and technical services</span><svg aria-hidden="true"><use href="#external"/></svg></span>
+          <strong>nuonstudio.dev@gmail.com</strong>
+        </a>
+        <button type="button" class="copy-email" aria-label="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        <span class="copy-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>

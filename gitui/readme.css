@@ -1,0 +1,192 @@
+.md-window {
+  --add-wash: #a6da9533;
+  --del-wash: #ed87961a;
+  --add-fg: #c5e7ba;
+  --del-fg: #f3b1bb;
+  --add-mark: #a6da9533;
+  --del-mark: #ed879633;
+  --md-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --md-rule: 1px solid var(--edge);
+  border: 1px solid var(--halo);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: clamp(14px, 2.8cqw, 16px);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 28px 64px -18px var(--shade), 0 2px 6px #0001;
+}
+[data-theme=light] .md-window {
+  --add-wash: #40b87933;
+  --del-wash: #dc52601a;
+  --add-fg: #15662c;
+  --del-fg: #a61b25;
+  --add-mark: #40b87933;
+  --del-mark: #dc526033;
+}
+.md-window [hidden], .md-page .md-pair[hidden] { display: none; }
+.md-bar, .md-file, .md-controls, .md-mode, .md-status, .md-editor {
+  display: flex;
+  align-items: center;
+}
+.md-bar, .md-status {
+  background: var(--panel);
+  color: var(--medium);
+  gap: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.md-bar { border-bottom: var(--md-rule); justify-content: space-between; flex-wrap: wrap; row-gap: 4px; }
+.md-file { gap: .6em; font-variant-numeric: tabular-nums; }
+.md-file svg { width: 12px; height: 17px; color: var(--quiet); opacity: .75; }
+.md-file strong { font-weight: 600; color: var(--ink); margin-right: .25em; }
+.md-plus { color: var(--green); }
+.md-minus { color: var(--red); }
+.md-controls { gap: 2px; margin-left: auto; }
+.md-controls button, .md-reset {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 5px;
+  color: var(--quiet);
+}
+.md-controls button[aria-pressed=true] { color: var(--blue); background: var(--chosen); }
+.md-controls button:hover, .md-reset:hover, .md-mode:hover { color: var(--blue); background: var(--sub); }
+.md-controls button svg, .md-reset svg { width: 16px; height: 16px; }
+.md-mode {
+  position: relative;
+  min-height: 27px;
+  border-radius: 5px;
+  border: var(--md-rule);
+  background: var(--surface);
+  font-size: 12px;
+  padding: 0 7px 0 10px;
+  margin-right: 5px;
+  gap: 6px;
+}
+.md-mode:focus-within { outline: 2px solid var(--blue); }
+.md-mode select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.md-status { padding-block: 2px; font-size: 12px; border-top: var(--md-rule); }
+.md-origin { margin-right: auto; }
+.md-page { padding: 1em 0; min-height: 20em; }
+.md-pair { padding: 0 1em; }
+.md-line {
+  display: block;
+  position: relative;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  padding-left: 1.2em;
+  line-height: 1.85;
+  color: var(--ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.md-line[data-sign="−"] { --wash: var(--del-wash); --sign: var(--del-fg); --mark: var(--del-mark); }
+.md-line[data-sign="+"] { --wash: var(--add-wash); --sign: var(--add-fg); --mark: var(--add-mark); }
+.md-line[data-sign]::before {
+  content: attr(data-sign);
+  position: absolute;
+  top: .12em;
+  left: 0;
+  font: 600 1em/1.85 var(--md-mono);
+  color: var(--sign);
+}
+.md-content {
+  display: block;
+  background: var(--wash);
+  min-height: 1.85em;
+  padding: .12em 1.65em .12em .45em;
+  white-space: pre-wrap;
+}
+.md-content code { font: .92em var(--md-mono); background: var(--sub); }
+.md-content .md-word { color: var(--sign); background: var(--mark); }
+.md-line[data-sign="−"] .md-word { text-decoration: line-through; }
+.md-line > svg {
+  position: absolute;
+  top: calc(50% - .45em);
+  right: .45em;
+  width: .9em;
+  height: .9em;
+  color: var(--quiet);
+  opacity: 0;
+}
+.md-line[data-sign="+"] > svg { opacity: .85; color: var(--add-fg); }
+button.md-line:hover, button.md-line:focus-visible { color: var(--ink); background: var(--sub); }
+button.md-line:hover svg, button.md-line:focus-visible svg { opacity: 1; color: var(--blue); }
+.md-h1 .md-content, .md-h2 .md-content {
+  border-bottom: var(--md-rule);
+  line-height: 1.45;
+  padding: .1em 1.3em .22em .24em;
+  font-weight: 650;
+  letter-spacing: -.027em;
+}
+.md-h1 .md-content { font-size: 1.8em; margin-bottom: .28em; }
+.md-h2 .md-content { font-size: 1.3em; margin: .53em 0 .32em; }
+:is(.md-h3,.md-h4,.md-h5,.md-h6) .md-content { font-weight: 600; }
+.md-item .md-content { padding-left: 1.5em; }
+.md-item .md-content::before { content: "•"; display: inline-block; width: 1em; margin-left: -1em; }
+.md-split .md-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.md-split .md-line { padding-left: 1.65em; padding-right: .45em; }
+.md-split .md-line::before { left: .5em; }
+.md-split .md-line + .md-line { border-left: var(--md-rule); }
+.md-split .md-content { height: 100%; }
+.md-split :is(.md-h1,.md-h2) .md-content { margin: 0; }
+.md-source { font: .86em/1.85 var(--md-mono); }
+.md-source .md-pair { padding: 0; }
+.md-source .md-line { padding-inline: 3.5em 0; }
+.md-source .md-line::after {
+  content: attr(data-number);
+  position: absolute;
+  left: .4em;
+  width: 1.45em;
+  text-align: end;
+  top: .12em;
+  color: var(--quiet);
+}
+.md-source .md-line::before { left: 2.45em; }
+.md-source .md-line[data-sign="−"] .md-word { text-decoration: none; }
+.md-editor {
+  margin: 4px 1em;
+  padding: 4px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  background: var(--panel);
+  gap: 6px;
+}
+.md-editor input {
+  min-width: 0;
+  flex: 1;
+  outline: 0;
+  border: 0;
+  font: .89em/1.75 var(--md-mono);
+  background: none;
+  color: var(--ink);
+  padding: 0 4px;
+}
+.md-editor button {
+  font-size: 12px;
+  background: var(--chosen);
+  color: var(--blue);
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+.md-editor button:hover { color: var(--ink); }
+.readme-demo figcaption { text-wrap: balance; line-height: 1.65; margin: 20px auto 0; }
+@container (max-width: 460px) {
+  .md-bar, .md-status { padding-inline: 8px; }
+  .md-file { gap: 5px; }
+  .md-file svg { display: none; }
+  .md-pair { padding: 0 .6em; }
+  .md-split .md-line { font-size: 13px; }
+  .md-split:not(.md-source) .md-line { padding-inline: 1.1em .2em; }
+  .md-split:not(.md-source) .md-line::before { left: .23em; }
+  .md-split .md-line .md-content { padding-right: .25em; }
+  .md-split .md-line svg { display: none; }
+  .md-split .md-h1 .md-content { font-size: 1.36em; }
+  .md-split.md-source .md-line { font-size: 12px; }
+  .md-editor { margin-inline: .5em; }
+  .md-editor input { font-size: 16px; }
+  .readme-demo figcaption { font-size: 12px; margin-top: 15px; }
+}

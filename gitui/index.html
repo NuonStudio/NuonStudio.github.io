@@ -3,36 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-title-zh="GitUI — 原生 Mac Git 客户端">GitUI — Native Git for Mac</title>
+  <title data-i18n="gitTitleTag">GitUI — Native Git for Mac</title>
   <meta name="description" content="Trace changes to documents, designs and code with GitUI, a native Git client for Mac.">
   <link rel="icon" href="../assets/gitui.svg" type="image/svg+xml">
-  <script src="../preferences.js"></script>
-  <link rel="stylesheet" href="../studio.css">
-  <link rel="stylesheet" href="../gitui/demo.css">
-  <script src="../studio.js" defer></script>
-  <script src="../gitui/demo.js" defer></script>
+  <script src="../preferences.js?v=19"></script>
+  <link rel="stylesheet" href="../studio.css?v=17">
+  <link rel="stylesheet" href="../gitui/demo.css?v=15">
+  <link rel="stylesheet" href="./readme.css?v=2">
+  <script src="../locales/en.js?v=17" defer></script>
+  <script src="../studio.js?v=13" defer></script>
+  <script src="../gitui/demo.js?v=13" defer></script>
+  <script src="./readme.js?v=2" defer></script>
+  <script src="./download.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="../"><img src="../assets/nuonstudio.svg" width="36" height="36" alt="">NuonStudio</a>
+      <a class="brand" href="../"><img src="../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
-        <a href="../nuon/">Nuon <span data-en>Engine</span><span data-zh>引擎</span></a>
+        <a href="../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
         <a href="#top" aria-current="page">GitUI</a>
-        <a href="mailto:nuonstudio.dev@gmail.com"><span data-en>Contact</span><span data-zh>联系我们</span></a>
-      </nav>
-      <div class="tools">
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
         <button id="toggleTheme" type="button" aria-label="Switch theme">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
         </button>
-        <button id="toggleLang" type="button"><span data-en lang="zh-CN">中文</span><span data-zh lang="en">EN</span></button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
         <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
       </div>
     </div>
@@ -41,102 +62,70 @@
     <section class="wrap git-hero">
       <div class="copy">
         <div class="product-name"><img src="../assets/gitui.svg" width="42" height="42" alt="">GitUI <span>for Mac</span></div>
-        <h1 data-en>Every frame counts. <br><span>So does every watt.</span></h1>
-        <h1 data-zh>每一帧，都要快。<br><span>每一瓦，都要省。</span></h1>
-        <p data-en>Trace years of changes to your documents, designs and code, down to a single digit.</p>
-        <p data-zh>翻看文档、设计稿和代码的版本历史，连一个数字的改动也能看清。</p>
+        <h1 data-i18n="gitHero">Every frame counts. <br><span>So does every watt.</span></h1>
+        <p data-i18n="gitIntro">Trace years of changes to your documents, designs and code, down to a single digit.</p>
         <div class="actions">
-          <a href="#performance" class="primary"><span data-en>Performance</span><span data-zh>了解性能</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#pro"><span data-en>Explore Pro</span><span data-zh>探索专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a href="https://github.com/NuonStudio/GitUI/releases" data-release class="primary"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="trial">Download and try for free</span></a>
+          <a href="#performance"><span data-i18n="performance">Performance</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a href="#markdown"><span data-i18n="tryEdit">Edit the README</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
       <figure class="stage workspace">
-        <figcaption><span data-en>Select a commit to see what changed.</span><span data-zh>选择一条提交，查看改动。</span></figcaption>
+        <figcaption><span data-i18n="chooseCommit">Select a commit to see what changed.</span></figcaption>
       </figure>
     </section>
 
     <section class="wrap story" id="performance">
       <div class="intro">
-        <h2 data-en>Years of history.<br>One smooth scroll.</h2>
-        <h2 data-zh>几年的改动，<br>轻轻一滑。</h2>
-        <p data-en>We built Nuon on 20 years of rendering experience. In GitUI, it draws a frame in less than a millisecond on average. You can feel the difference as you scroll through years of changes.</p>
-        <p data-zh>我们把 20 年的渲染经验写进了 Nuon。在 GitUI 里，平均每帧绘制耗时不到一毫秒。沿着提交记录回看项目的来龙去脉，画面流畅跟手。</p>
-        <a class="link" href="../nuon/"><span data-en>Inside Nuon</span><span data-zh>了解 Nuon 引擎</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        <h2 data-i18n="historyTitle">Years of history.<br>One smooth scroll.</h2>
+        <p data-i18n="historyIntro">We built Nuon on 20 years of rendering experience. On our test Mac, GitUI took an average of 0.1&nbsp;ms to draw each frame as we scrolled through years of commits.</p>
+        <a class="link" href="../nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
       </div>
       <div class="intro">
-        <h2 data-en>Pause to read.<br>GitUI pauses, too.</h2>
-        <h2 data-zh>停下来细读，<br>GitUI 也安静下来。</h2>
-        <p data-en>Take your time with a sentence or a single line of code. While the view stays still, GitUI lets the processor rest to save battery power.</p>
-        <p data-zh>一句措辞，一行代码，值得慢慢推敲。画面静止时，GitUI 也让处理器歇一歇，把电量留给接下来的工作。</p>
+        <h2 data-i18n="pauseTitle">Pause to read.<br>GitUI pauses, too.</h2>
+        <p data-i18n="pauseIntro">Take your time with a sentence or a single line of code. While the view stays still, GitUI lets the processor rest to save battery power.</p>
       </div>
     </section>
 
     <section class="wrap story review" id="review">
       <div class="intro">
-        <h2 data-en>AI changed a thousand lines.<br><span>One might matter most.</span></h2>
-        <h2 data-zh>AI 改了上千行。<br>你在意的，<span>可能只有一行。</span></h2>
-        <p data-en>One extra zero takes a forecast from 10,000 users to 100,000. Select a commit in GitUI to see exactly when that number changed and who changed it.</p>
-        <p data-zh>多了一个零，预计用户数就从一万变成了十万。沿着提交记录回看，谁在什么时候改了这个数字，一目了然。</p>
+        <h2 data-i18n="reviewTitle">AI changed a thousand lines.<br><span>One might matter most.</span></h2>
+        <p data-i18n="reviewIntro">One extra zero takes a forecast from 10,000 users to 100,000. Select a commit in GitUI to see exactly when that number changed and who changed it.</p>
       </div>
       <figure class="stage closeup">
-        <figcaption><span data-en>Try selecting another commit to compare revisions.</span><span data-zh>试着选择另一条提交，对比前后的变化。</span></figcaption>
+        <figcaption><span data-i18n="changeCommit">Try selecting another commit to compare revisions.</span></figcaption>
       </figure>
     </section>
 
-    <section class="wrap story" id="pro">
+    <section class="wrap story markdown-story" id="markdown">
       <div class="intro">
-        <h2 data-en>See a typo?<br>Fix it right there.</h2>
-        <h2 data-zh>看到哪一行，<br>就改哪一行。</h2>
-        <p data-en>Edit a few lines directly in the diff or open the built-in text editor to revise a whole document. Both are free. Pro adds native Markdown previews and semantic diffs so you can check the structure of your README as well as the wording.</p>
-        <p data-zh>改几行字，直接在差异视图里动手。重写一段说明，打开内置文本编辑器。两种方式都免费。专业版还能用自研渲染器预览 README，通过 Markdown 语义对比检查标题层级和正文变化。</p>
+        <h2 data-i18n="typoTitle">See a typo?<br>Fix it right there.</h2>
+        <p data-i18n="typoIntro">Edit text in a diff or open the built-in editor for free. GitUI uses Nuon, our own rendering engine, to show semantic Markdown diffs. Double-click a paragraph, table or code block on the new side of a local working tree or staged diff to edit its source in place.</p>
       </div>
       <figure class="readme-demo">
-        <div class="window">
-          <div class="filebar">README.md</div>
-          <div class="diff">
-            <pre class="remove">−  # Studio</pre>
-            <label class="add">+  # <input id="heading" value="NuonStudio" aria-label="README.md" maxlength="22" spellcheck="false"></label>
-          </div>
-          <div class="preview">
-            <span data-en>Preview</span><span data-zh>预览</span>
-            <strong id="result">NuonStudio</strong>
-            <span data-en>Native apps. Light by design.</span><span data-zh>轻快的体验，从底层开始。</span>
-          </div>
-        </div>
-        <figcaption><span data-en>Interactive example · Edit the green line to update the heading.</span><span data-zh>交互示意 · 修改绿色行中的文字，预览标题变化。</span></figcaption>
+        <figcaption><span data-i18n="editHint">Click the green forecast to edit it, then press Return. Switch views to compare the source and the final preview.</span></figcaption>
       </figure>
     </section>
 
     <section class="wrap story">
       <div class="intro">
-        <h2 data-en>Same workspace.<br>Different machine.</h2>
-        <h2 data-zh>切到远程，<br>照常工作。</h2>
-        <p data-en>Connect to a Linux server or another Mac over SSH with Pro. A lightweight Rust agent runs Git on the remote machine. Use the same commit graph, diff viewer, editor and terminal without cloning the repository to your Mac.</p>
-        <p data-zh>用专业版通过 SSH 连接 Linux 服务器或另一台 Mac。轻量的 Rust 代理在远端执行 Git 操作，无需把仓库克隆到本机。看提交图、审阅差异、修改文件、打开终端，和在本地一样顺手。</p>
+        <h2 data-i18n="sshTitle">Same workspace.<br>Different machine.</h2>
+        <p data-i18n="sshIntro">Connect to a Linux server or another Mac over SSH. A lightweight Rust agent runs Git on the remote machine. Use the same commit graph, diff viewer, editor and terminal without cloning the repository to your Mac.</p>
       </div>
-      <div class="points">
-        <h3>GitUI Free</h3>
-        <p data-en>Free covers everyday version control for up to three local repositories. Browse history, edit text, resolve conflicts and commit offline. No sign-in or telemetry.</p>
-        <p data-zh>日常版本管理，免费版就够用。最多管理 3 个本地仓库，查看历史、编辑文本、解决冲突和提交改动都能离线完成。无需登录，零遥测。</p>
-        <h3>GitUI Pro</h3>
-        <p data-en>Unlimited local repositories, SSH workspaces, a tabbed terminal and visual rebase. Review Markdown, images, SVGs and text changes in office documents.</p>
-        <p data-zh>不限本地仓库数量，支持 SSH 远程工作区、多标签终端和可视化变基。还能对比 Markdown、图片、SVG 和办公文档中的文本改动。</p>
-        <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=GitUI%20Pro"><span data-en>Ask about the 14-day trial</span><span data-zh>咨询 14 天免费试用</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      <div class="points" id="download">
+        <h3 data-i18n="freeUse">Free to use</h3>
+        <p data-i18n="freeIntro">Manage up to three local repositories. Browse history, edit text, resolve conflicts and commit changes without signing in or going online.</p>
+        <h3 class="unlock-heading"><span data-i18n="unlocked">Unlock all features</span><small data-i18n="payment">One-time purchase, no renewals</small></h3>
+        <p data-i18n="unlockedIntro">Manage unlimited local repositories and use SSH workspaces, a tabbed terminal and visual rebase. Compare Markdown, images, SVGs and text in office documents.</p>
+        <p data-i18n="trialNote">Try all features free for 14 days in the app. You need an internet connection to start the trial. You can keep using the free features when it ends.</p>
+        <a class="primary" data-release href="https://github.com/NuonStudio/GitUI/releases"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="download">Download GitUI for Mac</span></a>
+        <p role="status" id="download-status" tabindex="-1" hidden></p>
       </div>
     </section>
-    <aside class="wrap support">
-      <p data-en>If GitUI makes your day a little easier, even a small contribution helps us keep improving it.</p>
-      <p data-zh>如果 GitUI 让你的日常工作轻松了一点，欢迎小额赞助，支持我们继续打磨它。</p>
-      <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=Sponsor%20GitUI"><span data-en>Email us about sponsoring GitUI</span><span data-zh>发邮件支持 GitUI</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-    </aside>
   </main>
-  <script>
-    const heading = document.querySelector('#heading');
-    const result = document.querySelector('#result');
-    heading.addEventListener('input', () => { result.textContent = heading.value; });
-  </script>
   <footer class="wrap">
     <span>© 2026 NuonStudio</span>
+    <a href="./licenses/" data-i18n="licensesHeading">Components and licenses</a>
     <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
   </footer>

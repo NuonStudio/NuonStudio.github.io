@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="licensesTitle">Components and licenses · GitUI</title>
+  <meta name="description" content="Discover the Nuon rendering engine and explore third-party open source components, licenses and notices in GitUI for Mac.">
+  <link rel="icon" href="../../assets/gitui.svg" type="image/svg+xml">
+  <script src="../../preferences.js?v=19"></script>
+  <link rel="stylesheet" href="../../studio.css?v=17">
+  <script src="../../locales/en.js?v=17" defer></script>
+  <script src="../../studio.js?v=13" defer></script>
+  <link rel="canonical" href="https://nuonstudio.github.io/gitui/licenses/">
+  <link rel="stylesheet" href="./licenses.css?v=2">
+  <script src="./notices.js" defer></script>
+  <script src="./licenses.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8M18 9c0 6-12 2-12 7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M4 5 12 2l8 3v6q0 6.6-8 11-8-4.4-8-11zM9 11l2 2 4-4"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="package" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../"><img src="../../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
+        <a href="../" aria-current="location">GitUI</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap catalog">
+    <div class="catalog-heading">
+      <a class="product" href="../"><img src="../../assets/gitui.svg" width="30" height="30" alt="">GitUI <span>for Mac</span></a>
+      <h1 data-i18n="licensesHeading">Components and licenses</h1>
+      <svg class="history" viewBox="0 0 356 156" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".15" stop-color="white"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+          <mask id="edges"><rect width="356" height="156" fill="url(#fade)" stroke="none"/></mask>
+        </defs>
+        <g mask="url(#edges)">
+          <g class="purple"><path d="M0 33h125c52 0 30 45 85 45"/><circle cx="55" cy="33" r="6"/><circle cx="122" cy="33" r="6"/></g>
+          <g class="coral"><path d="M74 78c53 0 32 45 84 45h198"/><circle cx="166" cy="123" r="6"/><circle cx="268" cy="123" r="6"/></g>
+          <g class="green"><path d="M208 78c51 0 31-45 84-45h64"/><circle cx="292" cy="33" r="6"/></g>
+          <g class="blue"><path d="M0 78h356"/><circle cx="74" cy="78" r="7"/><circle cx="145" cy="78" r="6"/><circle cx="208" cy="78" r="12" opacity=".18"/><circle cx="208" cy="78" r="7"/><circle cx="208" cy="78" r="2" fill="currentColor"/><circle cx="308" cy="78" r="6"/></g>
+        </g>
+      </svg>
+    </div>
+    <section class="engine" aria-labelledby="engineTitle">
+      <div class="layers" aria-hidden="true">
+        <div class="stack">
+          <i class="base"></i>
+          <i class="glass"></i>
+          <i class="glass"></i>
+          <i class="lid"><img src="../../assets/nuonstudio.svg?v=2" width="256" height="256" alt=""></i>
+        </div>
+      </div>
+      <div class="copy">
+        <h2 id="engineTitle">Nuon <span data-i18n="licensesEngine">In-house engine</span></h2>
+        <p data-i18n="licensesRendering">Nuon renders GitUI’s commit graph, diff views and code editor.</p>
+      </div>
+      <div class="engine-links">
+        <a href="../../nuon/"><span data-i18n="licensesExplore">Discover Nuon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="../../nuon/#contact"><span data-i18n="licensesCommercial">Commercial licensing</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="catalog-body" aria-labelledby="thirdPartyTitle" hidden>
+      <div class="oss-title">
+        <h2 id="thirdPartyTitle" data-i18n="licensesThirdParty">Third-party open source components</h2>
+        <p data-i18n="licensesThanks">Thank you to everyone who contributes to these projects.</p>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input id="query" type="search" placeholder="Search open source components or licenses" aria-label="Search open source components or licenses" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="download" type="button"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="licensesDownload">Download open source notices</span></button>
+      </div>
+      <div class="titles">
+        <div><span data-i18n="licensesList">Components</span> <span id="count" role="status"></span></div>
+        <span data-i18n="licensesType">License</span>
+      </div>
+      <div id="entries"></div>
+      <div id="empty" hidden>
+        <p data-i18n="licensesEmpty">No matching components</p>
+        <button type="button" id="clear" data-i18n="licensesClear">Clear search</button>
+      </div>
+      <a class="top" href="#top"><span data-i18n="licensesTop">Back to top</span> ↑</a>
+    </section>
+    <p id="fallback" data-i18n="licensesFallback" hidden>The list could not be displayed. <a href="./notices.js">View the license data</a></p>
+    <noscript><a href="./notices.js">View the license data</a></noscript>
+  </main>
+  <template id="row">
+    <details>
+      <summary>
+        <span class="project"><span class="icon"><svg aria-hidden="true"><use href="#package"/></svg></span>
+          <b></b> <span class="version"></span>
+        </span>
+        <span class="license"></span>
+        <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+      <div class="reader">
+        <div class="files">
+          <select></select>
+          <a target="_blank" rel="noopener noreferrer"><span></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <pre tabindex="0" dir="ltr"></pre>
+      </div>
+    </details>
+  </template>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="../">GitUI</a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>
