@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="nuonTitleTag">Nuon — 2D rendering for embedded devices and desktop apps</title>
+  <title data-i18n="nuonTitleTag">Nuon — Rendering engine for embedded devices and desktop apps</title>
   <meta name="description" content="Nuon is a pure Rust rendering engine for wearables, medical devices and industrial instruments, from ESP32 boards to Linux desktops.">
   <link rel="icon" href="../assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="../preferences.js?v=19"></script>
-  <link rel="stylesheet" href="../studio.css?v=17">
+  <script src="../preferences.js?v=33"></script>
+  <link rel="stylesheet" href="../studio.css?v=22">
   <link rel="stylesheet" href="../gitui/demo.css?v=15">
-  <link rel="stylesheet" href="./m5stack/benchmark.css?v=8">
+  <link rel="stylesheet" href="./m5stack/benchmark.css?v=9">
   <link rel="stylesheet" href="./m5stack/device.css?v=2">
-  <link rel="stylesheet" href="./m5stack/control.css?v=3">
-  <link rel="stylesheet" href="./engine.css?v=13">
+  <link rel="stylesheet" href="./m5stack/control.css?v=4">
+  <link rel="stylesheet" href="./engine.css?v=17">
   <link rel="stylesheet" href="./thermostat.css?v=3">
-  <script src="../locales/en.js?v=17" defer></script>
+  <link rel="stylesheet" href="./code-comparison.css?v=1">
+  <script src="../locales/en.js?v=18" defer></script>
+  <script src="./code-comparison.js?v=1" defer></script>
   <script src="./m5stack/widget.js?v=2" defer></script>
-  <script src="../studio.js?v=13" defer></script>
+  <script src="../studio.js?v=16" defer></script>
   <script src="../gitui/demo.js?v=13" defer></script>
   <script src="./thermostat.js?v=3" defer></script>
   <script src="./m5stack/device.js" defer></script>
-  <script src="./m5stack/control.js?v=3" defer></script>
+  <script src="./m5stack/control.js?v=4" defer></script>
   <script src="./m5stack/signals.js" defer></script>
   <script src="./m5stack/motion.js" defer></script>
-  <script src="./m5stack/simulator.js?v=5" defer></script>
+  <script src="./m5stack/simulator.js?v=6" defer></script>
   <script src="./m5stack/benchmark.js?v=8" defer></script>
-  <script src="./engine.js?v=5" defer></script>
+  <script src="./engine.js?v=7" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,6 +36,7 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></symbol>
     <symbol id="chip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></symbol>
   </svg>
   <header>
@@ -41,7 +44,7 @@
       <a class="brand" href="../"><img src="../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
         <a href="#top" aria-current="page">Nuon <span data-i18n="engine">Engine</span></a>
-        <a href="../gitui/">GitUI</a>
+        <a data-product href="../gitui/">GitUI</a>
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
       </nav>
       <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
@@ -70,15 +73,20 @@
       </div>
     </div>
   </header>
+  <audio id="nuon-pronunciation" src="../assets/nuon-pronunciation.mp3?v=2" preload="none"></audio>
+  <div id="pronunciation-status" role="status"></div>
   <main>
     <section class="wrap product-hero">
       <div class="copy">
         <div class="product-name">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
           Nuon <span data-i18n="engine">Engine</span>
+          <button type="button" class="play-pronunciation" data-aria="playNuon" aria-label="Hear how to pronounce Nuon" hidden>
+            <svg aria-hidden="true"><use href="#speaker"/></svg>
+          </button>
         </div>
         <h1 data-i18n="nuonHero">Fluid motion.<br><span>Minimal power.</span></h1>
-        <p data-i18n="nuonIntro">Build interfaces for wearables, medical devices and industrial instruments, from ESP32 boards to Linux desktops. We built Nuon entirely in Rust with no third-party dependencies.</p>
+        <p data-i18n="nuonIntro">Build smooth, responsive interfaces for wearables, medical devices and industrial instruments, even on modest chips. The same engine runs on ESP32 boards and Linux desktops. We built Nuon <strong>entirely in Rust with no third-party dependencies.</strong></p>
         <div class="actions">
           <div class="licensing">
             <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Licensing%20and%20Services">
@@ -156,13 +164,13 @@
       <div class="application-heading">
         <h2 id="applications-title"><span data-i18n="applications">Applications</span></h2>
         <div class="devices" role="tablist" aria-labelledby="applications-title">
-          <button role="tab" id="watch-tab" aria-selected="true" aria-controls="watch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="5"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4M12 8v4l3 2M21 10v3"/></svg>
-            <span data-i18n="wearables">Wearables</span>
-          </button>
-          <button role="tab" id="embedded-tab" aria-selected="false" aria-controls="embedded" tabindex="-1">
+          <button role="tab" id="embedded-tab" aria-selected="true" aria-controls="embedded">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9h5M6 13h3"/><circle cx="16" cy="12" r="3"/></svg>
             <span data-i18n="embedded">Embedded</span>
+          </button>
+          <button role="tab" id="watch-tab" aria-selected="false" aria-controls="watch" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="5"/><path d="M8 5l1-4h6l1 4M8 19l1 4h6l1-4M12 8v4l3 2M21 10v3"/></svg>
+            <span data-i18n="wearables">Wearables</span>
           </button>
           <button role="tab" id="desktop-tab" aria-selected="false" aria-controls="desktop" tabindex="-1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
@@ -170,8 +178,20 @@
           </button>
         </div>
       </div>
-      <p class="render-support" data-i18n="renderSupport">Nuon renders on the CPU, GPU or DMA2D and runs in browsers via WASM.</p>
-      <div role="tabpanel" id="watch" aria-labelledby="watch-tab" tabindex="0">
+      <p class="render-support" data-i18n="renderSupport">Nuon supports software rendering on the CPU, GPU rendering and dedicated graphics accelerators.</p>
+      <div role="tabpanel" id="embedded" aria-labelledby="embedded-tab" tabindex="0">
+        <div class="intro">
+          <h3 data-i18n="embeddedTitle">Responsive controls,<br>even without a GPU.</h3>
+          <p data-i18n="embeddedIntro">Nuon can draw an entire thermostat or instrument panel on the CPU. On chips with a dedicated graphics accelerator, Nuon can offload some of that work to reduce CPU load.</p>
+          <p data-i18n="chipExample">If a less expensive chip keeps the thermostat’s animations smooth, responds instantly to taps and runs sensor and control tasks on schedule, the price difference <strong>lowers the BOM cost of every unit.</strong></p>
+          <a class="link" href="./m5stack/"><span data-i18n="compareDemo">Compare Nuon and LVGL on M5Stack</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+        <figure class="panel-example">
+          <div class="thermostat"></div>
+          <figcaption><span data-i18n="temperatureHint">Try + or − to adjust the temperature in this example.</span></figcaption>
+        </figure>
+      </div>
+      <div role="tabpanel" id="watch" aria-labelledby="watch-tab" tabindex="0" hidden>
         <div class="intro">
           <h3 data-i18n="watchTitle">Smooth as you swipe.<br>Efficient at rest.</h3>
           <p data-i18n="watchIntro">Swipe through your run and the route follows your finger. Pause to check a split and Nuon saves power by drawing nothing more until the view changes.</p>
@@ -188,17 +208,6 @@
           </div>
         </div>
         <div class="watch-art"><img src="../assets/nuon-watch.webp" width="1402" height="1122" alt=""></div>
-      </div>
-      <div role="tabpanel" id="embedded" aria-labelledby="embedded-tab" tabindex="0" hidden>
-        <div class="intro">
-          <h3 data-i18n="embeddedTitle">Responsive controls,<br>even without a GPU.</h3>
-          <p data-i18n="embeddedIntro">From thermostats to industrial instruments, Nuon can draw the entire interface on the CPU. When available, DMA2D takes on some of that work, leaving more CPU time for controls and sensors.</p>
-          <a class="link" href="./m5stack/"><span data-i18n="compareDemo">Compare Nuon and LVGL on M5Stack</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
-        </div>
-        <figure class="panel-example">
-          <div class="thermostat"></div>
-          <figcaption><span data-i18n="temperatureHint">Try + or − to adjust the temperature in this example.</span></figcaption>
-        </figure>
       </div>
       <div role="tabpanel" id="desktop" aria-labelledby="desktop-tab" tabindex="0" hidden>
         <div class="intro">
@@ -227,61 +236,7 @@
     <section class="wrap" id="development">
       <div class="dev-heading"><span data-i18n="development">Developer experience</span></div>
       <h2 class="switch-title" data-i18n="switchTitle">One switch. <span>Two ways to build it.</span></h2>
-      <div class="binding-preview">
-        <button type="button" id="binding-switch" role="switch" aria-checked="true" aria-labelledby="binding-label" aria-describedby="binding-hint">
-          <i aria-hidden="true"></i><span aria-hidden="true">ON</span>
-          <span id="binding-label" data-i18n="preview" hidden>Interactive preview</span>
-        </button>
-        <p id="binding-hint" data-i18n="toggleHint">Try the switch. Both examples highlight ON or OFF as you toggle it.</p>
-      </div>
-
-      <div class="code-view">
-        <div class="code-pane">
-          <h3>LVGL 9.6.1 <span data-i18n="callback">C++ · Setup and callback</span></h3>
-          <pre><code><span><em>static</em> <em>bool</em> on = <i>true</i>;</span>
-<span><em>static</em> <b>lv_obj_t</b> *label;</span>
-<span></span>
-<span><em>static</em> <em>void</em> <b>update_label</b>() {</span>
-<span>	<b>lv_label_set_text</b>(label, on ? <i class="when-on">"ON"</i> : <i class="when-off">"OFF"</i>);</span>
-<span>}</span>
-<span></span>
-<span><em>static</em> <em>void</em> <b>on_change</b>(<b>lv_event_t</b> *e) {</span>
-<span>	<b>lv_obj_t</b> *sw = <b>lv_event_get_target_obj</b>(e);</span>
-<span>	on = <b>lv_obj_is_checked</b>(sw);</span>
-<span>	<b>update_label</b>();</span>
-<span>}</span>
-<span></span>
-<span><em>void</em> <b>init_switch</b>(<b>lv_obj_t</b> *parent) {</span>
-<span>	<b>lv_obj_t</b> *row = <b>lv_obj_create</b>(parent);</span>
-<span>	<b>lv_obj_remove_style_all</b>(row);</span>
-<span>	<b>lv_obj_set_size</b>(row, <i>LV_SIZE_CONTENT</i>,</span>
-<span>	                     <i>LV_SIZE_CONTENT</i>);</span>
-<span>	<b>lv_obj_set_flex_flow</b>(row, <i>LV_FLEX_FLOW_ROW</i>);</span>
-<span>	<b>lv_obj_set_style_pad_column</b>(row, <i>8</i>, <i>0</i>);</span>
-<span></span>
-<span>	<b>lv_obj_t</b> *sw = <b>lv_switch_create</b>(row);</span>
-<span>	label = <b>lv_label_create</b>(row);</span>
-<span>	<b>lv_obj_set_checked</b>(sw, on);</span>
-<span>	<b>update_label</b>();</span>
-<span>	<b>lv_obj_add_event_cb</b>(sw, on_change,</span>
-<span>		<i>LV_EVENT_VALUE_CHANGED</i>, <em>nullptr</em>);</span>
-<span>}</span></code></pre>
-        </div>
-        <div class="code-pane nuon-code">
-          <h3>Nuon <span data-i18n="binding">Rust · Setup and binding</span></h3>
-          <pre><code><span><em>nuon_ui!</em> {</span>
-<span>	<em>pub</em> <em>component</em> <b>Toggle</b>(on: <em>bool</em> = <i>true</i>) {</span>
-<span>		<b>Row</b>(gap: <i>8</i>) {</span>
-<span>			<b>Switch</b>(checked: <em>@bind</em>(on))</span>
-<span>			<b>Text</b>(cap: <i>3</i>) {</span>
-<span>				<em>@</em>(<em>if</em> on { <i class="when-on">"ON"</i> } <em>else</em> { <i class="when-off">"OFF"</i> })</span>
-<span>			}</span>
-<span>		}</span>
-<span>	}</span>
-<span>}</span></code></pre>
-        </div>
-      </div>
-      <p class="snippet-note" data-i18n="snippetNote">Both switches start ON. Both examples include state definition, widget setup and input handling. Library imports and app startup are omitted.</p>
+      <noscript><p>LVGL updates the label in a C++ callback. Nuon binds the switch and its label to the same Rust state.</p></noscript>
 
       <div class="dev-title" id="code-size">
         <h2 data-i18n="codeTitle">Same UI. <span>About 70% less code.</span></h2>
@@ -317,7 +272,17 @@
       <div class="name-art" aria-hidden="true">ν <span>+</span> on</div>
       <div class="intro">
         <h2 data-i18n="nameTitle">The name behind Nuon.</h2>
-        <p data-i18n="nameIntro">Nu takes its name from ν, the symbol for the neutrino. On means ready to respond. We’ve spent 20 years working on graphics, from embedded displays to desktop apps, with those two ideas in mind.</p>
+        <div class="pronunciation">
+          <span lang="en-fonipa">/ˈnuː.ɑːn/</span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="namePronunciation">Pronounced <span lang="en">New On</span></span>
+          <button type="button" class="play-pronunciation" data-aria="playNuon" aria-label="Hear how to pronounce Nuon" hidden>
+            <svg aria-hidden="true"><use href="#speaker"/></svg>
+          </button>
+        </div>
+        <p data-i18n="nameIntro">Nu comes from the Greek letter ν. In physics, it stands for the neutrino. In Nuon, it stands for lightness. On means always ready to respond.</p>
+        <p data-i18n="nameExperience">From the small screen on your wrist to desktop apps, we’ve built 20 years of rendering experience into Nuon.</p>
+        <p data-i18n="nameApps">We pronounce Nuon <strong>New On</strong>. The name reflects our ambition to usher in a new era of native apps. The lowercase n in nTerm and nRead comes from the word new. We believe the next generation of native apps should respond the instant you act and save power the moment you pause.</p>
       </div>
     </section>
 

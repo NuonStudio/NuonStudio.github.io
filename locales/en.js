@@ -1,5 +1,7 @@
 locales.en = {
   "logoLayers": "Separate the Nuon logo layers",
+  "playNuon": "Hear how to pronounce Nuon",
+  "nuonAudioError": "Audio unavailable. Nuon is pronounced “New On”.",
   "language": "Language",
   "light": "Use light mode",
   "dark": "Use dark mode",

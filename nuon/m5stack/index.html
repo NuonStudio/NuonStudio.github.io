@@ -6,19 +6,21 @@
   <title data-i18n="m5TitleTag">Nuon vs LVGL — M5StickC Plus2 benchmarks</title>
   <meta name="description" content="Nuon and LVGL 9.6.1 on the same M5StickC Plus2. Compare first-frame time, animation performance and application frame rates.">
   <link rel="icon" href="../../assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="../../preferences.js?v=19"></script>
-  <link rel="stylesheet" href="../../studio.css?v=17">
-  <link rel="stylesheet" href="./benchmark.css?v=8">
+  <script src="../../preferences.js?v=25"></script>
+  <link rel="stylesheet" href="../../studio.css?v=19">
+  <link rel="stylesheet" href="./benchmark.css?v=9">
   <link rel="stylesheet" href="./device.css?v=2">
-  <link rel="stylesheet" href="./control.css?v=3">
+  <link rel="stylesheet" href="./control.css?v=4">
+  <link rel="stylesheet" href="../code-comparison.css?v=1">
   <script src="../../locales/en.js?v=17" defer></script>
+  <script src="../code-comparison.js?v=1" defer></script>
   <script src="./widget.js?v=2" defer></script>
-  <script src="../../studio.js?v=13" defer></script>
+  <script src="../../studio.js?v=16" defer></script>
   <script src="./device.js" defer></script>
-  <script src="./control.js?v=3" defer></script>
+  <script src="./control.js?v=4" defer></script>
   <script src="./signals.js" defer></script>
   <script src="./motion.js" defer></script>
-  <script src="./simulator.js?v=5" defer></script>
+  <script src="./simulator.js?v=6" defer></script>
   <script src="./benchmark.js?v=8" defer></script>
 </head>
 <body id="top" class="m5-report">
@@ -35,7 +37,7 @@
       <a class="brand" href="../../"><img src="../../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
         <a href="../" aria-current="location">Nuon <span data-i18n="engine">Engine</span></a>
-        <a href="../../gitui/">GitUI</a>
+        <a data-product href="../../gitui/">GitUI</a>
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
       </nav>
       <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
@@ -114,7 +116,6 @@
             <div class="lane"><strong>LVGL 9.6.1</strong><div><i style="width:100%"></i></div><span>598 <span data-i18n="lines">lines</span></span></div>
           </div>
           <p data-i18n="maintenanceIntro">Nuon used about 70% less UI code for the same four screens, dialog and notification. Each control’s definition shows which state it depends on. That makes it easier to see which controls a change affects and avoid missing an update.</p>
-          <a href="../#development" class="link"><span data-i18n="compareCode">Compare Nuon and LVGL code</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div>
           <div class="overline"><span data-i18n="ramLabel">Resident RAM for framework and app</span></div>
@@ -131,6 +132,13 @@
         <p data-i18n="ramScope">Both RAM figures include display buffers and exclude shared system and driver overhead. The LVGL build reserves a 64 KiB pool within its 89.6 KiB total. These are resident footprints. Peak usage was not measured.</p>
       </div>
     </section>
+
+    <section class="wrap" id="development">
+      <div class="dev-heading"><span data-i18n="compareCode">Compare Nuon and LVGL code</span></div>
+      <h2 class="switch-title" data-i18n="switchTitle">One switch. <span>Two ways to build it.</span></h2>
+      <noscript><p>LVGL updates the label in a C++ callback. Nuon binds the switch and its label to the same Rust state.</p></noscript>
+    </section>
+
     <section class="wrap methodology" id="method">
       <div>
         <div class="overline"><span data-i18n="conditions">Test conditions</span></div>

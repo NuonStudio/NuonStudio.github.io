@@ -27,14 +27,27 @@
   border-radius: 2.9cqw;
 }
 .lcd .modes {
+  --tab-gap: 1.667cqw;
+  position: relative;
   margin: 1.25cqw 1.667cqw 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.667cqw;
+  gap: var(--tab-gap);
   padding: .417cqw;
   background: #0a0a0c;
   font-size: 4.15cqw;
   color: #a1a1aa;
+}
+/* Anchor the sliding highlight to the first cell, including at small screen sizes. */
+.lcd .modes::before {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  border-radius: 1.67cqw;
+  background: #2b2b30;
+  pointer-events: none;
+  transform: translateX(calc(var(--tab, 1) * (100% + var(--tab-gap))));
 }
 .lcd .modes button {
   position: relative;
@@ -44,13 +57,9 @@
   border-radius: 1.67cqw;
 }
 .lcd .modes button::before { content: ""; position: absolute; inset: -1.25cqw -.7cqw; }
-.lcd .modes button[aria-pressed=true] {
-  color: #fff;
-  background: #2b2b30;
-}
+.lcd .modes button[aria-pressed=true] { color: #fff; }
 .lcd .gauge { position: relative; cursor: crosshair; touch-action: none; }
-.lcd .gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
-.lcd .gauge text { pointer-events: none; }
+.lcd .gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; pointer-events: none; }
 .lcd .gauge .reading { font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
 .lcd .settings { display: grid; grid-template-rows: 11.667cqw 1fr; gap: 2.5cqw; }
 .lcd button {
@@ -117,6 +126,7 @@
   .lcd button:hover { background: #ffffff0f; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .lcd .modes::before { transition: transform .32s cubic-bezier(.27,.34,.12,1); }
   .lcd .toggles i { transition: background-color .18s; }
   .lcd .toggles i::after { transition: transform .18s ease; }
 }

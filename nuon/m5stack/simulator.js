@@ -1,6 +1,7 @@
 window.createM5Simulator = (names, onChange) => {
   const lcd = document.querySelector('.lcd');
-  const modes = [...lcd.querySelectorAll('.modes button')];
+  const modeBar = lcd.querySelector('.modes');
+  const modes = modeBar.querySelectorAll('button');
   const dashboard = lcd.querySelector('.dashboard');
   const nodes = lcd.querySelector('.nodes');
   const visual = lcd.querySelector('.visual');
@@ -74,6 +75,7 @@ window.createM5Simulator = (names, onChange) => {
     }
     scene = next;
     const tab = [0, 1, 1, 2, 3][scene];
+    modeBar.style.setProperty('--tab', tab);
     modes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === tab)));
     dashboard.hidden = scene !== 0;
     nodes.hidden = scene !== 3;
@@ -124,7 +126,12 @@ window.createM5Simulator = (names, onChange) => {
   });
   playback.addEventListener('click', playPause);
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', () => { if (reduced.matches) manual(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      control.finish();
+      manual();
+    }
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();

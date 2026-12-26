@@ -328,7 +328,7 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 
 .markdown-story { grid-template-columns: 37% 57%; }
 .markdown-story .intro h2 { font-size: clamp(28px, 3vw, 42px); }
-#download, #pro { scroll-margin-top: 32px; }
+#download, #license, #pro { scroll-margin-top: 32px; }
 #download .unlock-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 #download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
 #download .store-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 13px; font-size: 15px; }
@@ -337,6 +337,10 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 .store-links [data-store][href^="https://"] ~ [data-i18n="salesPending"] { display: none; }
 #download .primary { margin-top: 22px; font-weight: 550; }
 #download p[data-i18n=trialNote], #download-status { margin-top: 13px; font-size: 14px; }
+.license-help { margin-top: 12px; font-size: 14px; }
+.license-help summary { color: var(--link); cursor: pointer; font-weight: 500; }
+.license-help summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.license-help p { margin-top: 10px; }
 #download-status { color: var(--link); }
 #download-status a { text-decoration: underline; text-underline-offset: 3px; }
 [data-release][aria-busy=true] { opacity: .6; cursor: progress; }

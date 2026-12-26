@@ -1,5 +1,41 @@
 const devices = Array.from(document.querySelectorAll('.devices [role="tab"]'));
 
+const pronunciation = document.getElementById('nuon-pronunciation');
+const pronunciationButtons = document.querySelectorAll('.play-pronunciation');
+const pronunciationStatus = document.getElementById('pronunciation-status');
+let pronunciationTimeout;
+
+function labelPronunciation() {
+  const ipa = document.querySelector('.pronunciation [lang="en-fonipa"]').textContent;
+  pronunciationButtons.forEach(button => {
+    button.title = `${button.getAttribute('aria-label')} · New On ${ipa}`;
+  });
+}
+labelPronunciation();
+document.addEventListener('localechange', labelPronunciation);
+
+for (const event of ['playing', 'pause', 'ended', 'error']) {
+  pronunciation.addEventListener(event, () => {
+    pronunciationButtons.forEach(button => button.classList.toggle('playing', event === 'playing'));
+  });
+}
+pronunciationButtons.forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(pronunciationTimeout);
+    pronunciationStatus.textContent = '';
+    try {
+      if (pronunciation.error) pronunciation.load();
+      pronunciation.currentTime = 0;
+      await pronunciation.play();
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      pronunciationStatus.textContent = messages.nuonAudioError;
+      pronunciationTimeout = setTimeout(() => pronunciationStatus.textContent = '', 3200);
+    }
+  });
+});
+
 const expandTests = document.getElementById('expand-tests');
 const results = document.getElementById('results');
 function showTests(open) {
@@ -37,13 +73,6 @@ window.addEventListener('hashchange', () => {
     showTests(true);
     document.querySelector(location.hash).scrollIntoView();
   }
-});
-
-const bindingSwitch = document.querySelector('#binding-switch');
-bindingSwitch.addEventListener('click', () => {
-  const on = bindingSwitch.getAttribute('aria-checked') !== 'true';
-  bindingSwitch.setAttribute('aria-checked', String(on));
-  bindingSwitch.querySelector('span').textContent = on ? 'ON' : 'OFF';
 });
 
 function activateDevice(selected) {

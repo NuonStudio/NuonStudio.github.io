@@ -85,24 +85,31 @@ window.createM5Control = (screen, manual) => {
   }
 
   function reset() {
-    adjust(64, true);
+    adjust(64);
     switches.forEach(button => button.setAttribute('aria-checked', 'true'));
   }
 
-  function drag(event) {
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  function pointDial(event, dragging) {
+    // The dial receives local offsets after the browser undoes the case's 3D tilt.
+    const point = new DOMPoint(event.offsetX, event.offsetY).matrixTransform(svg.getCTM().inverse());
     if (Math.hypot(point.x, point.y) < 12) return;
     const angle = Math.atan2(point.x, -point.y) * 180 / Math.PI;
-    adjust(55 + angle * 80 / 270, true);
+    adjust(55 + angle * 80 / 270, dragging);
   }
+  let press;
   dial.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     manual();
+    press = { x: event.clientX, y: event.clientY };
     dial.setPointerCapture(event.pointerId);
-    drag(event);
+    pointDial(event, false);
   });
   dial.addEventListener('pointermove', event => {
-    if (dial.hasPointerCapture(event.pointerId)) drag(event);
+    if (!dial.hasPointerCapture(event.pointerId)) return;
+    // A little finger movement during a tap shouldn't cancel the sweep.
+    if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 4) return;
+    press = null;
+    pointDial(event, true);
   });
   dial.addEventListener('keydown', event => {
     const temp = { ArrowUp: target + 1, ArrowRight: target + 1, ArrowDown: target - 1,
@@ -110,7 +117,7 @@ window.createM5Control = (screen, manual) => {
     if (temp == null) return;
     event.preventDefault();
     manual();
-    adjust(temp, true);
+    adjust(temp);
   });
   switches.forEach(button => button.addEventListener('click', () => { manual(); toggle(button); }));
   set.addEventListener('click', advance);

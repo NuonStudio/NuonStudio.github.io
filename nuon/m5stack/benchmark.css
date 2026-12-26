@@ -114,7 +114,6 @@
 .footprint .measure { margin-block: 30px 24px; font-variant-numeric: tabular-nums; }
 .footprint .footnote { margin-top: 30px; }
 .footprint .footnote p + p { margin-top: 6px; }
-.footprint .link { margin-top: 15px; }
 .impact h3 { margin-top: 0; font-size: clamp(19px, 1.65vw, 23px); font-weight: 580; letter-spacing: -.025em; }
 .impact h3 span { display: block; margin-bottom: 8px; font-size: 15px; color: var(--accent); }
 .impact p, .footprint-grid p { font-size: 16px; line-height: 1.8; margin-top: 12px; }

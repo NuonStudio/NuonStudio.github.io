@@ -1,0 +1,102 @@
+#development { border-top: 1px solid var(--rule); padding-block: clamp(52px, 6vw, 84px); }
+.dev-heading { color: var(--accent); font-size: 15px; font-weight: 550; }
+#development h2 { display: block; font-size: clamp(32px, 3.5vw, 48px); line-height: 1.2; letter-spacing: -.05em; }
+#development h2 span { color: var(--accent); }
+.code-view {
+  --method: #8fd9bf;
+  --binding: #cbb9ee;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 15px 44px -26px var(--glow);
+}
+[data-theme=light] .code-view {
+  --method: #007366;
+  --binding: #704e99;
+}
+.code-pane { display: flex; flex-direction: column; min-width: 0; }
+.nuon-code { background: color-mix(in srgb, var(--link) 5%, transparent); }
+.code-pane + .code-pane { border-left: 1px solid var(--rule); }
+.code-pane h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+  font-weight: 600;
+}
+.code-pane h3::before { content: ""; width: 9px; height: 9px; background: var(--dim); border-radius: 50%; }
+.nuon-code h3::before { background: var(--link); }
+.code-pane h3 span { color: var(--secondary); margin-left: auto; font-size: 13px; font-weight: 450; letter-spacing: 0; }
+.code-view pre { padding: 18px 12px 18px 0; white-space: normal; counter-reset: line; }
+.code-view pre code { display: block; font-size: clamp(12px, 1.13vw, 14px); line-height: 1.46; tab-size: 4; }
+.code-view code > span {
+  position: relative;
+  display: block;
+  white-space: pre-wrap;
+  min-height: 1.46em;
+  padding-left: 10ch;
+  text-indent: -4ch;
+}
+.code-view code > span::before {
+  content: counter(line);
+  counter-increment: line;
+  position: absolute;
+  left: 0;
+  width: 2.35em;
+  text-indent: 0;
+  text-align: right;
+  color: var(--dim);
+  user-select: none;
+}
+.code-view b { color: var(--highlight); font-weight: 550; }
+.code-view i { color: var(--method); font-style: normal; }
+.code-view em { color: var(--binding); font-style: normal; }
+#development:has(#binding-switch[aria-checked=true]) .when-on,
+#development:has(#binding-switch[aria-checked=false]) .when-off {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--method) 16%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--method) 45%, transparent);
+}
+.switch-title { margin-top: 12px; }
+.binding-preview { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+.binding-preview p { font-size: 16px; line-height: 1.6; }
+#binding-switch { flex: none; gap: 10px; min-height: 44px; font: 600 16px ui-monospace, monospace; }
+#binding-switch span[aria-hidden] { width: 3ch; text-align: left; }
+#binding-switch i { width: 52px; border-radius: 18px; padding: 3px; background: var(--dim); }
+#binding-switch i::after { content: ""; display: block; width: 23px; height: 23px; background: var(--surface); border-radius: 50%; box-shadow: 0 2px 3px #0002; }
+#binding-switch[aria-checked=true] { color: var(--link); }
+#binding-switch[aria-checked=true] i { background: var(--highlight); }
+#binding-switch[aria-checked=true] i::after { transform: translateX(100%); }
+@media (prefers-reduced-motion: no-preference) {
+  #binding-switch i { transition: background-color .16s; }
+  #binding-switch i::after { transition: transform .16s ease; }
+}
+#development .snippet-note { font-size: 13px; color: var(--dim); margin-top: 12px; line-height: 1.75; }
+
+@media (max-width: 1060px) {
+  .code-view pre code { tab-size: 2; }
+}
+@media (max-width: 940px) {
+  .code-view pre { padding: 18px 10px; }
+  .code-view pre code { font-size: clamp(11px, 1.43vw, 13px); letter-spacing: -.02em; }
+  .code-view code > span { padding-left: 4ch; }
+  .code-view code > span::before { display: none; }
+}
+@media (max-width: 760px) {
+  #development { max-width: 540px; }
+  #development h2 { font-size: clamp(30px, 8.6vw, 43px); }
+  #development h2:lang(ja) { font-size: clamp(27px, 7.4vw, 38px); }
+  .code-view { grid-template-columns: 100%; margin-top: 22px; }
+  .code-pane + .code-pane { border-left: 0; border-top: 1px solid var(--rule); }
+  .code-pane h3 { padding: 14px 16px; font-size: 16px; }
+  .code-view pre code { font-size: clamp(11px, 2.92vw, 15px); line-height: 1.55; }
+  .binding-preview { gap: 12px; }
+  .binding-preview p { font-size: 14px; }
+}
