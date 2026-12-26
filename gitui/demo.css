@@ -328,9 +328,13 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 
 .markdown-story { grid-template-columns: 37% 57%; }
 .markdown-story .intro h2 { font-size: clamp(28px, 3vw, 42px); }
-#download { scroll-margin-top: 32px; }
+#download, #pro { scroll-margin-top: 32px; }
 #download .unlock-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 #download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
+#download .store-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 13px; font-size: 15px; }
+.store-links .link { margin-top: 0; min-height: 32px; font-weight: 500; }
+.store-links [data-store]:not([href^="https://"]),
+.store-links [data-store][href^="https://"] ~ [data-i18n="salesPending"] { display: none; }
 #download .primary { margin-top: 22px; font-weight: 550; }
 #download p[data-i18n=trialNote], #download-status { margin-top: 13px; font-size: 14px; }
 #download-status { color: var(--link); }
