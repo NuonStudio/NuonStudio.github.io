@@ -2,8 +2,6 @@
 (() => {
   const demo = document.querySelector('.readme-demo');
   if (!demo) return;
-  // Keep previously shared links to this example working.
-  if (location.hash === '#pro') location.replace('#markdown');
 
   const icon = paths => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
   const box = '<rect x="3" y="4" width="18" height="16" rx="2"/>';

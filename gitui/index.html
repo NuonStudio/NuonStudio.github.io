@@ -6,14 +6,14 @@
   <title data-i18n="gitTitleTag">GitUI — Native Git for Mac</title>
   <meta name="description" content="Trace changes to documents, designs and code with GitUI, a native Git client for Mac.">
   <link rel="icon" href="../assets/gitui.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=19"></script>
+  <script src="../preferences.js?v=20"></script>
   <link rel="stylesheet" href="../studio.css?v=17">
-  <link rel="stylesheet" href="../gitui/demo.css?v=15">
+  <link rel="stylesheet" href="../gitui/demo.css?v=16">
   <link rel="stylesheet" href="./readme.css?v=2">
   <script src="../locales/en.js?v=17" defer></script>
   <script src="../studio.js?v=13" defer></script>
   <script src="../gitui/demo.js?v=13" defer></script>
-  <script src="./readme.js?v=2" defer></script>
+  <script src="./readme.js?v=3" defer></script>
   <script src="./download.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -115,8 +115,17 @@
       <div class="points" id="download">
         <h3 data-i18n="freeUse">Free to use</h3>
         <p data-i18n="freeIntro">Manage up to three local repositories. Browse history, edit text, resolve conflicts and commit changes without signing in or going online.</p>
-        <h3 class="unlock-heading"><span data-i18n="unlocked">Unlock all features</span><small data-i18n="payment">One-time purchase, no renewals</small></h3>
+        <h3 class="unlock-heading" id="pro">GitUI Pro<small data-i18n="payment">Pay once · 3 devices · Free updates for life</small></h3>
         <p data-i18n="unlockedIntro">Manage unlimited local repositories and use SSH workspaces, a tabbed terminal and visual rebase. Compare Markdown, images, SVGs and text in office documents.</p>
+        <p class="store-links">
+          <!-- Add an href to each store only when its product is live. Use the public
+               https://mbd.pub/o/bread/ product URL or the international store’s HTTPS link.
+               Remove the href to disable that store. Never include credentials or order data. -->
+          <a class="link" data-store="mbd" rel="noreferrer"><span data-i18n="mainlandStore">Mainland China · Mianbaoduo</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="link" data-store="international" rel="noreferrer"><span data-i18n="internationalStore">International store</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <span data-i18n="salesPending">Licenses aren’t on sale yet.</span>
+          <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=GitUI%20Pro"><span data-i18n="contact">Contact</span><svg aria-hidden="true"><use href="#envelope"/></svg></a>
+        </p>
         <p data-i18n="trialNote">Try all features free for 14 days in the app. You need an internet connection to start the trial. You can keep using the free features when it ends.</p>
         <a class="primary" data-release href="https://github.com/NuonStudio/GitUI/releases"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="download">Download GitUI for Mac</span></a>
         <p role="status" id="download-status" tabindex="-1" hidden></p>
