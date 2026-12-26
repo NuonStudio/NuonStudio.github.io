@@ -1,0 +1,122 @@
+.lcd {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 22fr) minmax(0, 113fr);
+  background: black;
+  color: #fafafa;
+  color-scheme: dark;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lcd > [hidden] { display: none !important; }
+.lcd .dashboard {
+  display: grid;
+  grid-template-columns: 122fr 104fr;
+  gap: 2.5cqw;
+  padding: 1.25cqw 1.667cqw;
+  font-size: 5.12cqw;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: auto;
+}
+.lcd .modes, .lcd .setpoint, .lcd .toggles {
+  border: max(.417cqw, 1px) solid #2e2e34;
+  border-radius: 2.9cqw;
+}
+.lcd .modes {
+  margin: 1.25cqw 1.667cqw 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.667cqw;
+  padding: .417cqw;
+  background: #0a0a0c;
+  font-size: 4.15cqw;
+  color: #a1a1aa;
+}
+.lcd .modes button {
+  position: relative;
+  justify-content: center;
+  color: #b6b6bf;
+  padding: 0;
+  border-radius: 1.67cqw;
+}
+.lcd .modes button::before { content: ""; position: absolute; inset: -1.25cqw -.7cqw; }
+.lcd .modes button[aria-pressed=true] {
+  color: #fff;
+  background: #2b2b30;
+}
+.lcd .gauge { position: relative; cursor: crosshair; touch-action: none; }
+.lcd .gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
+.lcd .gauge text { pointer-events: none; }
+.lcd .gauge .reading { font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+.lcd .settings { display: grid; grid-template-rows: 11.667cqw 1fr; gap: 2.5cqw; }
+.lcd button {
+  justify-content: space-between;
+  padding-inline: 3cqw;
+  touch-action: manipulation;
+  color: #fafafa;
+}
+.lcd :focus-visible { outline: max(.65cqw, 1px) solid #8bdaff; outline-offset: -.65cqw; }
+.lcd button:active { background: #202027; }
+.lcd .setpoint { color: #b8b8c1; }
+.lcd .setpoint b { color: #ff822c; font-weight: 600; }
+.lcd .toggles { display: grid; grid-template-rows: 1fr 1fr; }
+.lcd .toggles button { position: relative; border-radius: 2.5cqw; }
+.lcd .toggles button:first-child::after {
+  content: "";
+  position: absolute;
+  inset: auto 3cqw 0;
+  height: max(.417cqw, 1px);
+  background: #242429;
+}
+.lcd .toggles i {
+  background: #303036;
+  border-radius: 5cqw;
+  width: 13.333cqw;
+  padding: .833cqw;
+}
+.lcd .toggles i::after {
+  content: "";
+  display: block;
+  width: 5.833cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+.lcd [aria-checked=true] i { background: #ff7a18; }
+.lcd [aria-checked=true]:last-child i { background: #147ce5; }
+.lcd [aria-checked=true] i::after { transform: translateX(100%); }
+.lcd .visual { padding: 0; min-height: 0; min-width: 0; }
+.visual canvas { display: block; width: 100%; height: 100%; }
+.lcd .nodes {
+  padding: 1.25cqw 1.667cqw;
+  font: 500 4.4cqw/1 -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-rows: 7.08cqw 1fr;
+}
+.node-header { display: flex; justify-content: space-between; padding: .52cqw 1.66cqw 0; color: #a1a1aa; }
+.node-header span { color: #ff8930; }
+.node-list { display: grid; grid-template-rows: repeat(4, 1fr); gap: 1cqw; cursor: ns-resize; touch-action: none; }
+.node-list [role=option] {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  padding-inline: 2.5cqw;
+  border-radius: 2.08cqw;
+  border: max(1px, .417cqw) solid #28282e;
+}
+.node-list [aria-selected=true] { background: #1c0d03; color: #ff7a18; border-color: currentColor; }
+.node-list i { display: block; width: 2.1cqw; height: 2.1cqw; border-radius: 50%; background: #10b981; }
+.node-list .warning i { background: #f59e0b; }
+.node-list span:last-child { margin-left: auto; color: #b6b6bf; }
+@media (hover: hover) {
+  .lcd button:hover { background: #ffffff0f; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lcd .toggles i { transition: background-color .18s; }
+  .lcd .toggles i::after { transition: transform .18s ease; }
+}

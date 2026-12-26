@@ -3,36 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-title-zh="NuonStudio — 嵌入式图形与原生桌面应用">NuonStudio — Embedded graphics and native desktop apps</title>
+  <title data-i18n="homeTitleTag">NuonStudio — Embedded graphics and native desktop apps</title>
   <meta name="description" content="NuonStudio builds Nuon, a cross-platform 2D rendering engine for embedded devices and desktop apps, and GitUI for Mac.">
-  <link rel="icon" href="./assets/nuonstudio.svg" type="image/svg+xml">
-  <script src="./preferences.js"></script>
-  <link rel="stylesheet" href="./studio.css">
-  <link rel="stylesheet" href="./gitui/demo.css">
-  <script src="./studio.js" defer></script>
-  <script src="./gitui/demo.js" defer></script>
+  <link rel="icon" href="./assets/nuonstudio.svg?v=2" type="image/svg+xml">
+  <script src="./preferences.js?v=19"></script>
+  <link rel="stylesheet" href="./studio.css?v=17">
+  <link rel="stylesheet" href="./gitui/demo.css?v=15">
+  <script src="./locales/en.js?v=17" defer></script>
+  <script src="./studio.js?v=13" defer></script>
+  <script src="./gitui/demo.js?v=13" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H6a3 3 0 0 0-3 3v7a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="./assets/nuonstudio.svg" width="36" height="36" alt="">NuonStudio</a>
+      <a class="brand" href="#top"><img src="./assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
-        <a href="./nuon/">Nuon <span data-en>Engine</span><span data-zh>引擎</span></a>
+        <a href="./nuon/">Nuon <span data-i18n="engine">Engine</span></a>
         <a href="./gitui/">GitUI</a>
-        <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Licensing</span><span data-zh>商业咨询</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-      </nav>
-      <div class="tools">
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
         <button id="toggleTheme" type="button" aria-label="Switch theme">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
         </button>
-        <button id="toggleLang" type="button"><span data-en lang="zh-CN">中文</span><span data-zh lang="en">EN</span></button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
         <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
       </div>
     </div>
@@ -40,32 +58,75 @@
   <main>
     <section class="wrap hero">
       <div class="copy">
-        <h1 data-en>Native apps.<br><span>Light by design.</span></h1>
-        <h1 data-zh>轻快的体验，<br><span>从底层开始。</span></h1>
-        <p data-en>We’re an independent software studio building Nuon, a rendering engine for embedded devices and native desktop apps.</p>
-        <p data-zh>NuonStudio 是一家独立软件工作室。<span>从嵌入式设备到桌面应用，轻快源自 Nuon。</span></p>
+        <h1 data-i18n="homeHero">Native apps.<br><span>Light by design.</span></h1>
+        <p data-i18n="homeIntro">We’re an independent studio building Nuon, a 2D rendering engine for embedded displays and native apps, and GitUI for Mac.</p>
         <div class="actions">
-          <a class="primary" href="#nuon"><span data-en>Nuon Engine</span><span data-zh>探索 Nuon 引擎</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#gitui"><span data-en>Explore GitUI</span><span data-zh>了解 GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a class="primary" href="./nuon/"><span data-i18n="exploreNuon">Nuon Engine</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#gitui"><span data-i18n="exploreGit">Explore GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
-      <div class="art" aria-hidden="true"></div>
+      <button class="art" type="button" aria-pressed="false" aria-label="Separate the Nuon logo layers" data-aria="logoLayers">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="mark-slate" x1="15%" y1="15%" x2="85%" y2="95%">
+              <stop stop-color="var(--slate-start)"/>
+              <stop offset=".55" stop-color="var(--slate-mid)"/>
+              <stop offset="1" stop-color="var(--slate-end)"/>
+            </linearGradient>
+            <linearGradient id="mark-blue" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop stop-color="var(--blue-start)"/>
+              <stop offset=".45" stop-color="var(--blue-mid)"/>
+              <stop offset="1" stop-color="var(--blue-end)"/>
+            </linearGradient>
+            <g id="nuon-mark">
+              <path fill="var(--shade, url(#mark-slate))" d="M 9.50 54.00 Q 5.29 54.00 6.17 49.88 L 13.40 16.19 Q 14.39 11.58 17.18 15.38 L 42.63 50.19 Q 45.41 54.00 40.69 54.00 L 38.45 54.00 Q 33.73 54.00 30.95 50.19 L 21.36 37.08 Q 19.51 34.54 18.85 37.61 L 16.21 49.88 Q 15.33 54.00 11.11 54.00 Z"/>
+              <path fill="var(--shade, url(#mark-blue))" d="M 54.50 10.00 Q 58.71 10.00 57.83 14.12 L 50.60 47.81 Q 49.61 52.42 46.82 48.62 L 21.37 13.81 Q 18.59 10.00 23.31 10.00 L 25.55 10.00 Q 30.27 10.00 33.05 13.81 L 42.64 26.92 Q 44.49 29.46 45.15 26.39 L 47.79 14.12 Q 48.67 10.00 52.89 10.00 Z"/>
+            </g>
+          </defs>
+          <use class="back" href="#nuon-mark"/>
+          <use class="middle" href="#nuon-mark"/>
+          <use class="front" href="#nuon-mark"/>
+          <use href="#nuon-mark"/>
+        </svg>
+      </button>
     </section>
 
     <section id="nuon" class="wrap feature">
       <div class="intro">
-        <h2>Nuon <span data-en>Engine</span><span data-zh>引擎</span></h2>
-        <h3 data-en>One design. Every pixel in place.</h3>
-        <h3 data-zh>跨越平台，精确到每个像素。</h3>
-        <p data-en>We put 20 years of rendering experience into Nuon. From smartwatches to in-car displays, our cross-platform 2D engine keeps interfaces responsive on a tight power and memory budget.</p>
-        <p data-zh>Nuon 是一款凝聚了 20 年渲染经验的跨平台 2D 引擎，尤其适合对功耗和内存要求严苛的嵌入式产品。从智能手表到车载中控，轻触即应，滑动跟手。</p>
+        <h2>Nuon <span data-i18n="engine">Engine</span></h2>
+        <h3 data-i18n="benefits">Fluid motion. Minimal power.</h3>
+        <p data-i18n="nuonSummary">Nuon is a rendering engine for wearables, medical devices and industrial instruments, built entirely in Rust with no third-party dependencies. It pauses rendering when the screen is still to save power. With <a href="./nuon/#memory">zero runtime heap allocations</a> in the embedded rendering core, teams can plan memory use for vehicle displays and spacecraft instruments.</p>
+        <a class="home-benchmark" href="./nuon/#m5stack">
+          <strong data-number="6.96">6.96×</strong>
+          <span>
+            <b data-i18n="m5Title">M5Stack benchmark · Nuon vs LVGL</b>
+            <span data-i18n="m5Intro">When updating stereo level meters and a heatmap together on the same ESP32, Nuon took <em>85.7% less time</em> per frame than LVGL.</span>
+            <small>
+              <span>Nuon <span data-number="1.10">1.10</span>–<span data-number="1.17">1.17</span>&nbsp;ms</span>
+              <span>LVGL <span data-number="7.81">7.81</span>–<span data-number="8.06">8.06</span>&nbsp;ms</span>
+            </small>
+          </span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
         <div class="actions">
-          <a class="primary" href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Engine%20Commercial%20Licensing"><span data-en>Commercial licensing</span><span data-zh>咨询商业授权</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-          <a href="./nuon/"><span data-en>Inside Nuon</span><span data-zh>了解引擎</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <div class="licensing">
+            <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Licensing%20and%20Services">
+              <span class="mail-label"><span data-i18n="serviceInquiry">Licensing and technical services</span><svg aria-hidden="true"><use href="#external"/></svg></span>
+              <strong>nuonstudio.dev@gmail.com</strong>
+            </a>
+            <button type="button" class="copy-email" aria-label="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <a href="./nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="layers" aria-hidden="true">
-        <div class="stack"><i></i><i></i><i></i><i><img src="./assets/nuonstudio.svg" width="160" height="160" alt=""></i></div>
+        <div class="stack">
+          <i class="base"></i>
+          <i class="glass"></i>
+          <i class="glass"></i>
+          <i class="lid"><img src="./assets/nuonstudio.svg?v=2" width="256" height="256" alt=""></i>
+        </div>
       </div>
     </section>
 
@@ -73,14 +134,12 @@
       <div class="feature">
         <div class="intro">
           <h2 id="gitui-title"><img src="./assets/gitui.svg" width="60" height="60" alt="">GitUI <span>for Mac</span></h2>
-          <h3 data-en>AI changed a thousand lines.<br>One might matter most.</h3>
-          <h3 data-zh>AI 改了上千行。<br>你在意的，可能只有一行。</h3>
-          <p data-en>Follow the history of your documents, designs and code. See how your project evolved and find the one line that made a difference.</p>
-          <p data-zh>从文档、设计稿到代码，每一次修改都有迹可循。用 GitUI 看清项目如何演进，找到真正重要的那一行。</p>
-          <a class="link" href="./gitui/"><span data-en>Discover GitUI and GitUI Pro</span><span data-zh>了解 GitUI 和专业版</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <h3 data-i18n="homeGitTitle">AI changed a thousand lines.<br>One might matter most.</h3>
+          <p data-i18n="homeGitIntro">Follow the history of your documents, designs and code. See how your project evolved and find the one line that made a difference.</p>
+          <a class="link" href="./gitui/"><span data-i18n="gitLink">Discover GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
         <figure class="stage compact">
-          <figcaption><span data-en>Select a commit to see what changed.</span><span data-zh>选择一条提交，查看改动。</span></figcaption>
+          <figcaption><span data-i18n="chooseCommit">Select a commit to see what changed.</span></figcaption>
         </figure>
       </div>
     </section>
