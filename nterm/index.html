@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="termTitleTag">nTerm — Free native terminal for Mac</title>
+  <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
+  <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
+  <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
+  <script src="../preferences.js?v=36"></script>
+  <link rel="stylesheet" href="../studio.css?v=23">
+  <link rel="stylesheet" href="./terminal.css?v=1">
+  <script src="../locales/en.js?v=21" defer></script>
+  <script src="../studio.js?v=17" defer></script>
+  <script src="./terminal.js?v=1" defer></script>
+  <noscript>
+    <style>
+      .terminal .titlebar > *, .terminal figcaption { display: none; }
+      .terminal .titlebar .lights { display: flex; }
+      .titlebar::after { content: "zsh"; }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="shell-icon" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m10 0h7"/></symbol>
+    <symbol id="log-icon" viewBox="0 0 24 24"><path d="M4 5h16M4 10h11M4 15h16M4 20h9"/></symbol>
+    <symbol id="monitor-icon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16m3-8h4m-2-2v4"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
+        <a data-product href="../gitui/">GitUI</a>
+        <a data-product="nterm" href="#top" aria-current="page">nTerm</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap app-hero">
+      <div class="copy">
+        <div class="product-name">
+          <img src="../assets/nterm.svg" width="42" height="42" alt="">nTerm <span>for Mac</span>
+          <small data-i18n="termFree">Free</small>
+        </div>
+        <h1 data-i18n="termHero">Responsive typing. <br><span>Smooth scrolling.</span></h1>
+        <p data-i18n="termIntro">Run a build in one pane and watch htop in the other. Scroll back to the first error as the log grows.</p>
+        <div class="actions">
+          <a href="#performance" class="primary"><span data-i18n="termCompare">Compare with iTerm2</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="../nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+      </div>
+      <figure class="terminal">
+        <div class="window split">
+          <div class="titlebar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="sessions">
+              <button type="button" aria-controls="shell" aria-pressed="true"><svg aria-hidden="true"><use href="#shell-icon"/></svg>zsh</button>
+              <button type="button" aria-controls="logs" aria-pressed="false"><svg aria-hidden="true"><use href="#log-icon"/></svg>server.log</button>
+              <button type="button" aria-controls="monitor" aria-pressed="false"><svg aria-hidden="true"><use href="#monitor-icon"/></svg>htop</button>
+            </div>
+            <button class="split-toggle" type="button" aria-controls="monitor" aria-label="Split panes" data-aria="termSplit" aria-pressed="true"><svg aria-hidden="true"><use href="#split"/></svg></button>
+            <button class="theme-toggle" type="button" data-action="theme" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg></button>
+          </div>
+          <div class="panes">
+            <pre id="shell"><span class="prompt">studio</span> git status -sb
+<span class="muted">##</span> <b>main</b>...<em>origin/main</em>
+ <em>M</em> src/router.rs
+ <em>M</em> tests/routes.rs
+
+<span class="prompt">studio</span> cargo test
+   <b>Compiling</b> studio v0.1.0
+    <b>Finished</b> test profile
+     <b>Running</b> tests/routes.rs
+
+running 3 tests
+test routes::home ... <b>ok</b>
+test routes::search ... <b>ok</b>
+test routes::health ... <b>ok</b>
+
+test result: <b>ok</b>. 3 passed; 0 failed
+
+<span class="prompt">studio</span> <i class="cursor"></i></pre>
+            <pre id="logs" tabindex="0" hidden><span class="prompt">studio</span> tail -n 100 server.log
+</pre>
+            <div id="monitor" role="img" aria-label="Example htop process list" data-aria="termMonitor">
+              <div class="meters">
+                <span><strong>1</strong><i style="--level: 34%"></i>34%</span><span><strong>5</strong><i style="--level: 19%"></i>19%</span>
+                <span><strong>2</strong><i style="--level: 12%"></i>12%</span><span><strong>6</strong><i style="--level: 44%"></i>44%</span>
+                <span><strong>3</strong><i style="--level: 57%"></i>57%</span><span><strong>7</strong><i style="--level: 24%"></i>24%</span>
+                <span><strong>4</strong><i style="--level: 22%"></i>22%</span><span><strong>8</strong><i style="--level: 10%"></i>10%</span>
+                <span><strong>Mem</strong><i style="--level: 39%"></i>6.2G/16G</span><div>Tasks: <b>82</b>, <b>2</b> running</div>
+                <span><strong>Swp</strong><i style="--level: 0%"></i>0K/0K</span><div>Uptime: <b>02:48:17</b></div>
+              </div>
+              <pre class="processes"><span class="columns">  PID<span class="res"> USER      RES </span> S  CPU%  MEM%  Command</span>
+<span class="selected"> 2714<span class="res"> dev      128M </span> R   5.4   0.8  rustc</span>
+ 2711<span class="res"> dev       46M </span> S   2.8   0.3  cargo
+ 2436<span class="res"> dev       83M </span> S   2.1   0.5  node
+ 2581<span class="res"> dev       37M </span> S   1.4   0.2  python3
+ 2680<span class="res"> dev     6120K </span> R   0.7   0.0  htop
+ 2402<span class="res"> dev       21M </span> S   0.3   0.1  nvim
+ 1892<span class="res"> dev     4208K </span> S   0.0   0.0  zsh
+ 2124<span class="res"> dev     3216K </span> S   0.0   0.0  ssh
+ 2406<span class="res"> dev     2876K </span> S   0.0   0.0  tail</pre>
+              <div class="keys">F1<span>Help</span>F2<span>Setup</span>F3<span>Search</span>F4<span>Filter</span>F5<span>Tree</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption data-i18n="termHint">Interactive preview · Select server.log and scroll through the requests.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap story" id="performance" aria-labelledby="comparison">
+      <div class="intro">
+        <div class="eyebrow" id="comparison">nTerm vs iTerm2</div>
+        <h2 data-i18n="termResult"><span>95% less CPU</span><br>with htop running.</h2>
+        <p data-i18n="termSummary">On our test Mac, nTerm opened a window and got its first output from zsh in 235&nbsp;ms. At rest, it used less than half the memory of iTerm2.</p>
+      </div>
+      <div class="results">
+        <table aria-labelledby="comparison">
+          <thead>
+            <tr><th scope="col" data-i18n="termScenario">Everyday use</th><th scope="col">nTerm</th><th scope="col">iTerm2</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="termStatic">Idle CPU</th>
+              <td data-number="0.023">0.023%</td>
+              <td data-number="0.528">0.528%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termHtop">CPU with htop</th>
+              <td data-number="0.18">0.18%</td>
+              <td data-number="4.01">4.01%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termMemory">Idle memory</th>
+              <td data-number="46.0">46.0&nbsp;MiB</td>
+              <td data-number="122.4">122.4&nbsp;MiB</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termOpen">Open window</th>
+              <td data-number="235">235&nbsp;ms</td>
+              <td data-number="1187">1187&nbsp;ms</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termClose">Close window</th>
+              <td data-number="68">68&nbsp;ms</td>
+              <td data-number="133">133&nbsp;ms</td>
+            </tr>
+          </tbody>
+        </table>
+        <details>
+          <summary data-i18n="termTest">How we tested</summary>
+          <p>Apple M2 · macOS 27.0.1 · nTerm 0.1.0 · iTerm2 3.7.11 · htop 3.5.0</p>
+          <p data-i18n="termSetup">We tested one 117 × 32 window at font size 14 on the same Mac. An isolated zsh session skipped personal startup scripts. Results are medians of three runs per app after warm-up.</p>
+          <p data-i18n="termResources">We sampled each terminal’s main process for 12 seconds at rest with the cursor hidden, then for 12 seconds with htop showing 22 test processes and refreshing once a second. CPU is relative to one core. Memory is the physical footprint at rest.</p>
+          <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
+          <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>

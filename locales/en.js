@@ -6,6 +6,8 @@ locales.en = {
   "light": "Use light mode",
   "dark": "Use dark mode",
   "menu": "Menu",
+  "termMonitor": "Example htop process list",
+  "termSplit": "Split panes",
   "licensesTitle": "Components and licenses · GitUI",
   "licensesHeading": "Components and licenses",
   "licensesEngine": "In-house engine",
