@@ -4,7 +4,6 @@ locales.de = {
   "termGetIntro": "Ein kostenloses natives Terminal für Macs mit Apple Chip. Die Oberfläche der App ist auf Chinesisch.",
   "termDMG": "DMG laden",
   "termGuide": "Installationsanleitung",
-  "termDistribution": "NuonStudio vertreibt nTerm direkt. Die App ist nicht im Mac App Store erhältlich.",
   "termCheck": "SHA-256 prüfen",
   "termHashHelp": "Vergleichen Sie vor dem Öffnen die SHA-256-Prüfsumme der DMG-Datei mit der Angabe für diese Datei auf GitHub Releases.",
   "termInstall": "nTerm installieren",

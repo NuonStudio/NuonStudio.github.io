@@ -27,15 +27,16 @@ test('the installer links to its guide and shows file details before expanding v
   assert.match(summary, /data-i18n="termCheck"/);
 });
 
-test('nTerm explains direct distribution and first launch in every supported language', () => {
+test('nTerm keeps verification and first launch guidance without a store notice', () => {
+  assert.doesNotMatch(html, /termDistribution|Mac App Store/);
   for (const [, lang] of html.matchAll(/<option value="([a-z]+)"/g)) {
     const locales = {};
     if (lang !== 'en') runInNewContext(readFileSync('locales/' + lang + '.js', 'utf8'), {locales});
+    assert.equal(locales[lang]?.termDistribution, undefined, lang);
     const phrase = key => lang === 'en'
       ? html.match(new RegExp('data-i18n="' + key + '">([^<]+)'))[1]
       : locales[lang][key];
     assert.ok(phrase('termGuide')?.trim(), lang);
-    assert.match(phrase('termDistribution'), /NuonStudio.*Mac App Store/, lang);
     assert.match(phrase('termOpenHelp'), /SHA-256/, lang);
     assert.match(phrase('termFirstHelp'), /nTerm/, lang);
   }
