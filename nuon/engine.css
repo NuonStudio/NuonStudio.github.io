@@ -56,6 +56,30 @@
   background: radial-gradient(var(--dots) .87px, transparent 1.15px) center / 24px 24px;
   mask-image: radial-gradient(ellipse closest-side, black, transparent);
 }
+/* Draw in the same coordinate system as the plates. Leave the copy and links untouched. */
+.product-hero .hero-wave {
+  position: absolute;
+  z-index: -1;
+  width: calc(3 * var(--size));
+  height: calc(1.8 * var(--size));
+  pointer-events: none;
+  --clear: min(22vw + max(0px, 25vw - 260px), 354px);
+  mask-image:
+    linear-gradient(to right, transparent calc(50% - var(--clear)), black calc(50% - var(--clear) + 82px)),
+    radial-gradient(ellipse 51% 50%, black 48%, #000e 67%, transparent);
+  mask-composite: intersect;
+}
+.product-hero .layers.has-wave::after { opacity: .52; }
+/* Project each plate separately so the depth survives WebKit layer flattening. */
+.product-hero .layers.has-wave .stack {
+  position: relative;
+  transform-style: flat;
+  transform: none;
+  transition: none;
+}
+.product-hero .layers.has-wave .stack i {
+  transform: var(--wave-projection, rotateX(59deg) rotateZ(-45deg)) translateZ(var(--depth));
+}
 .down { transform: rotate(90deg); }
 .product-hero .actions { flex-direction: column; align-items: start; gap: 18px; margin-top: 28px; }
 .jump-links { display: flex; flex-wrap: wrap; gap: 4px clamp(14px, 2vw, 22px); color: var(--secondary); font-size: clamp(14px, 1.45vw, 15px); }
@@ -209,6 +233,9 @@
   .product-hero h1 { font-size: clamp(38px, 10.9vw, 58px); }
   .product-hero .copy p, .product-hero .copy p:lang(zh) { font-size: clamp(14px, 3.9vw, 16px); max-width: 395px; }
   .product-hero .layers { --size: min(54vw, 228px); }
+  .product-hero .hero-wave {
+    mask-image: radial-gradient(ellipse 48% 46%, black 51%, #000c 78%, transparent);
+  }
   .product-hero .actions { gap: 14px; align-items: center; }
   .jump-links { justify-content: center; gap: 5px 14px; font-size: clamp(12px, 3.5vw, 14px); }
   #applications, .performance, .licensing-end { max-width: 540px; }
@@ -277,4 +304,8 @@
   #expand-tests { padding-inline: 14px; }
   #results { scroll-margin-top: 126px; padding-top: 32px; }
   .render-support { font-size: 14px; }
+}
+
+@media print {
+  .hero-wave { display: none; }
 }
