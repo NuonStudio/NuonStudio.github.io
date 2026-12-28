@@ -7,9 +7,9 @@
   <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=36"></script>
+  <script src="../preferences.js?v=43"></script>
   <link rel="stylesheet" href="../studio.css?v=23">
-  <link rel="stylesheet" href="./terminal.css?v=1">
+  <link rel="stylesheet" href="./terminal.css?v=7">
   <script src="../locales/en.js?v=21" defer></script>
   <script src="../studio.js?v=17" defer></script>
   <script src="./terminal.js?v=1" defer></script>
@@ -143,48 +143,77 @@ test result: <b>ok</b>. 3 passed; 0 failed
 
     <section class="wrap story" id="performance" aria-labelledby="comparison">
       <div class="intro">
-        <div class="eyebrow" id="comparison">nTerm vs iTerm2</div>
+        <div id="comparison"><span>nTerm</span> <span class="versus">vs</span> iTerm2</div>
         <h2 data-i18n="termResult"><span>95% less CPU</span><br>with htop running.</h2>
-        <p data-i18n="termSummary">On our test Mac, nTerm opened a window and got its first output from zsh in 235&nbsp;ms. At rest, it used less than half the memory of iTerm2.</p>
+        <p data-i18n="termSummary">On our test Mac, nTerm opened in 235&nbsp;ms and used about 74% less CPU than iTerm2 when scrolling quickly through logs.</p>
       </div>
       <div class="results">
         <table aria-labelledby="comparison">
+          <colgroup span="2"></colgroup>
+          <colgroup span="3"></colgroup>
           <thead>
-            <tr><th scope="col" data-i18n="termScenario">Everyday use</th><th scope="col">nTerm</th><th scope="col">iTerm2</th></tr>
+            <tr>
+              <th scope="colgroup" colspan="2" data-i18n="termScenario">Everyday use</th>
+              <th scope="col">nTerm</th>
+              <th scope="col">iTerm2 <span class="version">3.7.11</span></th>
+              <th scope="col" data-i18n="termSavings">Savings</th>
+            </tr>
           </thead>
+          <tbody class="idle">
+            <tr>
+              <th scope="rowgroup" rowspan="2" data-i18n="termStatic">Idle CPU</th>
+              <th scope="row" data-i18n="termCursor">Cursor hidden</th>
+              <td data-number="0">0%</td>
+              <td data-number="0.5">0.5%</td>
+              <td data-number="96">96%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termCursorBlink">Cursor blinking</th>
+              <td data-number="0.26">0.26%</td>
+              <td data-number="4.47">4.47%</td>
+              <td data-number="94">94%</td>
+            </tr>
+          </tbody>
           <tbody>
             <tr>
-              <th scope="row" data-i18n="termStatic">Idle CPU</th>
-              <td data-number="0.023">0.023%</td>
-              <td data-number="0.528">0.528%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termHtop">CPU with htop</th>
+              <th scope="row" colspan="2" data-i18n="termHtop">CPU with htop</th>
               <td data-number="0.18">0.18%</td>
               <td data-number="4.01">4.01%</td>
+              <td data-number="95">95%</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="termMemory">Idle memory</th>
+              <th scope="row" colspan="2" data-i18n="termScroll">CPU during fast scrolling</th>
+              <td data-number="7.75">7.75%</td>
+              <td data-number="30.05">30.05%</td>
+              <td data-number="74">74%</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="2" data-i18n="termMemory">Idle memory</th>
               <td data-number="46.0">46.0&nbsp;MiB</td>
               <td data-number="122.4">122.4&nbsp;MiB</td>
+              <td data-number="62">62%</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="termOpen">Open window</th>
+              <th scope="row" colspan="2" data-i18n="termOpen">Open window</th>
               <td data-number="235">235&nbsp;ms</td>
               <td data-number="1187">1187&nbsp;ms</td>
+              <td data-number="80">80%</td>
             </tr>
             <tr>
-              <th scope="row" data-i18n="termClose">Close window</th>
+              <th scope="row" colspan="2" data-i18n="termClose">Close window</th>
               <td data-number="68">68&nbsp;ms</td>
               <td data-number="133">133&nbsp;ms</td>
+              <td data-number="49">49%</td>
             </tr>
           </tbody>
         </table>
         <details>
           <summary data-i18n="termTest">How we tested</summary>
           <p>Apple M2 · macOS 27.0.1 · nTerm 0.1.0 · iTerm2 3.7.11 · htop 3.5.0</p>
-          <p data-i18n="termSetup">We tested one 117 × 32 window at font size 14 on the same Mac. An isolated zsh session skipped personal startup scripts. Results are medians of three runs per app after warm-up.</p>
-          <p data-i18n="termResources">We sampled each terminal’s main process for 12 seconds at rest with the cursor hidden, then for 12 seconds with htop showing 22 test processes and refreshing once a second. CPU is relative to one core. Memory is the physical footprint at rest.</p>
+          <p data-i18n="termSetup">We compared nTerm and iTerm2 3.7.11 on the same Mac, each with one window at font size 14. We used a 117 × 32 grid, or 209 × 50 for scrolling. An isolated zsh session skipped personal startup scripts. We report the median of three runs after warm-up.</p>
+          <p data-i18n="termSavingsNote">Savings show how much less CPU, memory or time nTerm used compared with iTerm2, based on the unrounded medians.</p>
+          <p data-i18n="termWorkloads">We measured idle CPU in the foreground with the cursor hidden and again with it blinking. htop refreshed 22 test processes once a second. We replayed a fast scroll through the same 5,000-line color log, moving back 360 lines per second.</p>
+          <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. With the cursor hidden, we rounded CPU usage to one decimal place and measured physical memory at rest.</p>
           <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
           <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
         </details>
