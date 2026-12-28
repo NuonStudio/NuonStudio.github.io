@@ -309,14 +309,11 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 .store-links [data-store]:not([href^="https://"]),
 .store-links [data-store][href^="https://"] ~ [data-i18n="salesPending"] { display: none; }
 #download .primary { margin-top: 22px; font-weight: 550; }
-#download p[data-i18n=trialNote], #download-status { margin-top: 13px; font-size: 14px; }
+#download p[data-i18n=trialNote] { margin-top: 13px; font-size: 14px; }
 .license-help { margin-top: 12px; font-size: 14px; }
 .license-help summary { color: var(--link); cursor: pointer; font-weight: 500; }
 .license-help summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .license-help p { margin-top: 10px; }
-#download-status { color: var(--link); }
-#download-status a { text-decoration: underline; text-underline-offset: 3px; }
-[data-release][aria-busy=true] { opacity: .6; cursor: progress; }
 @media (max-width: 620px) {
   .git-hero .actions { gap: 14px; }
 }

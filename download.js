@@ -3,8 +3,13 @@
   const buttons = document.querySelectorAll('a[data-release]');
   const status = document.querySelector('#download-status');
   const releases = buttons[0].href;
-  const endpoint = 'https://api.github.com/repos/NuonStudio/GitUI/releases';
+  const endpoint = 'https://api.github.com/repos' + buttons[0].pathname;
   let checking = false;
+
+  function hasMacInstaller(list) {
+    return list?.some(release => !release.draft && !release.prerelease &&
+      release.assets.some(asset => /\.(dmg|pkg)$|(?:macos|mac|darwin).*\.zip$/i.test(asset.name)));
+  }
 
   async function check(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -19,14 +24,14 @@
         signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'
       });
       if (!response.ok && response.status !== 404) throw new Error('Release check failed');
-      const list = response.ok ? await response.json() : [];
-      if (list.some(release => !release.draft && !release.prerelease &&
-        release.assets.some(asset => /\.(dmg|pkg)$|(?:macos|mac|darwin).*\.zip$/i.test(asset.name)))) {
+      const result = response.ok ? await response.json() : null;
+      if (hasMacInstaller(result)) {
+        status.hidden = true;
         location.assign(releases);
         return;
       }
       status.dataset.message = 'downloadPending';
-      status.textContent = messages.downloadPending;
+      status.textContent = messages[status.dataset.message];
     } catch {
       // Keep a direct path to the release list when the API is offline or rate limited.
       const explanation = document.createElement('span');
@@ -44,7 +49,8 @@
     }
     status.hidden = false;
     status.focus({preventScroll: true});
-    status.scrollIntoView({block: 'center'});
+    const bounds = status.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > innerHeight) status.scrollIntoView({block: 'center'});
   }
   buttons.forEach(link => link.addEventListener('click', check));
 })();

@@ -25,7 +25,7 @@ for (const link of productLinks) {
   const item = document.createElement('li');
   const name = link.textContent;
   const description = terminal
-    ? '<span data-i18n="termDescription">Free terminal for Mac</span> · <span data-i18n="comingSoon">Coming soon</span>'
+    ? '<span data-i18n="termDescription">Free terminal for Mac</span>'
     : '<span data-i18n="gitDescription">Git client for Mac</span>';
   link.innerHTML = `
     <img class="${terminal ? 'terminal-icon' : ''}" src="${productAssets}${name.toLowerCase()}.svg" width="36" height="36" alt="">

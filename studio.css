@@ -551,6 +551,10 @@ footer span { margin-right: auto; }
 .app-hero .copy p { max-width: none; margin-top: 14px; line-height: 1.5; font-size: clamp(16px, 1.26vw, 18px); }
 .app-hero .actions { margin-top: 20px; font-size: 15px; }
 .app-hero .primary { padding: 10px 20px; }
+.app-hero #download { scroll-margin-top: 40vh; }
+[data-release][aria-busy=true] { opacity: .6; cursor: progress; }
+#download-status { margin-top: 13px; font-size: 14px; color: var(--link); }
+#download-status a { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 901px) {
   .app-hero h1 br { display: none; }
   .app-hero h1:is(:lang(de), :lang(fr)) span { margin-left: .24em; }
@@ -565,6 +569,6 @@ footer span { margin-right: auto; }
   .app-hero .product-name { font-size: 19px; margin-bottom: 12px; }
   .app-hero .product-name img { width: 35px; height: 35px; }
   .app-hero .copy p { font-size: 15px; line-height: 1.62; }
-  .app-hero .actions { font-size: 14px; }
+  .app-hero .actions { font-size: 14px; gap: 6px 14px; }
   .app-hero .primary { padding-inline: 14px; }
 }

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="termGetTitle">Download nTerm for Mac — NuonStudio</title>
+  <meta name="description" content="Download nTerm, a free native terminal for Macs with Apple silicon.">
+  <link rel="canonical" href="https://nuonstudio.github.io/nterm/download/">
+  <link rel="icon" href="../../assets/nterm.svg" type="image/svg+xml">
+  <script src="../../preferences.js?v=46"></script>
+  <link rel="stylesheet" href="../../studio.css?v=24">
+  <link rel="stylesheet" href="./installer.css?v=3">
+  <script src="../../locales/en.js?v=22" defer></script>
+  <script src="../../studio.js?v=18" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../"><img src="../../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
+        <a data-product href="../../gitui/">GitUI</a>
+        <a data-product="nterm" href="../" aria-current="location">nTerm</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap installer">
+      <div class="copy">
+        <a class="return" href="../"><svg aria-hidden="true"><use href="#forward"/></svg><span data-i18n="termOverview">Explore nTerm</span></a>
+        <h1><img src="../../assets/nterm.svg" width="76" height="76" alt="">nTerm <span>for Mac</span></h1>
+        <p data-i18n="termGetIntro">A free native terminal for Macs with Apple silicon. The app interface is in Chinese.</p>
+        <div class="actions">
+          <a href="https://github.com/NuonStudio/nTerm/releases" target="_blank" rel="noopener noreferrer" class="primary">
+            <svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="termDMG">Download DMG</span>
+          </a>
+          <span class="version">DMG · arm64</span>
+        </div>
+        <div class="distribution" data-i18n="termDistribution">NuonStudio distributes nTerm directly. It’s not available on the Mac App Store.</div>
+        <details>
+          <summary><svg aria-hidden="true"><use href="#forward"/></svg><span data-i18n="termCheck">Verify SHA-256</span></summary>
+          <p data-i18n="termHashHelp">Compare the SHA-256 of the downloaded DMG with the digest shown for that file on GitHub Releases before opening it.</p>
+        </details>
+      </div>
+      <figure>
+        <img src="./installer.png?v=4" alt="" width="960" height="520">
+      </figure>
+    </section>
+    <section class="wrap install-guide">
+      <h2 data-i18n="termInstall">Installing nTerm</h2>
+      <ol>
+        <li>
+          <h3 data-i18n="termOpenDMG">Open the DMG</h3>
+          <p data-i18n="termOpenHelp">Download from this page or NuonStudio’s GitHub Releases. Check the source and SHA-256 before double-clicking the DMG in Finder.</p>
+        </li>
+        <li>
+          <h3 data-i18n="termDrag">Drag to Applications</h3>
+          <p data-i18n="termDragHelp">Drag nTerm to the folder on the right. Eject the disk image, then open nTerm from Applications.</p>
+        </li>
+        <li>
+          <h3 data-i18n="termFirst">If macOS can’t verify the developer</h3>
+          <p data-i18n="termFirstHelp">Only if you trust the source, go to System Settings → Privacy &amp; Security. Choose Open Anyway next to nTerm, then confirm with Open.</p>
+          <a class="link" href="https://support.apple.com/guide/mac-help/mh40616/mac" target="_blank" rel="noopener noreferrer"><span data-i18n="termApple">Apple Support</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>
