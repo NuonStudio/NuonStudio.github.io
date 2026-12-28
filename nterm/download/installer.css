@@ -41,9 +41,15 @@
   .install-guide h2 { text-align: center; }
   .install-guide img { margin-inline: auto; }
 }
+@media (max-width: 900px) {
+  /* Keep the download on its own line and wrap the other links as units. */
+  #download { gap: 2px 16px; }
+  #download .primary { order: -1; }
+  #download::before { content: ""; flex-basis: 100%; }
+}
 @media (max-width: 700px) {
-  #download { display: grid; grid-template-columns: auto auto; gap: 4px 18px; }
-  #download .primary { grid-column: 1 / -1; justify-self: center; }
-  #download a:not(.primary) { justify-content: center; }
   .requirements { font-size: 13px; margin-top: 4px; }
+}
+@media (max-width: 380px) {
+  #download { font-size: 13px; column-gap: 10px; }
 }

@@ -1,4 +1,10 @@
 locales.zh = {
+  "supportDevelopment": "支持开发",
+  "supportTitle": "支持 NuonStudio",
+  "supportIntro": "如果我们的应用对你有帮助，<wbr>欢迎请我们喝杯咖啡。<span>你的支持将用于免费应用的开发和维护。</span>",
+  "supportMbd": "面包多",
+  "supportPending": "暂未开放",
+  "supportNote": "支持完全自愿，不影响任何功能的使用。",
   "termRequirements": "适用于 Apple 芯片 Mac · 中文界面",
   "termReleases": "在 GitHub 下载",
   "termGuide": "安装说明",

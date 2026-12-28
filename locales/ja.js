@@ -1,4 +1,10 @@
 locales.ja = {
+  "supportDevelopment": "開発を支援",
+  "supportTitle": "NuonStudio を支援",
+  "supportIntro": "アプリがお役に立ったら、コーヒーを一杯ごちそういただけませんか。ご支援は無料アプリの開発とメンテナンスに役立てます。",
+  "supportMbd": "面包多",
+  "supportPending": "準備中",
+  "supportNote": "ご支援は任意です。無料アプリのすべての機能はどなたでもご利用いただけます。",
   "termRequirements": "Apple シリコン搭載 Mac 用 · アプリの表示言語は中国語です",
   "termReleases": "GitHub でダウンロード",
   "termGuide": "インストール手順",

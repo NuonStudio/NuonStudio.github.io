@@ -1,4 +1,10 @@
 locales.fr = {
+  "supportDevelopment": "Soutenir le projet",
+  "supportTitle": "Soutenir NuonStudio",
+  "supportIntro": "Si nos applications vous sont utiles, vous pouvez nous offrir un café. Votre soutien nous aide à développer et à maintenir nos applications gratuites.",
+  "supportMbd": "Mianbaoduo",
+  "supportPending": "Bientôt disponible",
+  "supportNote": "Votre soutien est facultatif. Toutes les fonctionnalités de nos applications gratuites restent accessibles à tous.",
   "termRequirements": "Mac avec puce Apple · Interface en chinois",
   "termReleases": "Télécharger sur GitHub",
   "termGuide": "Guide d’installation",

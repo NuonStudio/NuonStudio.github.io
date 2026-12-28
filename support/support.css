@@ -1,0 +1,66 @@
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 54% 44%;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+}
+h1 { font-size: clamp(37px, 4.6vw, 62px); }
+main .copy p, main .copy p:lang(zh) { max-width: 28em; margin-top: 22px; }
+main .copy p:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+main .copy p span { display: block; }
+.coffee {
+  width: 100%;
+  height: auto;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.channels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-block: 32px 18px;
+  max-width: 450px;
+}
+.channels a {
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: var(--surface-muted);
+}
+.channels .icon { flex: none; width: 36px; height: 36px; }
+.channels strong { font-size: 17px; font-weight: 600; }
+.channels small { display: block; color: var(--dim); font-size: 13px; }
+.channels a:not([href]) { cursor: default; color: inherit; }
+.channels a:not([href]) > svg:last-child, .channels a[href] small { display: none; }
+.channels a[href] > svg:last-child { margin-left: auto; color: var(--link); }
+.channels a[href]:hover { border-color: var(--link); }
+.note { display: block; font-size: 14px; color: var(--dim); text-wrap: pretty; }
+
+@media (max-width: 960px) {
+  .channels a { padding: 14px 12px; gap: 8px; }
+  .channels .icon { width: 30px; height: 30px; }
+  .channels strong { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: 100%; align-content: center; padding-block: 24px 44px; text-align: center; }
+  .coffee { grid-row: 1; width: min(68vw, 275px); margin-inline: auto; }
+  .copy { padding-block: 16px 0; }
+  h1 { font-size: clamp(29px, 8.4vw, 45px); }
+  main .copy p, main .copy p:lang(zh) { margin-top: 16px; }
+  .channels { margin: 24px auto 16px; gap: 10px; text-align: left; }
+  .channels a { justify-content: center; }
+  .note { font-size: 13px; text-wrap: balance; max-width: 34em; margin-inline: auto; }
+}
+@media (max-width: 430px) {
+  .channels a { flex-direction: column; text-align: center; padding: 12px 4px; gap: 4px; }
+  .channels a[href] > svg:last-child { display: none; }
+  .channels a[href] { color: var(--link); }
+}

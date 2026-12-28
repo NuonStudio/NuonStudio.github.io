@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="supportTitle">Support NuonStudio</title>
+  <meta name="description" content="If you find our apps useful, you can buy us a coffee. Your support helps us build and maintain our free apps.">
+  <link rel="canonical" href="https://nuonstudio.github.io/support/">
+  <link rel="icon" href="../assets/nuonstudio.svg?v=2" type="image/svg+xml">
+  <script src="../preferences.js?v=53"></script>
+  <link rel="stylesheet" href="../studio.css?v=24">
+  <link rel="stylesheet" href="./support.css?v=1">
+  <script src="../locales/en.js?v=24" defer></script>
+  <script src="../studio.js?v=18" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
+        <a data-product href="../gitui/">GitUI</a>
+        <a data-product="nterm" href="../nterm/">nTerm</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="copy">
+      <h1 data-i18n="supportTitle">Support NuonStudio</h1>
+      <p data-i18n="supportIntro">If you find our apps useful, you can buy us a coffee. Your support helps us build and maintain our free apps.</p>
+      <div class="channels">
+        <!-- Add each verified support URL as an href when the channel opens. -->
+        <a data-support="mbd" rel="noreferrer">
+          <svg class="icon" viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="#ffbd51" stroke="#a95a17" stroke-width="1.6" d="M6 18a7.3 7.3 0 0 1-2-5.2C4 7.9 10.1 5 18 5s14 2.9 14 7.8a7.3 7.3 0 0 1-2 5.2v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z"/>
+            <path fill="#fff2ce" stroke="none" d="M9 16.5C4 12 9.3 8.2 18 8.2S32 12 27 16.5V27a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1Z"/>
+            <path d="M15 14.5 12.5 18m9-3.5-6 8m8-3.5L21 22.5" stroke="#eda03a" stroke-width="2.4"/>
+          </svg>
+          <span><strong data-i18n="supportMbd">Mianbaoduo</strong><small data-i18n="supportPending">Coming soon</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a data-support="ko-fi" rel="noreferrer">
+          <svg class="icon" viewBox="0 0 36 36" aria-hidden="true">
+            <path stroke="#237fae" stroke-width="3.5" d="M23 10h4a6 6 0 0 1 0 12h-4"/>
+            <path fill="#f6fcff" stroke="#237fae" stroke-width="2" d="M3 11a2 2 0 0 1 2-2h19a2 2 0 0 1 2 2v9a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9Z"/>
+            <path fill="#f24c58" stroke="none" d="M14.5 16C10 10.5 5 17 10 21l4.5 3.8L19 21c5-4 0-10.5-4.5-5Z"/>
+          </svg>
+          <span><strong>Ko-fi</strong><small data-i18n="supportPending">Coming soon</small></span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+      <small class="note" data-i18n="supportNote">Support is optional. All features of our free apps are available to everyone.</small>
+    </div>
+    <img class="coffee" src="./coffee.svg" width="520" height="440" alt="">
+  </main>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>
