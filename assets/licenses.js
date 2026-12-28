@@ -1,16 +1,25 @@
 // Render only the visible license text. File indexes refer to the shared text table.
 (() => {
-  const projects = [
+  const terminal = document.currentScript.dataset.product === 'nterm';
+  const catalog = terminal
+    ? (typeof ntermNotices === 'undefined' ? null : ntermNotices)
+    : (typeof gituiNotices === 'undefined' ? null : gituiNotices);
+  const projects = terminal ? [
+    ['portable-pty', 'terminal', 'green', 'termLicensesPty'],
+    ['regex-automata', 'search', 'blue', 'termLicensesSearch'],
+    ['unicode-width', 'width', 'purple', 'termLicensesWidth'],
+    ['unicode-segmentation', 'segment', 'coral', 'termLicensesGrapheme']
+  ] : [
     ['libgit2', 'branch', 'blue', 'licensesGit'],
     ['OpenSSL', 'shield', 'green', 'licensesHttps'],
     ['libssh2', 'terminal', 'purple', 'licensesSsh']
   ];
-  if (typeof gituiNotices === 'undefined' ||
-      !projects.every(([name]) => gituiNotices.packages.some(pkg => pkg.name === name))) {
+  if (!catalog ||
+      !projects.every(([name]) => catalog.packages.some(pkg => pkg.name === name))) {
     document.querySelector('#fallback').hidden = false;
     return;
   }
-  const { packages, texts } = gituiNotices;
+  const { packages, texts } = catalog;
   const list = document.querySelector('#entries');
   const row = document.querySelector('#row');
   const ordered = projects.map(([name, symbol, color, purpose]) => {
@@ -46,7 +55,7 @@
     ].join('\n\n')).join('\n\n' + '='.repeat(72) + '\n\n');
     const url = URL.createObjectURL(new Blob([notices], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
-    link.download = 'GitUI-Selected-Licenses.txt';
+    link.download = (terminal ? 'nTerm' : 'GitUI') + '-Selected-Licenses.txt';
     link.href = url;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);

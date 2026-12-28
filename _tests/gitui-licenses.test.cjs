@@ -24,8 +24,8 @@ test('site includes only the three featured projects and their notices', () => {
 
 test('acknowledgments retain licensing terms without search or package versions', () => {
   assert.doesNotMatch(read('index.html'), /class="version"|type="search"/);
-  assert.doesNotMatch(read('licenses.js'), /pkg\.version|\.version\b/);
-  assert.doesNotMatch(read('licenses.css'), /\.version\b/);
+  assert.doesNotMatch(readFileSync('assets/licenses.js', 'utf8'), /pkg\.version|\.version\b/);
+  assert.doesNotMatch(readFileSync('assets/licenses.css', 'utf8'), /\.version\b/);
   const libgit2 = packages.find(pkg => pkg.name === 'libgit2');
   assert.ok(libgit2.files.some(file => texts[file.text].includes('LINKING EXCEPTION')));
 });

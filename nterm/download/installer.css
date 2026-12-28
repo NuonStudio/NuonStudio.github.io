@@ -1,57 +1,24 @@
-.installer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 48%;
-  align-items: center;
-  gap: 6%;
-  padding: clamp(44px, 6vw, 84px) 0;
+#download { gap: 8px 26px; }
+#download .guide-link svg { transform: rotate(90deg); }
+.requirements {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--secondary);
+  text-wrap: balance;
 }
-.installer .copy { padding: 0; min-width: 0; }
-.return { margin-left: -.3em; color: var(--link); font-size: 15px; font-weight: 500; }
-.return svg { transform: rotate(180deg); }
-.installer h1 {
-  display: flex;
-  align-items: center;
-  gap: .22em;
-  margin: 24px 0 0 -.15em;
-  font-size: clamp(35px, 4.35vw, 60px);
-  white-space: nowrap;
-  line-height: 1.1;
-  letter-spacing: -.05em;
-}
-.installer h1 img { width: 1.33em; height: auto; }
-.installer h1 span { color: var(--secondary); font-weight: 430; }
-.installer .copy p, .installer .copy p:lang(zh) { max-width: 26em; margin-top: 16px; font-size: 18px; line-height: 1.65; }
-.installer .actions { justify-content: flex-start; gap: 8px 24px; margin-top: 28px; }
-.installer .primary { padding: 13px 23px; }
-.guide-link svg { transform: rotate(90deg); }
-.version { font-size: 14px; font-weight: 450; color: var(--secondary); font-variant-numeric: tabular-nums; }
-details { margin-top: 14px; }
-summary { cursor: pointer; display: flex; flex-wrap: wrap; width: fit-content; align-items: center; gap: 4px 18px; font-size: 14px; line-height: 1.8; }
-summary::-webkit-details-marker { display: none; }
-.verify { display: inline-flex; align-items: center; gap: .2em; font-weight: 500; color: var(--link); }
-summary:hover .verify span { text-decoration: underline; text-underline-offset: 3px; }
-details[open] summary svg { transform: rotate(90deg); }
-.installer .copy details p, .installer .copy details p:lang(zh) { margin: 10px 0; font-size: 14px; max-width: none; }
-.installer figure { position: relative; isolation: isolate; }
-.installer figure::before {
-  content: "";
-  position: absolute;
-  inset: -6% 0;
-  z-index: -1;
-  background: linear-gradient(125deg, #6bdaca50, #b392fa55);
-  filter: blur(52px);
-  border-radius: 20%;
-}
-.installer figure img {
+
+.install-guide { grid-template-columns: 40% 52%; }
+.install-guide img {
   display: block;
   width: 100%;
+  max-width: 480px;
   height: auto;
-  border-radius: 2.9% / 5%;
+  border-radius: 3.33% / 6.15%;
   box-shadow: 0 22px 50px -12px #0e1c3752, 0 2px 6px #0e1c3716;
 }
-.install-guide { border-top: 1px solid var(--rule); padding: 40px 0 60px; }
-.install-guide h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.035em; }
-.install-guide ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; list-style: none; margin-top: 26px; }
+.install-guide ol { list-style: none; }
+.install-guide li + li { margin-top: 24px; }
 .install-guide h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
 .install-guide h3::before {
   content: counter(list-item);
@@ -65,21 +32,18 @@ details[open] summary svg { transform: rotate(90deg); }
   background: color-mix(in srgb, var(--link) 10%, transparent);
 }
 .install-guide p { margin-top: 12px; line-height: 1.7; }
+.install-guide p a { display: inline; color: var(--link); }
+.install-guide p a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .install-guide .link { margin-top: 12px; font-size: 15px; }
+.install-guide p, .install-guide .link { margin-left: 40px; }
 @media (max-width: 900px) {
-  .installer { grid-template-columns: 1fr; gap: 35px; max-width: 560px; margin: auto; }
-  .installer .copy p, .installer .copy p:lang(zh) { max-width: none; font-size: 16px; }
-  .installer .actions { margin-top: 22px; }
-  .installer h1 { margin-top: 18px; font-size: clamp(32px, 8vw, 48px); }
-  .install-guide { max-width: 560px; margin: auto; }
-  .install-guide ol { grid-template-columns: 1fr; gap: 28px; }
-  .install-guide p { margin-top: 6px; }
+  .install-guide { grid-template-columns: 100%; max-width: 650px; }
+  .install-guide h2 { text-align: center; }
+  .install-guide img { margin-inline: auto; }
 }
-@media (max-width: 480px) {
-  .installer { padding-top: 26px; }
-  .installer .actions { gap: 6px 16px; }
-  .installer .primary { padding-inline: 18px; }
-  summary { gap: 2px 12px; }
-  summary, .version { font-size: 13px; }
-  .install-guide { padding-block: 28px 40px; }
+@media (max-width: 700px) {
+  #download { display: grid; grid-template-columns: auto auto; gap: 4px 18px; }
+  #download .primary { grid-column: 1 / -1; justify-self: center; }
+  #download a:not(.primary) { justify-content: center; }
+  .requirements { font-size: 13px; margin-top: 4px; }
 }

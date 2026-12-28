@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="termLicensesTitle">Components and licenses · nTerm</title>
+  <meta name="description" content="Discover Nuon and four open source projects behind nTerm for Mac. Read their licenses and acknowledgments.">
+  <link rel="icon" href="../../assets/nterm.svg" type="image/svg+xml">
+  <script src="../../preferences.js?v=50"></script>
+  <link rel="stylesheet" href="../../studio.css?v=24">
+  <script src="../../locales/en.js?v=25" defer></script>
+  <script src="../../studio.js?v=18" defer></script>
+  <link rel="canonical" href="https://nuonstudio.github.io/nterm/licenses/">
+  <link rel="stylesheet" href="../../assets/licenses.css?v=1">
+  <script src="./notices.js?v=1" defer></script>
+  <script src="../../assets/licenses.js?v=1" data-product="nterm" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="width" viewBox="0 0 24 24"><path d="M2 5v14M22 5v14M5 12h14M8 9l-3 3 3 3m8-6 3 3-3 3"/></symbol>
+    <symbol id="segment" viewBox="0 0 24 24"><path d="M7 5H3v14h4M17 5h4v14h-4M12 4v3m0 4v2m0 4v3"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../../"><img src="../../assets/nuonstudio.svg?v=2" width="36" height="36" alt="">NuonStudio</a>
+      <nav id="nav">
+        <a href="../../nuon/">Nuon <span data-i18n="engine">Engine</span></a>
+        <a data-product href="../../gitui/">GitUI</a>
+        <a data-product="nterm" href="../" aria-current="location">nTerm</a>
+        <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+      <a class="contact" href="mailto:nuonstudio.dev@gmail.com">
+        <svg aria-hidden="true"><use href="#envelope"/></svg>
+        <span data-i18n="contact">Contact</span>
+        <strong>nuonstudio.dev@gmail.com</strong>
+      </a>
+      <div class="tools">
+        <button id="toggleTheme" type="button" aria-label="Switch theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.8 7.8 0 0 0 10 10Z"/></svg>
+        </button>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span aria-hidden="true">EN</span>
+          <select id="toggleLang" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="fr" lang="fr">Français</option>
+          </select>
+        </label>
+        <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap catalog">
+    <div class="catalog-heading">
+      <a class="product" href="../"><img src="../../assets/nterm.svg" width="30" height="30" alt="">nTerm <span>for Mac</span></a>
+      <h1 data-i18n="licensesHeading">Components and licenses</h1>
+      <svg class="history" viewBox="0 0 356 156" aria-hidden="true">
+        <defs>
+          <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".15" stop-color="white"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+          <mask id="edges"><rect width="356" height="156" fill="url(#fade)" stroke="none"/></mask>
+        </defs>
+        <g mask="url(#edges)" stroke-linecap="round" stroke-linejoin="round">
+          <g opacity=".52"><path class="blue" d="M0 33h134m12 0h44"/><path class="green" d="M202 33h63"/><path class="purple" d="M277 33h79"/></g>
+          <g stroke-width="4"><path class="green" d="m42 67 12 11-12 11"/><path class="blue" d="M74 78h70"/><path class="purple" d="M160 78h92"/><path class="coral" d="M268 78h32"/></g>
+          <path class="green" stroke-width="4" d="m42 112 12 11-12 11"/>
+          <path class="blue" stroke-width="4" d="M74 123h44m16 0h48"/>
+          <path class="green" stroke-width="6" d="M198 112v22"/>
+        </g>
+      </svg>
+    </div>
+    <section class="engine" aria-labelledby="engineTitle">
+      <div class="layers" aria-hidden="true">
+        <div class="stack">
+          <i class="base"></i>
+          <i class="glass"></i>
+          <i class="glass"></i>
+          <i class="lid"><img src="../../assets/nuonstudio.svg?v=2" width="256" height="256" alt=""></i>
+        </div>
+      </div>
+      <div class="copy">
+        <h2 id="engineTitle">Nuon <span data-i18n="licensesEngine">In-house engine</span></h2>
+        <p data-i18n="termLicensesRendering">Nuon draws nTerm’s text, cursor and split panes.</p>
+      </div>
+      <div class="engine-links">
+        <a href="../../nuon/"><span data-i18n="licensesExplore">Discover Nuon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="../../nuon/#contact"><span data-i18n="licensesCommercial">Commercial licensing</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+    <section class="catalog-body" aria-labelledby="thirdPartyTitle" hidden>
+      <div class="oss-title">
+        <div>
+          <h2 id="thirdPartyTitle" data-i18n="licensesThirdParty">Open source acknowledgments</h2>
+          <p data-i18n="termLicensesThanks">Thanks to the contributors behind these four projects.</p>
+        </div>
+        <button id="download" type="button"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="termLicensesDownload">Download these four licenses</span></button>
+      </div>
+      <div id="entries"></div>
+    </section>
+    <p id="fallback" data-i18n="licensesFallback" hidden>The list could not be displayed. <a href="./notices.js?v=1">View the license data</a></p>
+    <noscript><a href="./notices.js?v=1">View the license data</a></noscript>
+  </main>
+  <template id="row">
+    <details>
+      <summary>
+        <span class="project"><span class="icon"><svg aria-hidden="true"><use/></svg></span>
+          <b></b>
+          <span class="purpose"></span>
+        </span>
+        <span class="license"></span>
+        <svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+      <div class="reader">
+        <div class="files">
+          <select data-aria="licensesFile"></select>
+          <a target="_blank" rel="noopener noreferrer"><span data-message="licensesSource"></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <pre tabindex="0" dir="ltr"></pre>
+      </div>
+    </details>
+  </template>
+  <footer class="wrap">
+    <span>© 2026 NuonStudio</span>
+    <a href="../">nTerm</a>
+    <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+  </footer>
+</body>
+</html>

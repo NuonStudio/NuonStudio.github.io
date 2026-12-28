@@ -7,10 +7,11 @@
   <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=48"></script>
+  <script src="../preferences.js?v=51"></script>
   <link rel="stylesheet" href="../studio.css?v=24">
   <link rel="stylesheet" href="./terminal.css?v=7">
-  <script src="../locales/en.js?v=23" defer></script>
+  <link rel="stylesheet" href="./download/installer.css?v=8">
+  <script src="../locales/en.js?v=24" defer></script>
   <script src="../studio.js?v=18" defer></script>
   <script src="./terminal.js?v=1" defer></script>
   <noscript>
@@ -30,7 +31,6 @@
     <symbol id="monitor-icon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
     <symbol id="split" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16m3-8h4m-2-2v4"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
@@ -77,9 +77,13 @@
         <h1 data-i18n="termHero">Responsive typing. <br><span>Smooth scrolling.</span></h1>
         <p data-i18n="termIntro">Run a build in one pane and watch htop in the other. Scroll back to the first error as the log grows.</p>
         <div class="actions" id="download">
-          <a href="./download/" class="primary"><svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="termDownload">Download for Mac</span></a>
+          <a href="https://github.com/NuonStudio/nTerm/releases" class="primary" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="termReleases">Download on GitHub</span><svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a href="#install" class="guide-link"><span data-i18n="termGuide">Installation guide</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
           <a href="#performance"><span data-i18n="termCompare">Compare with iTerm2</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
+        <small class="requirements" data-i18n="termRequirements">Apple silicon Macs · Chinese interface</small>
       </div>
       <figure class="terminal">
         <div class="window split">
@@ -220,9 +224,32 @@ test result: <b>ok</b>. 3 passed; 0 failed
         </details>
       </div>
     </section>
+
+    <section class="wrap story install-guide" id="install" aria-labelledby="install-heading">
+      <div>
+        <h2 id="install-heading" data-i18n="termInstall">Installing nTerm</h2>
+        <img src="./download/installer.png?v=6" alt="" width="960" height="520" loading="lazy">
+      </div>
+      <ol>
+        <li>
+          <h3 data-i18n="termOpenDMG">Open the DMG</h3>
+          <p data-i18n="termOpenHelp">Download the DMG from <a href="https://github.com/NuonStudio/nTerm/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Check the source and verify the checksum for that release before opening the DMG in Finder.</p>
+        </li>
+        <li>
+          <h3 data-i18n="termDrag">Drag to Applications</h3>
+          <p data-i18n="termDragHelp">Drag nTerm to the folder on the right. Eject the disk image, then open nTerm from Applications.</p>
+        </li>
+        <li>
+          <h3 data-i18n="termFirst">If macOS can’t verify the developer</h3>
+          <p data-i18n="termFirstHelp">Only if you trust the source, go to System Settings → Privacy &amp; Security. Choose Open Anyway next to nTerm, then confirm with Open.</p>
+          <a class="link" href="https://support.apple.com/guide/mac-help/mh40616/mac" target="_blank" rel="noopener noreferrer"><span data-i18n="termApple">Apple Support</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        </li>
+      </ol>
+    </section>
   </main>
   <footer class="wrap">
     <span>© 2026 NuonStudio</span>
+    <a href="./licenses/" data-i18n="licensesHeading">Components and licenses</a>
     <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
   </footer>
