@@ -3,6 +3,7 @@ locales.ko = {
   "termOverview": "nTerm 살펴보기",
   "termGetIntro": "Apple Silicon이 탑재된 Mac을 위한 무료 네이티브 터미널입니다. 앱 인터페이스는 중국어로 제공됩니다.",
   "termDMG": "DMG 다운로드",
+  "termGuide": "설치 방법",
   "termDistribution": "NuonStudio가 직접 배포합니다. Mac App Store에는 등록되어 있지 않습니다.",
   "termCheck": "SHA-256 확인",
   "termHashHelp": "DMG를 열기 전에 다운로드한 파일의 SHA-256이 GitHub Releases에 표시된 해당 파일의 값과 일치하는지 확인하세요.",

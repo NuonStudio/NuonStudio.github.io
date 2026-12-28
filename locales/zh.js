@@ -3,6 +3,7 @@ locales.zh = {
   "termOverview": "了解 nTerm",
   "termGetIntro": "为 Apple 芯片 Mac 打造的免费原生终端。<span>应用界面为中文。</span>",
   "termDMG": "下载 DMG",
+  "termGuide": "安装说明",
   "termDistribution": "由 NuonStudio 直接分发，未在 Mac App Store 上架。",
   "termCheck": "核对 SHA-256",
   "termHashHelp": "打开 DMG 前，请核对下载文件的 SHA-256 与 GitHub Releases 上对应附件的校验值是否一致。",

@@ -3,6 +3,7 @@ locales.ja = {
   "termOverview": "nTerm の概要",
   "termGetIntro": "Apple シリコン搭載 Mac 向けの無料のネイティブターミナルです。アプリの表示言語は中国語です。",
   "termDMG": "DMG をダウンロード",
+  "termGuide": "インストール手順",
   "termDistribution": "NuonStudio が直接配布しています。Mac App Store での取り扱いはありません。",
   "termCheck": "SHA-256 を確認",
   "termHashHelp": "DMG を開く前に、ダウンロードしたファイルの SHA-256 が GitHub Releases にある該当ファイルの値と一致することを確認してください。",

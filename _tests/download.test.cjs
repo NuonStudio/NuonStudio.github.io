@@ -19,6 +19,14 @@ test('the download page reserves the actual Finder screenshot dimensions', () =>
   assert.equal(Number(image.match(/height="(\d+)"/)[1]), png.readUInt32BE(20));
 });
 
+test('the installer links to its guide and shows file details before expanding verification', () => {
+  const guide = html.match(/<a href="#([^"]+)"[^>]*><span data-i18n="termGuide">/)[1];
+  assert.ok(html.includes('id="' + guide + '"'));
+  const summary = html.match(/<summary>([\s\S]*?)<\/summary>/)[1];
+  assert.ok(summary.includes('DMG · arm64'));
+  assert.match(summary, /data-i18n="termCheck"/);
+});
+
 test('nTerm explains direct distribution and first launch in every supported language', () => {
   for (const [, lang] of html.matchAll(/<option value="([a-z]+)"/g)) {
     const locales = {};
@@ -26,6 +34,7 @@ test('nTerm explains direct distribution and first launch in every supported lan
     const phrase = key => lang === 'en'
       ? html.match(new RegExp('data-i18n="' + key + '">([^<]+)'))[1]
       : locales[lang][key];
+    assert.ok(phrase('termGuide')?.trim(), lang);
     assert.match(phrase('termDistribution'), /NuonStudio.*Mac App Store/, lang);
     assert.match(phrase('termOpenHelp'), /SHA-256/, lang);
     assert.match(phrase('termFirstHelp'), /nTerm/, lang);

@@ -7,9 +7,9 @@
   <meta name="description" content="Download nTerm, a free native terminal for Macs with Apple silicon.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/download/">
   <link rel="icon" href="../../assets/nterm.svg" type="image/svg+xml">
-  <script src="../../preferences.js?v=46"></script>
+  <script src="../../preferences.js?v=47"></script>
   <link rel="stylesheet" href="../../studio.css?v=24">
-  <link rel="stylesheet" href="./installer.css?v=3">
+  <link rel="stylesheet" href="./installer.css?v=4">
   <script src="../../locales/en.js?v=22" defer></script>
   <script src="../../studio.js?v=18" defer></script>
 </head>
@@ -65,20 +65,23 @@
           <a href="https://github.com/NuonStudio/nTerm/releases" target="_blank" rel="noopener noreferrer" class="primary">
             <svg aria-hidden="true"><use href="#download-icon"/></svg><span data-i18n="termDMG">Download DMG</span>
           </a>
-          <span class="version">DMG · arm64</span>
+          <a href="#install" class="guide-link"><span data-i18n="termGuide">Installation guide</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
-        <div class="distribution" data-i18n="termDistribution">NuonStudio distributes nTerm directly. It’s not available on the Mac App Store.</div>
         <details>
-          <summary><svg aria-hidden="true"><use href="#forward"/></svg><span data-i18n="termCheck">Verify SHA-256</span></summary>
+          <summary>
+            <span class="version">DMG · arm64</span>
+            <span class="verify"><span data-i18n="termCheck">Verify SHA-256</span><svg aria-hidden="true"><use href="#forward"/></svg></span>
+          </summary>
           <p data-i18n="termHashHelp">Compare the SHA-256 of the downloaded DMG with the digest shown for that file on GitHub Releases before opening it.</p>
         </details>
+        <div class="distribution" data-i18n="termDistribution">NuonStudio distributes nTerm directly. It’s not available on the Mac App Store.</div>
       </div>
       <figure>
         <img src="./installer.png?v=4" alt="" width="960" height="520">
       </figure>
     </section>
-    <section class="wrap install-guide">
-      <h2 data-i18n="termInstall">Installing nTerm</h2>
+    <section class="wrap install-guide" id="install" aria-labelledby="install-heading">
+      <h2 id="install-heading" data-i18n="termInstall">Installing nTerm</h2>
       <ol>
         <li>
           <h3 data-i18n="termOpenDMG">Open the DMG</h3>

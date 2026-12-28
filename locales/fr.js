@@ -3,6 +3,7 @@ locales.fr = {
   "termOverview": "Découvrir nTerm",
   "termGetIntro": "Un terminal natif gratuit pour les Mac avec puce Apple. L’interface de l’application est en chinois.",
   "termDMG": "Télécharger le DMG",
+  "termGuide": "Guide d’installation",
   "termDistribution": "NuonStudio distribue directement nTerm. L’application n’est pas disponible sur le Mac App Store.",
   "termCheck": "Vérifier le SHA-256",
   "termHashHelp": "Avant d’ouvrir le DMG, comparez sa somme SHA-256 à celle du fichier sur GitHub Releases.",

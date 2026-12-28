@@ -6,8 +6,7 @@
   padding: clamp(44px, 6vw, 84px) 0;
 }
 .installer .copy { padding: 0; min-width: 0; }
-.return, summary { color: var(--link); font-size: 15px; font-weight: 500; }
-.return { margin-left: -.3em; }
+.return { margin-left: -.3em; color: var(--link); font-size: 15px; font-weight: 500; }
 .return svg { transform: rotate(180deg); }
 .installer h1 {
   display: flex;
@@ -22,15 +21,19 @@
 .installer h1 img { width: 1.33em; height: auto; }
 .installer h1 span { color: var(--secondary); font-weight: 430; }
 .installer .copy p, .installer .copy p:lang(zh) { max-width: 26em; margin-top: 16px; font-size: 18px; line-height: 1.65; }
-.installer .actions { gap: 12px 22px; margin-top: 30px; }
+.installer .actions { justify-content: flex-start; gap: 8px 24px; margin-top: 28px; }
 .installer .primary { padding: 13px 23px; }
+.guide-link svg { transform: rotate(90deg); }
 .version, .distribution { font-size: 14px; font-weight: 450; color: var(--secondary); }
 .version { font-variant-numeric: tabular-nums; }
-.distribution { margin-top: 16px; line-height: 1.6; text-wrap: pretty; }
-details { margin-top: 12px; }
-summary { cursor: pointer; display: inline-flex; align-items: center; gap: .3em; margin-left: -.3em; }
+.distribution { margin-top: 6px; line-height: 1.6; text-wrap: pretty; }
+details { margin-top: 14px; }
+summary { cursor: pointer; display: flex; flex-wrap: wrap; width: fit-content; align-items: center; gap: 4px 18px; font-size: 14px; line-height: 1.8; }
 summary::-webkit-details-marker { display: none; }
+.verify { display: inline-flex; align-items: center; gap: .2em; font-weight: 500; color: var(--link); }
+summary:hover .verify span { text-decoration: underline; text-underline-offset: 3px; }
 details[open] summary svg { transform: rotate(90deg); }
+details[open] { margin-bottom: 16px; }
 .installer .copy details p, .installer .copy details p:lang(zh) { margin: 10px 0; font-size: 14px; max-width: none; }
 .installer figure { position: relative; isolation: isolate; }
 .installer figure::before {
@@ -77,8 +80,9 @@ details[open] summary svg { transform: rotate(90deg); }
 }
 @media (max-width: 480px) {
   .installer { padding-top: 26px; }
-  .installer .actions { flex-direction: column; align-items: flex-start; }
-  .installer .primary { width: 100%; justify-content: center; }
-  .distribution { margin-top: 6px; }
+  .installer .actions { gap: 6px 16px; }
+  .installer .primary { padding-inline: 18px; }
+  summary { gap: 2px 12px; }
+  summary, .version { font-size: 13px; }
   .install-guide { padding-block: 28px 40px; }
 }
