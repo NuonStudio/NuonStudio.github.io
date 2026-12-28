@@ -45,3 +45,17 @@ function loadLocale(lang) {
   });
 }
 const localeReady = loadLocale(initialLanguage);
+
+// The dictionary and deferred studio.js can arrive in either order. Keep the
+// English fallback out of the first paint until the translated DOM is ready.
+if (initialLanguage !== 'en') {
+  root.style.visibility = 'hidden';
+  const reveal = () => {
+    clearTimeout(timeout);
+    root.style.visibility = '';
+  };
+  document.addEventListener('localechange', reveal, { once: true });
+  // Fail open if a script is missing or the request stalls.
+  window.addEventListener('load', reveal, { once: true });
+  const timeout = setTimeout(reveal, 3000);
+}
