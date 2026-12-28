@@ -3,8 +3,8 @@ const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
 const languagePicker = document.querySelector('#toggleLang');
 
-// Keep each page’s direct GitUI link as a fallback and share one product list.
-const gituiLink = nav.querySelector('[data-product]');
+// Keep the direct product links available without JavaScript.
+const productLinks = nav.querySelectorAll('[data-product]');
 const products = document.createElement('div');
 products.className = 'products';
 const productAssets = new URL('assets/', document.currentScript.src);
@@ -12,12 +12,6 @@ products.innerHTML = `
   <button type="button" aria-expanded="false" aria-controls="product-list" data-i18n="products">Products</button>
   <div id="product-list" hidden>
     <ul>
-      <li></li>
-      <li class="upcoming">
-        <img class="terminal-icon" src="${productAssets}nterm.svg" width="36" height="36" alt="">
-        <div><strong>nTerm</strong><small data-i18n="termDescription">Free terminal for Mac</small></div>
-        <span data-i18n="comingSoon">Coming soon</span>
-      </li>
       <li class="upcoming">
         <img src="${productAssets}nread.svg" width="36" height="36" alt="">
         <div><strong>nRead</strong><small data-i18n="readerDescription">Reading app</small></div>
@@ -25,12 +19,21 @@ products.innerHTML = `
       </li>
     </ul>
   </div>`;
-gituiLink.replaceWith(products);
-gituiLink.innerHTML = `
-  <img src="${productAssets}gitui.svg" width="36" height="36" alt="">
-  <div><strong>GitUI</strong><small data-i18n="gitDescription">Git client for Mac</small></div>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`;
-products.querySelector('li').append(gituiLink);
+productLinks[0].before(products);
+for (const link of productLinks) {
+  const terminal = link.dataset.product === 'nterm';
+  const item = document.createElement('li');
+  const name = link.textContent;
+  const description = terminal
+    ? '<span data-i18n="termDescription">Free terminal for Mac</span> · <span data-i18n="comingSoon">Coming soon</span>'
+    : '<span data-i18n="gitDescription">Git client for Mac</span>';
+  link.innerHTML = `
+    <img class="${terminal ? 'terminal-icon' : ''}" src="${productAssets}${name.toLowerCase()}.svg" width="36" height="36" alt="">
+    <div><strong>${name}</strong><small>${description}</small></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`;
+  item.append(link);
+  products.querySelector('.upcoming').before(item);
+}
 const productButton = products.querySelector('button');
 const productList = products.querySelector('#product-list');
 
