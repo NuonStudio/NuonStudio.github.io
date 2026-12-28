@@ -7,9 +7,9 @@
   <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=51"></script>
+  <script src="../preferences.js?v=52"></script>
   <link rel="stylesheet" href="../studio.css?v=24">
-  <link rel="stylesheet" href="./terminal.css?v=7">
+  <link rel="stylesheet" href="./terminal.css?v=8">
   <link rel="stylesheet" href="./download/installer.css?v=8">
   <script src="../locales/en.js?v=24" defer></script>
   <script src="../studio.js?v=18" defer></script>
@@ -210,6 +210,18 @@ test result: <b>ok</b>. 3 passed; 0 failed
               <td data-number="133">133&nbsp;ms</td>
               <td data-number="49">49%</td>
             </tr>
+            <tr>
+              <th scope="row" colspan="2" data-i18n="termDownloadSize">Download size</th>
+              <td><small>DMG</small> <span data-number="1.80">1.80&nbsp;MB</span></td>
+              <td><small>ZIP</small> <span data-number="85.86">85.86&nbsp;MB</span></td>
+              <td data-number="98">98%</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="2" data-i18n="termAppSize">Installed app size</th>
+              <td data-number="2.80">2.80&nbsp;MB</td>
+              <td data-number="310.43">310.43&nbsp;MB</td>
+              <td data-number="99">99%</td>
+            </tr>
           </tbody>
         </table>
         <details>
@@ -220,7 +232,11 @@ test result: <b>ok</b>. 3 passed; 0 failed
           <p data-i18n="termWorkloads">We measured idle CPU in the foreground with the cursor hidden and again with it blinking. htop refreshed 22 test processes once a second. We replayed a fast scroll through the same 5,000-line color log, moving back 360 lines per second.</p>
           <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. With the cursor hidden, we rounded CPU usage to one decimal place and measured physical memory at rest.</p>
           <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
-          <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
+          <p data-i18n="termSizeMethod">Download size is the size of the original DMG or ZIP. App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>
+          <div class="measurement-files">
+            <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
+            <a class="link" href="./sizes.csv" download><span data-i18n="termSizeData">File sizes</span> (CSV)</a>
+          </div>
         </details>
       </div>
     </section>

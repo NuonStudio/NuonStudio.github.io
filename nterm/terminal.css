@@ -183,6 +183,9 @@
 .results tbody th { font-size: 16px; font-weight: 500; }
 .results tbody tr { border-top: 1px solid var(--rule); }
 .results td { font-size: 19px; white-space: nowrap; color: var(--secondary); }
+.results td small { font-size: .7em; font-weight: 500; color: var(--dim); }
+.measurement-files { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
+.measurement-files .link { margin-top: 0; }
 .results :is(th, td):nth-last-child(3) { color: var(--link); font-weight: 600; }
 .results td:last-child { color: #63d7ab; font-weight: 600; }
 [data-theme="light"] .results td:last-child { color: #08764f; }
@@ -203,6 +206,9 @@
 .results details p { margin-top: .8em; line-height: 1.65; }
 @media (max-width: 900px) {
   #performance { grid-template-columns: 100%; gap: 32px; max-width: 650px; }
+}
+@container (max-width: 600px) {
+  .results td small { display: block; }
 }
 @container (max-width: 530px) {
   .results :is(thead, td) { font-size: clamp(13px, 4.2cqi, 17px); }
