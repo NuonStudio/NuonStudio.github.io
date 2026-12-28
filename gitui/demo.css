@@ -16,7 +16,7 @@
 }
 
 /* Keep GitUI's own colors inside its previews, including the studio page. */
-.stage, .readme-demo {
+.stage {
   --surface: #13151f;
   --panel: #1c202c;
   --sub: #20242f;
@@ -41,7 +41,7 @@
   position: relative;
   background: none;
 }
-[data-theme=light] :is(.stage, .readme-demo) {
+[data-theme=light] .stage {
   --surface: white;
   --panel: #f6f8fb;
   --sub: #f0f3f8;
@@ -59,7 +59,7 @@
   --shade: #0d1a3126;
   --halo: var(--rule);
 }
-.stage::before, .readme-demo::before {
+.stage::before {
   content: "";
   position: absolute;
   inset: -24% -18%;
@@ -301,8 +301,6 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
   .stage figcaption { font-size: 12px; margin-top: 16px; }
 }
 
-.markdown-story { grid-template-columns: 37% 57%; }
-.markdown-story .intro h2 { font-size: clamp(28px, 3vw, 42px); }
 #download, #license, #pro { scroll-margin-top: 32px; }
 #download .unlock-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 #download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
@@ -319,10 +317,6 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 #download-status { color: var(--link); }
 #download-status a { text-decoration: underline; text-underline-offset: 3px; }
 [data-release][aria-busy=true] { opacity: .6; cursor: progress; }
-@media (max-width: 940px) {
-  .markdown-story { grid-template-columns: 100%; gap: 28px; max-width: 680px; }
-}
 @media (max-width: 620px) {
   .git-hero .actions { gap: 14px; }
-  .git-hero .actions a[href="#performance"] { display: none; }
 }
