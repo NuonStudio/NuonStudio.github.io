@@ -539,3 +539,32 @@ footer span { margin-right: auto; }
   html { scroll-behavior: auto; }
   * { transition: none; }
 }
+
+/* Shared Mac app introduction */
+.app-hero { text-align: center; padding-block: 35px 72px; }
+.app-hero .copy { position: relative; margin: 0 auto 33px; padding: 0; }
+.app-hero .product-name, .app-hero .actions { display: flex; justify-content: center; align-items: center; }
+.app-hero .product-name { gap: 6px; margin-bottom: 14px; }
+.app-hero .product-name img { margin-right: 5px; }
+.app-hero h1 { font-size: clamp(36px, 4.45vw, 60px); }
+.app-hero h1:lang(zh) { font-size: clamp(39px, 4.7vw, 65px); }
+.app-hero .copy p { max-width: none; margin-top: 14px; line-height: 1.5; font-size: clamp(16px, 1.26vw, 18px); }
+.app-hero .actions { margin-top: 20px; font-size: 15px; }
+.app-hero .primary { padding: 10px 20px; }
+@media (min-width: 901px) {
+  .app-hero h1 br { display: none; }
+  .app-hero h1:is(:lang(de), :lang(fr)) span { margin-left: .24em; }
+  .app-hero h1:lang(fr) { font-size: clamp(34px, 3.85vw, 54px); }
+}
+@media (max-width: 900px) {
+  .app-hero h1, .app-hero h1:lang(zh) { font-size: clamp(28px, 8.9vw, 52px); }
+  .app-hero .copy p { max-width: 570px; margin-inline: auto; text-wrap: balance; }
+}
+@media (max-width: 700px) {
+  .app-hero { padding-block: 34px 40px; }
+  .app-hero .product-name { font-size: 19px; margin-bottom: 12px; }
+  .app-hero .product-name img { width: 35px; height: 35px; }
+  .app-hero .copy p { font-size: 15px; line-height: 1.62; }
+  .app-hero .actions { font-size: 14px; }
+  .app-hero .primary { padding-inline: 14px; }
+}
