@@ -1,0 +1,248 @@
+.profiler-lab {
+  margin-top: clamp(44px, 5vw, 72px);
+  padding: clamp(22px, 2.8vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 15px 44px -26px var(--glow);
+}
+.profiler-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+}
+.profiler-head .overline {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 580;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.profiler-head h3 {
+  margin: 4px 0 0;
+  font-size: clamp(21px, 2.1vw, 28px);
+  letter-spacing: -.03em;
+}
+.profiler-head p {
+  font-size: 14px;
+  color: var(--secondary);
+  margin: 0;
+  max-width: 48ch;
+  line-height: 1.55;
+}
+.profiler-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: start;
+}
+.profiler-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.profiler-viewport {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #0b111c;
+  aspect-ratio: 320 / 208;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.profiler-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.profiler-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.profiler-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 520;
+  cursor: pointer;
+}
+.profiler-actions button:hover {
+  border-color: color-mix(in srgb, var(--link) 45%, var(--rule));
+  background: color-mix(in srgb, var(--link) 10%, var(--surface-muted));
+}
+.profiler-actions button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--link) 55%, transparent);
+  background: color-mix(in srgb, var(--link) 15%, transparent);
+  color: var(--link);
+}
+.profiler-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profiler-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.profiler-group-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.profiler-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.profiler-pills button {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+  background: var(--surface-muted);
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 520;
+  cursor: pointer;
+}
+.profiler-pills button:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--link) 40%, var(--rule));
+}
+.profiler-pills button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--link) 15%, transparent);
+  border-color: color-mix(in srgb, var(--link) 55%, transparent);
+  color: var(--link);
+}
+.profiler-legend {
+  margin: 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.profiler-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.profiler-stats div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  border: 1px solid var(--rule);
+}
+.profiler-stats dt {
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.profiler-stats dd {
+  margin: 0;
+  font: 600 14px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.profiler-stats dd.idle {
+  color: var(--link);
+}
+.profiler-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.65;
+}
+
+.ntrace-card {
+  margin-top: clamp(28px, 3.5vw, 44px);
+  padding: clamp(22px, 2.8vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--surface-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+.ntrace-card .overline {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 580;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.ntrace-card h3 {
+  margin: 6px 0 12px;
+  font-size: clamp(21px, 2vw, 27px);
+  letter-spacing: -.03em;
+}
+.ntrace-card p {
+  margin: 0;
+  line-height: 1.75;
+}
+.ntrace-specs {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: clamp(16px, 2.4vw, 28px);
+  border-left: 1px solid var(--rule);
+}
+.ntrace-specs div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ntrace-specs dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.ntrace-specs dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+@media (max-width: 880px) {
+  .profiler-grid,
+  .ntrace-card {
+    grid-template-columns: 100%;
+  }
+  .ntrace-specs {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 760px) {
+  .profiler-lab,
+  .ntrace-card {
+    padding: 18px 16px;
+  }
+  .profiler-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

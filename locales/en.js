@@ -80,5 +80,9 @@ locales.en = {
   "drafts": ["## Drafts", "[1 reviewer] required", "[2 reviewers] required"],
   "feedback": ["## Feedback", "Reply within [3] days.", "Reply within [2] days."],
   "access": ["## Access", "[Anyone] can edit.", "[Authors] can edit."],
-  "changelog": ["# Changelog", "## Release [1.2]", "## Release [1.3]"]
+  "changelog": ["# Changelog", "## Release [1.2]", "## Release [1.3]"],
+  "simIdleReadout": "Idle · 0 Hz",
+  "simActiveReadout": "Active",
+  "simFramesUnit": "frames",
+  "simZeroWakeups": "0 wakeups / s"
 };

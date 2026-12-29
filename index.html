@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="homeTitleTag">NuonStudio — Embedded graphics and native desktop apps</title>
   <meta name="description" content="We refuse to waste a single byte or a single CPU cycle. That’s why we built the n series, a new generation of native apps powered by our own Nuon rendering engine.">
+  <link rel="canonical" href="https://nuonstudio.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NuonStudio">
+  <meta property="og:title" content="NuonStudio — Embedded graphics and native desktop apps">
+  <meta property="og:description" content="NuonStudio builds Nuon, a Rust rendering engine for embedded devices and desktops, and two native Mac apps, GitUI and nTerm.">
+  <meta property="og:url" content="https://nuonstudio.github.io/">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="./assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="./preferences.js?v=53"></script>
-  <link rel="stylesheet" href="./studio.css?v=22">
-  <link rel="stylesheet" href="./gitui/demo.css?v=15">
-  <script src="./locales/en.js?v=23" defer></script>
-  <script src="./studio.js?v=18" defer></script>
+  <script src="./preferences.js?v=57"></script>
+  <link rel="stylesheet" href="./studio.css?v=26">
+  <link rel="stylesheet" href="./gitui/demo.css?v=21">
+  <script src="./locales/en.js?v=27" defer></script>
+  <script src="./studio.js?v=19" defer></script>
   <script src="./gitui/demo.js?v=13" defer></script>
 </head>
 <body id="top">
@@ -95,7 +102,7 @@
     <section class="wrap manifesto" aria-labelledby="why">
       <div>
         <h2 id="why" data-i18n="whyStudio">Why NuonStudio?</h2>
-        <p data-i18n="studioStance">Electron and Tauri belong in the dustbin of history.</p>
+        <p data-i18n="studioStance">It’s time to move past Electron and Tauri.</p>
       </div>
       <div>
         <h3 data-i18n="studioQuestion">Hardware gets faster every year. Why should software get slower?</h3>
@@ -107,7 +114,7 @@
       <div class="intro">
         <h2>Nuon <span data-i18n="engine">Engine</span></h2>
         <h3 data-i18n="benefits">Fluid motion. Minimal power.</h3>
-        <p data-i18n="nuonSummary">Nuon is a rendering engine for wearables, medical devices and industrial instruments, built entirely in Rust with no third-party dependencies. It pauses rendering when the screen is still to save power. With <a href="./nuon/#memory">zero runtime heap allocations</a> in the embedded rendering core, teams can plan memory use for vehicle displays and spacecraft instruments.</p>
+        <p data-i18n="nuonSummary">Nuon is a pure Rust rendering engine for wearables, medical devices and industrial instruments. Its embedded rendering core has no third-party dependencies, pauses when the screen is still to save power, and runs with <a href="./nuon/#memory">zero runtime heap allocations</a> so teams can plan memory use for vehicle displays and spacecraft instruments.</p>
         <a class="home-benchmark" href="./nuon/#m5stack">
           <strong data-number="6.96">6.96×</strong>
           <span>
@@ -155,6 +162,35 @@
         <figure class="stage compact">
           <figcaption><span data-i18n="chooseCommit">Select a commit to see what changed.</span></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="nterm" aria-labelledby="nterm-title">
+      <div class="feature">
+        <div class="intro">
+          <h2 id="nterm-title"><img src="./assets/nterm.svg" width="60" height="60" alt="">nTerm <span>for Mac</span></h2>
+          <h3 data-i18n="homeTermTitle">Responsive typing.<br>Light on CPU and RAM.</h3>
+          <p data-i18n="homeTermIntro">A free native terminal for Apple silicon Macs built on Nuon. Run builds and htop side by side, scroll fast through long logs, and leave the window open without draining your battery.</p>
+          <a class="link" href="./nterm/"><span data-i18n="termLink">Discover nTerm</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+        <dl class="term-metrics" aria-label="nTerm benchmark highlights">
+          <div>
+            <dt data-i18n="homeTermOpen">Window launch</dt>
+            <dd><span data-number="235">235</span> <small>ms</small></dd>
+          </div>
+          <div>
+            <dt data-i18n="homeTermHtop">Less CPU running htop</dt>
+            <dd><span data-number="95">95</span><small>%</small></dd>
+          </div>
+          <div>
+            <dt data-i18n="homeTermScroll">Less CPU fast scrolling</dt>
+            <dd><span data-number="74">74</span><small>%</small></dd>
+          </div>
+          <div>
+            <dt data-i18n="homeTermSize">Installed app size</dt>
+            <dd><span data-number="2.80">2.80</span> <small>MB</small></dd>
+          </div>
+        </dl>
       </div>
     </section>
   </main>

@@ -4,21 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="nuonTitleTag">Nuon — Rendering engine for embedded devices and desktop apps</title>
-  <meta name="description" content="Nuon is a pure Rust rendering engine for wearables, medical devices and industrial instruments, from ESP32 boards to Linux desktops.">
+  <meta name="description" content="Nuon is a pure Rust rendering engine for wearables, medical devices and industrial instruments, from ESP32 boards to macOS and Linux desktops.">
+  <link rel="canonical" href="https://nuonstudio.github.io/nuon/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NuonStudio">
+  <meta property="og:title" content="Nuon — Rendering engine for embedded devices and desktop apps">
+  <meta property="og:description" content="Nuon is a Rust 2D rendering engine. On our ESP32, it rendered stereo meters and a heatmap together at 6.96× the speed of LVGL.">
+  <meta property="og:url" content="https://nuonstudio.github.io/nuon/">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="../preferences.js?v=48"></script>
-  <link rel="stylesheet" href="../studio.css?v=22">
-  <link rel="stylesheet" href="../gitui/demo.css?v=15">
+  <script src="../preferences.js?v=57"></script>
+  <link rel="stylesheet" href="../studio.css?v=26">
+  <link rel="stylesheet" href="../gitui/demo.css?v=21">
   <link rel="stylesheet" href="./m5stack/benchmark.css?v=9">
   <link rel="stylesheet" href="./m5stack/device.css?v=2">
   <link rel="stylesheet" href="./m5stack/control.css?v=4">
-  <link rel="stylesheet" href="./engine.css?v=18">
+  <link rel="stylesheet" href="./engine.css?v=20">
   <link rel="stylesheet" href="./thermostat.css?v=3">
   <link rel="stylesheet" href="./code-comparison.css?v=1">
-  <script src="../locales/en.js?v=23" defer></script>
+  <link rel="stylesheet" href="./profiling-demo.css?v=3">
+  <script src="../locales/en.js?v=27" defer></script>
   <script src="./code-comparison.js?v=1" defer></script>
   <script src="./m5stack/widget.js?v=2" defer></script>
-  <script src="../studio.js?v=18" defer></script>
+  <script src="../studio.js?v=19" defer></script>
+  <script src="./profiling-demo.js?v=3" defer></script>
+  <noscript><style>#profiler-lab{display:none}</style></noscript>
   <script src="../gitui/demo.js?v=13" defer></script>
   <script src="./thermostat.js?v=3" defer></script>
   <script src="./m5stack/device.js" defer></script>
@@ -28,7 +38,7 @@
   <script src="./m5stack/simulator.js?v=6" defer></script>
   <script src="./m5stack/benchmark.js?v=8" defer></script>
   <script src="./engine.js?v=7" defer></script>
-  <script src="./hero-wave.js?v=1" defer></script>
+  <script src="./hero-wave.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -88,7 +98,7 @@
           </button>
         </div>
         <h1 data-i18n="nuonHero">Fluid motion.<br><span>Minimal power.</span></h1>
-        <p data-i18n="nuonIntro">Build smooth, responsive interfaces for wearables, medical devices and industrial instruments, even on modest chips. The same engine runs on ESP32 boards and Linux desktops. We built Nuon <strong>entirely in Rust with no third-party dependencies.</strong></p>
+        <p data-i18n="nuonIntro">Build smooth, responsive interfaces for wearables, medical devices and industrial instruments, even on modest chips. The same engine runs from ESP32 boards to macOS and Linux desktops, with an embedded rendering core built <strong>entirely in Rust with no third-party dependencies.</strong></p>
         <div class="actions">
           <div class="licensing">
             <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Licensing%20and%20Services">
@@ -180,7 +190,7 @@
           </button>
         </div>
       </div>
-      <p class="render-support" data-i18n="renderSupport">Nuon supports software rendering on the CPU, GPU rendering and dedicated graphics accelerators.</p>
+      <p class="render-support" data-i18n="renderSupport">Nuon supports CPU software rendering, native desktop GPU backends and hardware 2D/2.5D accelerator offloading boundaries.</p>
       <div role="tabpanel" id="embedded" aria-labelledby="embedded-tab" tabindex="0">
         <div class="intro">
           <h3 data-i18n="embeddedTitle">Responsive controls,<br>even without a GPU.</h3>
@@ -259,15 +269,82 @@
       <div class="dev-features">
         <div>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h5M3 7h15M11 11l3 10 2.4-4.6L21 14zM17 17l4 4"/></svg>
-          <h3>Chrome Inspector</h3>
-          <p data-i18n="inspector">Pick a control in the native desktop window during development. Inspect its hierarchy and size in Chrome’s Elements panel, then preview colors, type sizes and spacing in Styles without losing app state.</p>
+          <h3 data-i18n="inspectorTitle">Chrome Inspector &amp; hot reload</h3>
+          <p data-i18n="inspector">Pick a control in your native desktop window, inspect its layout and bounds in Chrome’s Elements panel, and adjust colors, type sizes and spacing live in Styles. Saved style or copy edits update the running UI right away and write cleanly back to Rust source, without resetting app state.</p>
         </div>
         <div>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c.5 5 3 7.5 8 8-5 .5-7.5 3-8 8-.5-5-3-7.5-8-8 5-.5 7.5-3 8-8ZM19 2v6m-3-3h6m-2 12v4m-2-2h4"/></svg>
-          <h3 data-i18n="aiTitle">Figma and AI assistance</h3>
-          <p data-i18n="aiIntro">Connect your coding assistant to <a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank" rel="noopener">Figma MCP<svg aria-hidden="true"><use href="#external"/></svg></a>. It can read layout, components and variables from a selection, then draft the UI with your existing Nuon components.</p>
+          <h3 data-i18n="aiTitle">AI agents &amp; Nuon MCP</h3>
+          <p data-i18n="aiIntro">The same inspection and hot-reload workflow works for coding agents too. Connect <a href="https://developers.figma.com/docs/figma-mcp-server/" target="_blank" rel="noopener">Figma MCP<svg aria-hidden="true"><use href="#external"/></svg></a> to draft views with your Nuon components, then let <strong>Nuon MCP</strong> inspect the live UI tree, capture screenshots, check layout overflow and contrast, and tune styles alongside your agent.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l2.5-7 4 12 2.5-5H21"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+          <h3 data-i18n="profilingTitle">Performance profiling</h3>
+          <p data-i18n="profilingIntro">Watch live frame times against your 16.7&nbsp;ms budget and spot heavy redraws on desktop without altering the rendered UI. On embedded targets, lightweight timing capture exports layout, rendering and display transfer timelines for Perfetto and our offline <strong>nTrace</strong> analyzer.</p>
         </div>
       </div>
+
+      <div class="profiler-lab" id="profiler-lab">
+        <div class="profiler-head">
+          <div>
+            <div class="overline" data-i18n="simOverline">Interactive DevTools preview</div>
+            <h3 data-i18n="simTitle">Inspect layout bounds, overdraw &amp; 0&nbsp;Hz idle</h3>
+          </div>
+          <p data-i18n="simHint">Interact with the panel below to inspect control bounds, toggle the overdraw view, and watch rendering pause at 0&nbsp;Hz once motion settles.</p>
+        </div>
+        <div class="profiler-grid">
+          <div class="profiler-stage">
+            <div class="profiler-viewport">
+              <canvas width="1280" height="832" aria-label="Interactive high-DPI Nuon DevTools preview"></canvas>
+            </div>
+            <div class="profiler-actions">
+              <button type="button" data-sim-action="lower" data-i18n="simTempDown">− 0.5 °C</button>
+              <button type="button" data-sim-action="raise" data-i18n="simTempUp">+ 0.5 °C</button>
+              <button type="button" data-sim-action="toggle" aria-pressed="true" data-i18n="simHeater">Toggle heater</button>
+              <button type="button" data-sim-action="pulse" data-i18n="simPulse">Pulse signal</button>
+            </div>
+          </div>
+          <div class="profiler-controls">
+            <div class="profiler-group">
+              <span class="profiler-group-label" data-i18n="simOverlayLabel">Inspection overlays</span>
+              <div class="profiler-pills">
+                <button type="button" data-sim-overlay="bounds" aria-pressed="true" data-i18n="simBoundsOverlay">Layout bounds</button>
+                <button type="button" data-sim-overlay="overdraw" aria-pressed="false" data-i18n="simOverdrawOverlay">Overdraw view</button>
+              </div>
+              <p class="profiler-legend" data-i18n="simOverdrawHint" hidden>A stronger blue tint shows more layers overlapping.</p>
+            </div>
+            <dl class="profiler-stats">
+              <div><dt data-i18n="simStatState">Render state</dt><dd data-stat="state" class="idle">Idle · 0 Hz</dd></div>
+              <div><dt data-i18n="simStatNode">Selected control</dt><dd data-stat="node">ThermalCard · 288×310</dd></div>
+              <div><dt data-i18n="simStatOverdraw">Estimated layers (avg / max)</dt><dd data-stat="overdraw">—</dd></div>
+              <div><dt data-i18n="simStatBurst">Frame activity</dt><dd data-stat="burst">0 wakeups / s</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="profiler-note" data-i18n="simNote">Interactive high-DPI browser preview of Nuon’s desktop inspector overlays and on-demand 0&nbsp;Hz idle behavior. Not a hardware timing measurement.</p>
+      </div>
+
+      <aside class="ntrace-card" id="ntrace" aria-labelledby="ntrace-title">
+        <div>
+          <div class="overline" data-i18n="ntraceOverline">Companion profiler · macOS</div>
+          <h3 id="ntrace-title" data-i18n="ntraceTitle">nTrace — Offline frame &amp; SystemView analyzer</h3>
+          <p data-i18n="ntraceIntro"><strong>nTrace</strong> is a native macOS profiler built with Nuon. Open SystemView, CSV, Chrome Trace JSON and QEMU frame logs completely offline, compare two builds side by side against 30–120&nbsp;Hz budgets, inspect per-frame stage timelines, and export shareable HTML or JSON reports. Available with Nuon evaluation and commercial licensing.</p>
+        </div>
+        <dl class="ntrace-specs">
+          <div>
+            <dt data-i18n="ntraceInputsLabel">Supported traces</dt>
+            <dd data-i18n="ntraceInputs">SystemView · CSV · Chrome Trace JSON · QEMU logs</dd>
+          </div>
+          <div>
+            <dt data-i18n="ntraceBudgetsLabel">Frame budgets</dt>
+            <dd data-i18n="ntraceBudgets">30 / 60 / 90 / 120 Hz · Side-by-side A/B comparison</dd>
+          </div>
+          <div>
+            <dt data-i18n="ntraceReportsLabel">Offline reports</dt>
+            <dd data-i18n="ntraceReports">Standalone HTML · Summary JSON · Local CI checks</dd>
+          </div>
+        </dl>
+      </aside>
     </section>
 
     <section class="wrap story" id="design">

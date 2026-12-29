@@ -19,12 +19,13 @@
   const signed = n => Math.max(-1, Math.min(1, n));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let colors, dark, visible = false;
-  let frame, last, touchRelease, time = 0;
+  let frame = 0, last = 0, touchRelease, time = 0;
   let pointerX = 0, pointerY = 0, inside = 0;
   let x = 0, y = 0, influence = 0;
+  let wakeUntil = 0;
   let projection;
 
-  // Seed once so faint particles drift continuously without flickering.
+  // Seed once so faint particles drift smoothly without flickering.
   let seed = 72;
   function random() {
     seed = seed * 16807 % 2147483647;
@@ -117,16 +118,33 @@
     waves(panX, panY);
   }
 
+  function wake(durationMs = 2600) {
+    if (reduced.matches || document.hidden || !visible) return;
+    wakeUntil = Math.max(wakeUntil, performance.now() + durationMs);
+    if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
   function tick(now) {
-    frame = requestAnimationFrame(tick);
+    frame = 0;
     const delta = now - last;
-    // Use 30 fps for ambient motion, up to 60 fps while following the pointer.
     const moving = Math.abs(inside - influence) > .01 ||
       (inside && Math.hypot(pointerX - x, pointerY - y) > 1);
+    const keepGoing = inside || moving || now < wakeUntil;
+    if (!keepGoing) {
+      influence = inside;
+      paint();
+      return;
+    }
+    frame = requestAnimationFrame(tick);
     if (delta < 1000 / (moving ? 60 : 30) - 1) return;
     last = now;
     const dt = Math.min(.06, delta / 1000);
-    time += dt;
+    // Ease gently into rest once the wake window finishes.
+    const restScale = inside ? 1 : clamp((wakeUntil - now) / 900);
+    time += dt * (moving ? 1 : restScale);
     const ease = 1 - Math.exp(-dt * 7);
     x += (pointerX - x) * ease;
     y += (pointerY - y) * ease;
@@ -142,17 +160,22 @@
     pointerY = ((event.clientY - box.top) / box.height - .5) * height;
     if (influence < .001) { x = pointerX; y = pointerY; }
     inside = 1;
+    wake(1600);
   }
 
   function leave() {
     clearTimeout(touchRelease);
-    inside = 0;
+    if (inside) {
+      inside = 0;
+      wake(1200);
+    }
   }
 
   function refresh() {
     cancelAnimationFrame(frame);
+    frame = 0;
     if (document.hidden || !visible || reduced.matches) {
-      leave();
+      inside = 0;
       influence = 0;
     }
     if (document.hidden || !visible) return;
@@ -168,8 +191,8 @@
     colors = dark ? ['#70baff', '#58d3ec', '#addfff'] : ['#277be5', '#039ac1', '#145bce'];
     paint();
     if (reduced.matches) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
+    // Play a brief intro motion on view, then pause at 0 Hz until interaction.
+    wake(3200);
   }
 
   hero.addEventListener('pointermove', point, { passive: true });

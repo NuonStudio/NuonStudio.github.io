@@ -1,0 +1,44 @@
+# NuonStudio
+
+> NuonStudio builds the Nuon pure-Rust 2D GUI rendering engine and a new generation of low-power native apps (GitUI, nTerm) designed to respond immediately when you act and pause rendering when the screen is still.
+
+## Nuon Engine
+
+- URL: https://nuonstudio.github.io/nuon/
+- Core: Embedded rendering core and compile-time UI macro written in pure Rust with zero third-party dependencies and **0 B** runtime heap allocations.
+- Rendering: Nuon supports CPU rendering and desktop GPU acceleration. The same engine runs on ESP32, macOS and Linux.
+- Power & Efficiency: Event-driven rendering that pauses at **0 Hz** when the interface is still.
+
+### Verified Benchmarks
+
+- **M5StickC Plus2 (ESP32-PICO-V3-02, 240×135 ST7789V2 over 80 MHz SPI) — Nuon vs LVGL 9.6.1** (https://nuonstudio.github.io/nuon/m5stack/):
+  - Up to **6.96×** rendering speed: stereo meters + heatmap took **1.10–1.17 ms/frame** on Nuon vs **7.81–8.06 ms/frame** on LVGL (85.7% less time).
+  - First frame ready **52.8 ms** sooner.
+  - Scrolling 1,000 rows: **~7.7 ms/frame** on Nuon vs **21.7 ms/frame** on LVGL (one refresh interval at 60 Hz is 16.7 ms).
+  - Code size (4 screens + overlays): **181 lines** in Nuon vs **598 lines** in LVGL (~70% less UI code).
+  - Resident RAM (framework + app, including display buffer): **62.7% less** resident RAM (**56.2 KiB** saved in this configuration). LVGL reserved a 64 KiB memory pool. Peak usage was not measured.
+- **Desktop — GitUI for Mac (Apple Silicon, 2560×1600 Retina 2×)**:
+  - Average draw time while scrolling commits: **0.1 ms/frame**.
+  - Idle timer refresh rate: **0 Hz**.
+  - Idle CPU usage: **0%**.
+
+### Developer Tooling
+
+- **Chrome Inspector & Hot Reload**: Inspect live native widgets and bounds in Chrome Elements, tune colors, typography, and spacing in Styles without losing app state, and write verified edits back to Rust source.
+- **AI Agents & Nuon MCP**: Use Figma MCP to draft views from a design. With Nuon MCP, coding agents can inspect the live interface, capture screenshots, check layout and contrast, and adjust styles.
+- **Performance Profiling & nTrace**: Live desktop frame-budget diagnostics and lightweight embedded timing capture compatible with Perfetto. **nTrace**, a companion offline macOS profiler built with Nuon, opens SystemView, CSV, Chrome Trace JSON, and QEMU logs locally, compares A/B builds against 30–120 Hz frame budgets, and exports offline HTML or JSON reports. Available with Nuon evaluation and commercial licensing.
+
+## Native Apps Powered by Nuon
+
+- **GitUI for Mac**: https://nuonstudio.github.io/gitui/ — Native Mac Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
+- **nTerm for Mac**: https://nuonstudio.github.io/nterm/ — Free native Mac terminal (Apple Silicon). Opens in 235 ms, uses ~95% less CPU running htop and ~74% less CPU fast-scrolling 5,000-line colored logs compared to iTerm2 3.7.11 on the same Mac.
+
+## Links & Contact
+
+- Homepage: https://nuonstudio.github.io/
+- Nuon Engine: https://nuonstudio.github.io/nuon/
+- M5Stack Benchmark Report: https://nuonstudio.github.io/nuon/m5stack/
+- GitUI for Mac: https://nuonstudio.github.io/gitui/
+- nTerm for Mac: https://nuonstudio.github.io/nterm/
+- GitHub: https://github.com/NuonStudio
+- Commercial Licensing & Technical Services: mailto:nuonstudio.dev@gmail.com

@@ -159,10 +159,16 @@
 .dev-title .link { margin-top: 0; white-space: nowrap; }
 #development > p { font-size: 17px; line-height: 1.75; }
 #development strong { color: var(--text); font-weight: 550; white-space: nowrap; }
-.memory-budget, .dev-features {
+.memory-budget {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6%;
+  margin-top: clamp(40px, 4.5vw, 68px);
+}
+.dev-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 44px) clamp(24px, 3vw, 40px);
   margin-top: clamp(40px, 4.5vw, 68px);
 }
 .memory-budget {
@@ -206,6 +212,9 @@
 @media (max-width: 1040px) {
   .product-hero .copy p:lang(zh) { font-size: 16px; }
   .performance dt { font-size: 14px; }
+}
+@media (max-width: 880px) {
+  .dev-features { grid-template-columns: 100%; gap: 28px; }
 }
 @media (max-width: 760px) {
   .dev-title { flex-direction: column; }

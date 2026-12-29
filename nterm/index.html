@@ -6,13 +6,19 @@
   <title data-i18n="termTitleTag">nTerm — Free native terminal for Mac</title>
   <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NuonStudio">
+  <meta property="og:title" content="nTerm — Free native terminal for Mac">
+  <meta property="og:description" content="A free native terminal for Apple silicon Macs built on Nuon. Opens in 235 ms and uses 95% less CPU running htop than iTerm2.">
+  <meta property="og:url" content="https://nuonstudio.github.io/nterm/">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=53"></script>
-  <link rel="stylesheet" href="../studio.css?v=24">
+  <script src="../preferences.js?v=57"></script>
+  <link rel="stylesheet" href="../studio.css?v=26">
   <link rel="stylesheet" href="./terminal.css?v=8">
   <link rel="stylesheet" href="./download/installer.css?v=9">
-  <script src="../locales/en.js?v=24" defer></script>
-  <script src="../studio.js?v=18" defer></script>
+  <script src="../locales/en.js?v=27" defer></script>
+  <script src="../studio.js?v=19" defer></script>
   <script src="./terminal.js?v=1" defer></script>
   <noscript>
     <style>
@@ -172,8 +178,8 @@ test result: <b>ok</b>. 3 passed; 0 failed
             <tr>
               <th scope="rowgroup" rowspan="2" data-i18n="termStatic">Idle CPU</th>
               <th scope="row" data-i18n="termCursor">Cursor hidden</th>
-              <td data-number="0">0%</td>
-              <td data-number="0.5">0.5%</td>
+              <td data-number="0.02">0.02%</td>
+              <td data-number="0.53">0.53%</td>
               <td data-number="96">96%</td>
             </tr>
             <tr>
@@ -234,9 +240,9 @@ test result: <b>ok</b>. 3 passed; 0 failed
           <p data-i18n="termSetup">We compared nTerm and iTerm2 3.7.11 on the same Mac, each with one window at font size 14. We used a 117 × 32 grid, or 209 × 50 for scrolling. An isolated zsh session skipped personal startup scripts. We report the median of three runs after warm-up.</p>
           <p data-i18n="termSavingsNote">Savings show how much less CPU, memory or time nTerm used compared with iTerm2, based on the unrounded medians.</p>
           <p data-i18n="termWorkloads">We measured idle CPU in the foreground with the cursor hidden and again with it blinking. htop refreshed 22 test processes once a second. We replayed a fast scroll through the same 5,000-line color log, moving back 360 lines per second.</p>
-          <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. With the cursor hidden, we rounded CPU usage to one decimal place and measured physical memory at rest.</p>
+          <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. Physical memory was measured at rest with the cursor hidden.</p>
           <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
-          <p data-i18n="termSizeMethod">Download size is the size of the original DMG or ZIP. App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>
+          <p data-i18n="termSizeMethod">Download size is the size of the original DMG or ZIP, reported in decimal MB (matching Finder). App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>
           <div class="measurement-files">
             <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
             <a class="link" href="./sizes.csv" download><span data-i18n="termSizeData">File sizes</span> (CSV)</a>

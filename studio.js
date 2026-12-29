@@ -97,7 +97,9 @@ function translatePage(lang) {
       });
     }
   }
-  document.querySelector('meta[name="description"]').content = document.querySelector('.copy p').textContent;
+  const metaDescription = document.querySelector('meta[name="description"]');
+  const leadCopy = document.querySelector('main:not(.catalog) .copy p');
+  if (metaDescription && leadCopy) metaDescription.content = leadCopy.textContent;
   updateLabels();
   localizeControls(document);
   document.dispatchEvent(new Event('localechange'));
