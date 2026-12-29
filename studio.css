@@ -551,10 +551,41 @@ footer span { margin-right: auto; }
 .app-hero .copy p { max-width: none; margin-top: 14px; line-height: 1.5; font-size: clamp(16px, 1.26vw, 18px); }
 .app-hero .actions { margin-top: 20px; font-size: 15px; }
 .app-hero .primary { padding: 10px 20px; }
+.app-hero .guide-link svg { transform: rotate(90deg); }
 .app-hero #download { scroll-margin-top: 40vh; }
-[data-release][aria-busy=true] { opacity: .6; cursor: progress; }
-#download-status { margin-top: 13px; font-size: 14px; color: var(--link); }
-#download-status a { text-decoration: underline; text-underline-offset: 3px; }
+.install-guide { grid-template-columns: 40% 52%; }
+.install-guide img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 3.33% / 6.15%;
+  box-shadow: 0 22px 50px -12px #0e1c3752, 0 2px 6px #0e1c3716;
+}
+.install-guide ol { list-style: none; }
+.install-guide li + li { margin-top: 24px; }
+.install-guide h3 { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+.install-guide h3::before {
+  content: counter(list-item);
+  flex: 0 0 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 28px;
+  border-radius: 50%;
+  color: var(--link);
+  background: color-mix(in srgb, var(--link) 10%, transparent);
+}
+.install-guide p { margin-top: 12px; line-height: 1.7; }
+.install-guide p a { display: inline; color: var(--link); }
+.install-guide p a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.install-guide .link { margin-top: 12px; font-size: 15px; }
+.install-guide p, .install-guide .link { margin-left: 40px; }
+@media (max-width: 900px) {
+  .install-guide { grid-template-columns: 100%; max-width: 650px; }
+  .install-guide h2 { text-align: center; }
+  .install-guide img { margin-inline: auto; }
+}
 @media (min-width: 901px) {
   .app-hero h1 br { display: none; }
   .app-hero h1:is(:lang(de), :lang(fr)) span { margin-left: .24em; }

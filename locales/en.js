@@ -50,9 +50,7 @@ locales.en = {
   "actions": ["cycle temperature", "show spectrum", "show meters", "advance three rows", "pause or resume"],
   "hints": ["Tap a tab to switch scenes. Drag the case to rotate. Press M5 to adjust.", "Stereo meters and heatmap · Press M5 for the spectrum.", "Rings and spectrum · Press M5 for the meters.", "Swipe or scroll through 1,000 nodes. Press M5 to advance three rows.", "Press M5 to pause or resume. Tap the atom to change speed."],
   "tests": ["Thermal dial & switches", "Stereo meters & heatmap", "Three rings & spectrum", "Scrolling 1,000 rows", "Particle animation"],
-  "downloadPending": "The Mac installer is in preparation. You’ll be able to download it here once it’s released.",
   "mdViews": ["Preview diff", "Source diff"],
-  "downloadError": "Unable to check for the Mac installer. Visit",
   "historyLabels": {
     "tags": "Tags",
     "date": "Date",

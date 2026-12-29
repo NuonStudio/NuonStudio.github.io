@@ -301,7 +301,8 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
   .stage figcaption { font-size: 12px; margin-top: 16px; }
 }
 
-#download, #license, #pro { scroll-margin-top: 32px; }
+#download, #license, #pro, #install { scroll-margin-top: 32px; }
+.git-hero .actions { gap: 8px 26px; }
 #download .unlock-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
 #download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
 #download .store-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 13px; font-size: 15px; }
@@ -314,6 +315,11 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 .license-help summary { color: var(--link); cursor: pointer; font-weight: 500; }
 .license-help summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .license-help p { margin-top: 10px; }
+@media (max-width: 900px) {
+  .git-hero .actions { gap: 2px 16px; }
+  .git-hero .actions .primary { order: -1; }
+  .git-hero .actions::before { content: ""; flex-basis: 100%; }
+}
 @media (max-width: 620px) {
-  .git-hero .actions { gap: 14px; }
+  .git-hero .actions { gap: 4px 14px; }
 }
