@@ -13,10 +13,10 @@
   <meta property="og:url" content="https://nuonstudio.github.io/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./assets/nuonstudio.svg?v=2" type="image/svg+xml">
-  <script src="./preferences.js?v=57"></script>
+  <script src="./preferences.js?v=58"></script>
   <link rel="stylesheet" href="./studio.css?v=26">
   <link rel="stylesheet" href="./gitui/demo.css?v=21">
-  <script src="./locales/en.js?v=27" defer></script>
+  <script src="./locales/en.js?v=28" defer></script>
   <script src="./studio.js?v=19" defer></script>
   <script src="./gitui/demo.js?v=13" defer></script>
 </head>
@@ -170,27 +170,32 @@
         <div class="intro">
           <h2 id="nterm-title"><img src="./assets/nterm.svg" width="60" height="60" alt="">nTerm <span>for Mac</span></h2>
           <h3 data-i18n="homeTermTitle">Responsive typing.<br>Light on CPU and RAM.</h3>
-          <p data-i18n="homeTermIntro">A free native terminal for Apple silicon Macs built on Nuon. Run builds and htop side by side, scroll fast through long logs, and leave the window open without draining your battery.</p>
+          <p data-i18n="homeTermIntro">A free native terminal for Apple silicon Macs, built on Nuon. Split the window to watch a build and htop side by side. Make the cursor a cat or give your text a haircut.</p>
           <a class="link" href="./nterm/"><span data-i18n="termLink">Discover nTerm</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
-        <dl class="term-metrics" aria-label="nTerm benchmark highlights">
-          <div>
-            <dt data-i18n="homeTermOpen">Window launch</dt>
-            <dd><span data-number="235">235</span> <small>ms</small></dd>
-          </div>
-          <div>
-            <dt data-i18n="homeTermHtop">Less CPU running htop</dt>
-            <dd><span data-number="95">95</span><small>%</small></dd>
-          </div>
-          <div>
-            <dt data-i18n="homeTermScroll">Less CPU fast scrolling</dt>
-            <dd><span data-number="74">74</span><small>%</small></dd>
-          </div>
-          <div>
-            <dt data-i18n="homeTermSize">Installed app size</dt>
-            <dd><span data-number="2.80">2.80</span> <small>MB</small></dd>
-          </div>
-        </dl>
+        <figure>
+          <dl class="term-metrics" aria-labelledby="nterm-title">
+            <div>
+              <dt data-i18n="homeTermOpen">Window launch</dt>
+              <dd><span data-number="269">269</span> <small>ms</small></dd>
+            </div>
+            <div>
+              <dt data-i18n="homeTermHtop">Less CPU running htop</dt>
+              <dd><span data-number="94">94</span><small>%</small></dd>
+            </div>
+            <div>
+              <dt data-i18n="homeTermScroll">Less CPU fast scrolling</dt>
+              <dd><span data-number="49">49</span><small>%</small></dd>
+            </div>
+            <div>
+              <dt data-i18n="homeTermSize">Installed app size</dt>
+              <dd><span data-number="3.51">3.51</span> <small>MB</small></dd>
+            </div>
+          </dl>
+          <figcaption>
+            <a href="./nterm/#performance"><span data-i18n="homeTermBasis">CPU savings vs. earlier iTerm2 3.7.11 results on an Apple M2</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   </main>

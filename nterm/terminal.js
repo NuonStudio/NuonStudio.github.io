@@ -44,4 +44,29 @@
     logs.insertAdjacentHTML('beforeend', '<span class="muted">' + time + '</span> ' + status + ' GET ' + route + '\n');
   }
   update();
+
+  const picker = document.querySelector('.looks-picker');
+  const screenshot = document.querySelector('#looks-image');
+  const altKeys = {prompt: 'termPromptAlt', cursor: 'termCursorAlt', hair: 'termHairAlt'};
+  function showCapture() {
+    const view = picker.querySelector('[aria-pressed=true]').dataset.view;
+    const theme = document.documentElement.dataset.theme;
+    const prefix = view === 'prompt' ? '' : language + '-';
+    screenshot.src = './looks/' + prefix + theme + '-' + view + '.webp';
+    screenshot.alt = messages[altKeys[view]];
+  }
+  for (const choice of picker.children) {
+    choice.addEventListener('click', () => {
+      for (const button of picker.children) {
+        button.setAttribute('aria-pressed', String(button === choice));
+      }
+      showCapture();
+    });
+  }
+  document.addEventListener('localechange', showCapture);
+  new MutationObserver(showCapture).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
+  showCapture();
+  picker.hidden = false;
 })();

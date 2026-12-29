@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="termTitleTag">nTerm — Free native terminal for Mac</title>
-  <meta name="description" content="A free native terminal for Mac. Type commands, scroll through logs and keep an eye on htop with nTerm.">
+  <meta name="description" content="A free native terminal for Mac. Split panes, scroll through logs, choose a pet cursor and give your text a haircut.">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuonStudio">
   <meta property="og:title" content="nTerm — Free native terminal for Mac">
-  <meta property="og:description" content="A free native terminal for Apple silicon Macs built on Nuon. Opens in 235 ms and uses 95% less CPU running htop than iTerm2.">
+  <meta property="og:description" content="A free native terminal for Apple silicon Macs. On our test Mac, nTerm opened in 269 ms and used 94% less CPU than iTerm2 with htop running.">
   <meta property="og:url" content="https://nuonstudio.github.io/nterm/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=57"></script>
+  <script src="../preferences.js?v=58"></script>
   <link rel="stylesheet" href="../studio.css?v=26">
-  <link rel="stylesheet" href="./terminal.css?v=8">
+  <link rel="stylesheet" href="./terminal.css?v=9">
   <link rel="stylesheet" href="./download/installer.css?v=9">
-  <script src="../locales/en.js?v=27" defer></script>
+  <script src="../locales/en.js?v=28" defer></script>
   <script src="../studio.js?v=19" defer></script>
-  <script src="./terminal.js?v=1" defer></script>
+  <script src="./terminal.js?v=2" defer></script>
   <noscript>
     <style>
       .terminal .titlebar > *, .terminal figcaption { display: none; }
@@ -93,7 +93,7 @@
             <span data-i18n="supportDevelopment">Support development</span>
           </a>
         </div>
-        <small class="requirements" data-i18n="termRequirements">Apple silicon Macs · Chinese interface</small>
+        <small class="requirements" data-i18n="termRequirements">Apple silicon Macs · 11 interface languages</small>
       </div>
       <figure class="terminal">
         <div class="window split">
@@ -125,7 +125,7 @@ test routes::health ... <b>ok</b>
 
 test result: <b>ok</b>. 3 passed; 0 failed
 
-<span class="prompt">studio</span> <i class="cursor"></i></pre>
+<span class="prompt">studio</span> <a class="cursor" href="#personalize" data-aria="termLooksLink" aria-label="Explore pet cursors and hairstyles"></a></pre>
             <pre id="logs" tabindex="0" hidden><span class="prompt">studio</span> tail -n 100 server.log
 </pre>
             <div id="monitor" role="img" aria-label="Example htop process list" data-aria="termMonitor">
@@ -155,11 +155,29 @@ test result: <b>ok</b>. 3 passed; 0 failed
       </figure>
     </section>
 
+    <section class="wrap story" id="personalize" aria-labelledby="looks-title">
+      <div class="intro">
+        <h2 id="looks-title" data-i18n="termLooks">A cat at the prompt.<br><span>A haircut for your text.</span></h2>
+        <p data-i18n="termPets">Choose one of four cats or four dogs to follow along as you type. You can give the mouse pointer a paw of its own.</p>
+        <p data-i18n="termHair">Press <kbd>⇧⌘H</kbd> to try a middle part, a buzz cut, curls or space buns. Mix them up by character. Copy and search still use the original text.</p>
+      </div>
+      <figure class="looks">
+        <div class="looks-picker" role="group" aria-labelledby="looks-title" hidden>
+          <button type="button" data-view="prompt" aria-controls="looks-image" aria-pressed="true" data-i18n="termPromptView">Terminal</button>
+          <button type="button" data-view="cursor" aria-controls="looks-image" aria-pressed="false" data-i18n="termCursorView">Cursor</button>
+          <button type="button" data-view="hair" aria-controls="looks-image" aria-pressed="false" data-i18n="termHairView">Hair salon</button>
+        </div>
+        <img id="looks-image" src="./looks/dark-prompt.webp" width="1168" height="704" loading="lazy" alt="An orange cat sits at the prompt below “Hello, nTerm!” in mixed hairstyles.">
+        <figcaption data-i18n="termLooksGuide">Open Settings with <kbd>⌘,</kbd> and press <kbd>⌘3</kbd> for cursors or <kbd>⌘4</kbd> for hairstyles.</figcaption>
+      </figure>
+    </section>
+
     <section class="wrap story" id="performance" aria-labelledby="comparison">
       <div class="intro">
         <div id="comparison"><span>nTerm</span> <span class="versus">vs</span> iTerm2</div>
-        <h2 data-i18n="termResult"><span>95% less CPU</span><br>with htop running.</h2>
-        <p data-i18n="termSummary">On our test Mac, nTerm opened in 235&nbsp;ms and used about 74% less CPU than iTerm2 when scrolling quickly through logs.</p>
+        <h2 data-i18n="termResult"><span>94% less CPU</span><br>with htop running.</h2>
+        <p data-i18n="termSummary">On our test Mac, nTerm opened in 269&nbsp;ms and used about 49% less CPU than iTerm2 when scrolling quickly through logs.</p>
+        <p class="sample-note" data-i18n="termSampleNote">The iTerm2 figures come from an earlier test on this Mac. The two 5,000-line logs had different content.</p>
         <a class="link" href="../nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
       </div>
       <div class="results">
@@ -178,57 +196,57 @@ test result: <b>ok</b>. 3 passed; 0 failed
             <tr>
               <th scope="rowgroup" rowspan="2" data-i18n="termStatic">Idle CPU</th>
               <th scope="row" data-i18n="termCursor">Cursor hidden</th>
-              <td data-number="0.02">0.02%</td>
+              <td data-number="0.01">0.01%</td>
               <td data-number="0.53">0.53%</td>
-              <td data-number="96">96%</td>
+              <td data-number="97">97%</td>
             </tr>
             <tr>
               <th scope="row" data-i18n="termCursorBlink">Cursor blinking</th>
-              <td data-number="0.26">0.26%</td>
+              <td data-number="0.31">0.31%</td>
               <td data-number="4.47">4.47%</td>
-              <td data-number="94">94%</td>
+              <td data-number="93">93%</td>
             </tr>
           </tbody>
           <tbody>
             <tr>
               <th scope="row" colspan="2" data-i18n="termHtop">CPU with htop</th>
-              <td data-number="0.18">0.18%</td>
+              <td data-number="0.25">0.25%</td>
               <td data-number="4.01">4.01%</td>
-              <td data-number="95">95%</td>
+              <td data-number="94">94%</td>
             </tr>
             <tr>
               <th scope="row" colspan="2" data-i18n="termScroll">CPU during fast scrolling</th>
-              <td data-number="7.75">7.75%</td>
+              <td data-number="15.46">15.46%</td>
               <td data-number="30.05">30.05%</td>
-              <td data-number="74">74%</td>
-            </tr>
-            <tr>
-              <th scope="row" colspan="2" data-i18n="termMemory">Idle memory</th>
-              <td data-number="46.0">46.0&nbsp;MiB</td>
-              <td data-number="122.4">122.4&nbsp;MiB</td>
-              <td data-number="62">62%</td>
-            </tr>
-            <tr>
-              <th scope="row" colspan="2" data-i18n="termOpen">Open window</th>
-              <td data-number="235">235&nbsp;ms</td>
-              <td data-number="1187">1187&nbsp;ms</td>
-              <td data-number="80">80%</td>
-            </tr>
-            <tr>
-              <th scope="row" colspan="2" data-i18n="termClose">Close window</th>
-              <td data-number="68">68&nbsp;ms</td>
-              <td data-number="133">133&nbsp;ms</td>
               <td data-number="49">49%</td>
             </tr>
             <tr>
+              <th scope="row" colspan="2" data-i18n="termMemory">Idle memory</th>
+              <td data-number="47.2">47.2&nbsp;MiB</td>
+              <td data-number="122.4">122.4&nbsp;MiB</td>
+              <td data-number="61">61%</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="2" data-i18n="termOpen">Open window</th>
+              <td data-number="269">269&nbsp;ms</td>
+              <td data-number="1187">1187&nbsp;ms</td>
+              <td data-number="77">77%</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="2" data-i18n="termClose">Close window</th>
+              <td data-number="60">60&nbsp;ms</td>
+              <td data-number="133">133&nbsp;ms</td>
+              <td data-number="55">55%</td>
+            </tr>
+            <tr>
               <th scope="row" colspan="2" data-i18n="termDownloadSize">Download size</th>
-              <td><small>DMG</small> <span data-number="1.80">1.80&nbsp;MB</span></td>
+              <td><small>DMG</small> <span data-number="2.03">2.03&nbsp;MB</span></td>
               <td><small>ZIP</small> <span data-number="85.86">85.86&nbsp;MB</span></td>
               <td data-number="98">98%</td>
             </tr>
             <tr>
               <th scope="row" colspan="2" data-i18n="termAppSize">Installed app size</th>
-              <td data-number="2.80">2.80&nbsp;MB</td>
+              <td data-number="3.51">3.51&nbsp;MB</td>
               <td data-number="310.43">310.43&nbsp;MB</td>
               <td data-number="99">99%</td>
             </tr>
@@ -236,10 +254,11 @@ test result: <b>ok</b>. 3 passed; 0 failed
         </table>
         <details>
           <summary data-i18n="termTest">How we tested</summary>
-          <p>Apple M2 · macOS 27.0.1 · nTerm 0.1.0 · iTerm2 3.7.11 · htop 3.5.0</p>
+          <p>Apple M2 · macOS 27.0.1 · htop 3.5.0<br>nTerm 0.1.0 · 2026-12-29<br>iTerm2 3.7.11 · 2026-12-28</p>
+          <p data-i18n="termRetest">We retested nTerm with the classic cursor, text hairstyles off and automatic update checks disabled. The iTerm2 results are from the earlier run on this Mac.</p>
           <p data-i18n="termSetup">We compared nTerm and iTerm2 3.7.11 on the same Mac, each with one window at font size 14. We used a 117 × 32 grid, or 209 × 50 for scrolling. An isolated zsh session skipped personal startup scripts. We report the median of three runs after warm-up.</p>
           <p data-i18n="termSavingsNote">Savings show how much less CPU, memory or time nTerm used compared with iTerm2, based on the unrounded medians.</p>
-          <p data-i18n="termWorkloads">We measured idle CPU in the foreground with the cursor hidden and again with it blinking. htop refreshed 22 test processes once a second. We replayed a fast scroll through the same 5,000-line color log, moving back 360 lines per second.</p>
+          <p data-i18n="termWorkloads">We measured idle CPU in the foreground with the cursor hidden and again with it blinking. htop refreshed 22 test processes once a second. We scrolled back 4,320 lines at 360 lines per second. Both color logs contained 5,000 lines, with different content.</p>
           <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. Physical memory was measured at rest with the cursor hidden.</p>
           <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
           <p data-i18n="termSizeMethod">Download size is the size of the original DMG or ZIP, reported in decimal MB (matching Finder). App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>

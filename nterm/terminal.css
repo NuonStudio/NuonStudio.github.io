@@ -89,7 +89,15 @@
 .muted { color: var(--quiet); }
 .prompt { color: var(--teal); }
 .prompt::after { content: ' ❯'; color: var(--green); }
-.cursor { display: inline-block; background: var(--teal); width: 1ch; height: 1.2em; vertical-align: -.24em; }
+.cursor {
+  display: inline-block;
+  width: 1.8em;
+  height: 1.8em;
+  vertical-align: -.52em;
+  background: center / contain no-repeat url("./looks/tabby.svg");
+  border-radius: 50%;
+}
+.cursor:is(:hover, :focus-visible) { background-image: url("./looks/blink.svg"); }
 
 /* A still htop example, independent of the measurements below. */
 #monitor:not([hidden]) { display: flex; flex-direction: column; overflow: hidden; }
@@ -150,6 +158,60 @@
   .sessions button { font-size: 12px; padding-inline: .7em; }
 }
 
+/* These are in-app captures. The settings panels follow the site language. */
+#personalize { grid-template-columns: 39% 55%; }
+#personalize h2 span { color: var(--link); }
+#personalize p + p { margin-top: 16px; }
+#personalize kbd {
+  display: inline-block;
+  font: 500 .92em/1.35 -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--surface-muted);
+  color: var(--text);
+  padding-inline: .36em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.looks { text-align: center; background: none; }
+.looks-picker:not([hidden]) {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-muted);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.looks-picker button {
+  padding: 6px clamp(10px, 1.3vw, 20px);
+  min-height: 36px;
+  justify-content: center;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 8px;
+}
+.looks-picker button:hover { color: var(--text); }
+.looks-picker [aria-pressed=true] {
+  color: var(--link);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #0002, 0 0 0 1px var(--rule);
+}
+#looks-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(8px, 1vw, 14px);
+  box-shadow: 0 0 0 1px var(--rule), 0 18px 46px -18px #0005;
+}
+.looks figcaption { line-height: 1.85; text-wrap: balance; }
+@media (max-width: 900px) {
+  #personalize { grid-template-columns: 100%; max-width: 650px; gap: 28px; }
+  .looks-picker button { min-height: 42px; }
+}
+
 /* Keep the original measurements visible alongside the takeaway. */
 #performance { grid-template-columns: 38% 56%; }
 #comparison {
@@ -171,6 +233,7 @@
 }
 #performance h2 span { color: var(--link); }
 #performance .intro span { white-space: nowrap; }
+#performance .sample-note { margin-top: 14px; color: var(--dim); font-size: 14px; line-height: 1.55; }
 .results { min-width: 0; container-type: inline-size; }
 .results table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: right; }
 .results th, .results td { padding: .84em .42em; }
