@@ -31,7 +31,7 @@
 ## Native Apps Powered by Nuon
 
 - **GitUI for Mac**: https://nuonstudio.github.io/gitui/ — Native Mac Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
-- **nTerm for Mac**: https://nuonstudio.github.io/nterm/ — Free native terminal for Apple silicon Macs with split panes, eight pet cursors, text hairstyles and 11 interface languages. In three runs on an M2 Mac, nTerm’s median window launch was 269 ms. It used about 94% less CPU running htop and 49% less CPU scrolling a 5,000-line color log than iTerm2 3.7.11 in earlier tests on the same Mac. The two scrolling tests used 5,000-line logs with different content.
+- **nTerm for Mac**: https://nuonstudio.github.io/nterm/ — Free native terminal for Apple silicon Macs with split panes, eight pet cursors, text hairstyles and 11 interface languages. We tested nTerm from its DMG and iTerm2 3.7.11 from its official ZIP on the same Apple M2 Mac. Across six runs per app, nTerm opened in 210 ms and used 0.27% CPU with htop and 11.44% while scrolling the same 5,000-line color log (medians). macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
 
 ## Links & Contact
 

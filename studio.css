@@ -289,6 +289,7 @@ p { color: var(--secondary); text-wrap: pretty; }
 .term-metrics div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 8px;
   padding: clamp(20px, 2.4vw, 28px);
   border: 1px solid var(--rule);
@@ -530,6 +531,7 @@ footer span { margin-right: auto; }
   footer a:last-child { width: 100%; }
 }
 @media (max-width: 380px) {
+  .term-metrics div { padding-inline: 12px; }
   .language { gap: 4px; font-size: 12px; }
   .language svg { display: none; }
   .bar .tools { gap: 2px; }
