@@ -22,7 +22,7 @@
   const { packages, texts } = catalog;
   const list = document.querySelector('#entries');
   const row = document.querySelector('#row');
-  const ordered = projects.map(([name, symbol, color, purpose]) => {
+  for (const [name, symbol, color, purpose] of projects) {
     const pkg = packages.find(item => item.name === name);
     const el = row.content.firstElementChild.cloneNode(true);
     el.querySelector('b').textContent = name;
@@ -42,23 +42,7 @@
     selector.addEventListener('change', read);
     el.addEventListener('toggle', read);
     list.append(el);
-    return pkg;
-  });
+  }
   localizeControls(list);
-
-  document.querySelector('#download').addEventListener('click', () => {
-    const notices = ordered.map(pkg => [
-      pkg.name,
-      pkg.url,
-      pkg.license,
-      ...pkg.files.map(file => file.name + '\n\n' + texts[file.text])
-    ].join('\n\n')).join('\n\n' + '='.repeat(72) + '\n\n');
-    const url = URL.createObjectURL(new Blob([notices], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.download = (terminal ? 'nTerm' : 'GitUI') + '-Selected-Licenses.txt';
-    link.href = url;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  });
   document.querySelector('.catalog-body').hidden = false;
 })();

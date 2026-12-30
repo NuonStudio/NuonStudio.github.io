@@ -59,14 +59,12 @@
 .engine-links a { min-height: 40px; }
 .engine-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .engine-links a + a::before { content: ""; height: 19px; margin-right: 17px; border-left: 1px solid var(--rule); }
-.oss-title, .project, .files { display: flex; align-items: center; }
-.oss-title { justify-content: space-between; gap: 8px 20px; margin-bottom: 18px; }
+.project, .files { display: flex; align-items: center; }
+.oss-title { margin-bottom: 18px; }
 .oss-title h2 { font-size: 22px; letter-spacing: -.025em; }
 .oss-title p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--secondary); text-wrap: pretty; }
-#download, .files a { font-size: 14px; color: var(--link); font-weight: 500; min-height: 40px; gap: 7px; }
-#download { flex-shrink: 0; }
-#download svg { width: 17px; height: 17px; }
-#download:hover, .files a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.files a { color: var(--link); font-weight: 500; min-height: 40px; gap: 7px; font-size: 13px; }
+.files a:hover { text-decoration: underline; text-underline-offset: 4px; }
 summary {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 18px;
@@ -95,7 +93,6 @@ details[open] .chevron { transform: rotate(180deg); }
 .files { justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding: 10px 0; }
 .files select { font: 13px ui-monospace, monospace; color: var(--text); padding: 7px 9px; border-radius: 6px; max-width: 100%; background: var(--surface); border: 1px solid var(--rule); }
 .files select:disabled { appearance: none; border: 0; opacity: 1; padding-inline: 0; }
-.files a { font-size: 13px; }
 .reader pre { background: var(--bg); padding: 18px; border-radius: 8px; max-height: min(55vh, 480px); overflow: auto; overflow-wrap: anywhere; tab-size: 4; }
 #fallback a { display: inline; color: var(--link); }
 @media (min-width: 761px) and (max-width: 960px) {
@@ -114,7 +111,7 @@ details[open] .chevron { transform: rotate(180deg); }
   .engine .copy p { margin-top: 8px; font-size: 14px; max-width: 28em; }
   .engine-links { grid-column: 1 / -1; flex-wrap: wrap; gap: 0 16px; }
   .engine-links a + a::before { margin-right: 11px; }
-  .oss-title { display: block; margin-bottom: 6px; }
+  .oss-title { margin-bottom: 14px; }
   .oss-title h2 { font-size: 19px; }
   .oss-title p, .purpose { font-size: 13px; }
   summary { padding: 13px 12px; grid-template-columns: minmax(0,1fr) 18px; gap: 4px 10px; position: relative; }
