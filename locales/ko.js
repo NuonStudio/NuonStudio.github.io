@@ -25,7 +25,7 @@ locales.ko = {
   "gitFirst": "개발자를 확인할 수 없는 경우",
   "gitFirstHelp": "출처가 확실한 경우에만 시스템 설정 → 개인정보 보호 및 보안에서 GitUI 옆의 ‘확인 없이 열기’를 선택하고 다시 ‘열기’를 클릭하세요.",
   "gitApple": "Apple 지원",
-  "logoLayers": "Nuon 로고 레이어 펼치기",
+  "logoLayers": "NuonStudio 로고 레이어 펼치기",
   "playNuon": "Nuon 발음 듣기",
   "nuonAudioError": "오디오를 재생할 수 없습니다. Nuon은 New On으로 읽습니다.",
   "language": "언어",

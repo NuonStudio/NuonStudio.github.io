@@ -25,7 +25,7 @@ locales.zh = {
   "gitFirst": "如果无法验证开发者",
   "gitFirstHelp": "确认来源可信后，前往「系统设置」→「隐私与安全性」，在 GitUI 旁选择「仍要打开」，再确认打开。",
   "gitApple": "查看 Apple 支持文档",
-  "logoLayers": "展开 Nuon 标志图层",
+  "logoLayers": "展开 NuonStudio 标志图层",
   "playNuon": "播放 Nuon 发音",
   "nuonAudioError": "暂时无法播放。Nuon 读作 New On。",
   "language": "语言",

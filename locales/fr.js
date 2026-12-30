@@ -25,7 +25,7 @@ locales.fr = {
   "gitFirst": "Si macOS ne peut pas vérifier le développeur",
   "gitFirstHelp": "Si la source est fiable, accédez à Réglages Système → Confidentialité et sécurité. Pour GitUI, choisissez « Ouvrir quand même », puis confirmez avec « Ouvrir ».",
   "gitApple": "Assistance Apple",
-  "logoLayers": "Écarter les calques du logo Nuon",
+  "logoLayers": "Écarter les calques du logo NuonStudio",
   "playNuon": "Écouter la prononciation de Nuon",
   "nuonAudioError": "Audio indisponible. Nuon se prononce « New On ».",
   "language": "Langue",

@@ -25,7 +25,7 @@ locales.ja = {
   "gitFirst": "開発元を確認できない場合",
   "gitFirstHelp": "入手元を信頼できる場合に限り、「システム設定」→「プライバシーとセキュリティ」で GitUI の「このまま開く」を選び、もう一度「開く」を選択します。",
   "gitApple": "Apple サポート",
-  "logoLayers": "Nuon ロゴのレイヤーを広げる",
+  "logoLayers": "NuonStudio ロゴのレイヤーを広げる",
   "playNuon": "Nuon の発音を聞く",
   "nuonAudioError": "音声を再生できません。Nuon は「New On」と読みます。",
   "language": "言語",

@@ -25,7 +25,7 @@ locales.de = {
   "gitFirst": "Falls macOS den Entwickler nicht verifizieren kann",
   "gitFirstHelp": "Wenn Sie der Quelle vertrauen, öffnen Sie „Systemeinstellungen“ → „Datenschutz &amp; Sicherheit“. Wählen Sie bei GitUI „Dennoch öffnen“ und bestätigen Sie mit „Öffnen“.",
   "gitApple": "Apple Support",
-  "logoLayers": "Ebenen des Nuon-Logos auseinanderziehen",
+  "logoLayers": "Ebenen des NuonStudio-Logos auseinanderziehen",
   "playNuon": "Aussprache von Nuon anhören",
   "nuonAudioError": "Wiedergabe nicht möglich. Nuon wird „New On“ ausgesprochen.",
   "language": "Sprache",
