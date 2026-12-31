@@ -98,6 +98,21 @@ test('Nuon developer experience section covers inspector, hot reload, AI/MCP, pr
   assert.ok(homeHtml.includes('id="nterm"'), 'homepage should feature nTerm');
 });
 
+test('the homepage names both desktop and embedded frameworks in every language', () => {
+  const section = homeHtml.match(/<section [^>]*aria-labelledby="why">.*?<\/section>/s)[0];
+  const keys = [...section.matchAll(/data-i18n="([^"]+)"/g)].map(match => match[1]);
+  for (const lang of ['en', ...languages]) {
+    let copy = section;
+    if (lang !== 'en') {
+      const dict = loadLocale(lang);
+      for (const key of keys) assert.ok(dict[key]?.trim(), lang + ' ' + key);
+      copy = keys.map(key => dict[key]).join(' ');
+    }
+    assert.match(copy, /GPUI.*CPUI.*Qt.*LVGL.*Slint/s, lang);
+    assert.doesNotMatch(copy, /Electron|Tauri/, lang);
+  }
+});
+
 test('Nuon previews ship without WebAssembly, Rust sources or source maps', () => {
   const files = readdirSync('nuon', {recursive: true});
   assert.deepEqual(files.filter(file => /\.(wasm|wat|rs|map)(\.(br|gz))?$/i.test(file)), []);

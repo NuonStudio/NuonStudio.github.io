@@ -203,20 +203,20 @@ p { color: var(--secondary); text-wrap: pretty; }
   padding-block: clamp(46px, 5vw, 72px);
 }
 .manifesto h2 { font-size: 16px; color: var(--link); font-weight: 600; letter-spacing: -.01em; }
-.manifesto h2 + p {
+.manifesto h2 + h3 {
   font-size: clamp(27px, 3vw, 41px);
   font-weight: 620;
   line-height: 1.18;
   letter-spacing: -.04em;
   margin-top: 16px;
-  color: var(--text);
-  text-wrap: balance;
 }
-.manifesto h2 + p:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.32; }
+.manifesto h2 + h3:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.32; }
 .manifesto h3 { margin: 0 0 12px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 600; }
-.manifesto .proof { line-height: 1.75; font-size: clamp(16px, 1.3vw, 18px); color: var(--secondary); }
-.manifesto .proof p + p { margin-top: 14px; }
-.manifesto .proof b { color: var(--text); font-weight: 600; }
+.manifesto p { line-height: 1.75; font-size: clamp(16px, 1.3vw, 18px); }
+.manifesto span { display: inline-block; }
+.manifesto p + p { margin-top: 14px; }
+.manifesto .goal, .manifesto .proof b { color: var(--text); font-weight: 600; }
+.manifesto .goal { text-wrap: balance; }
 .manifesto strong { color: var(--link); font-weight: 600; white-space: nowrap; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 32px; margin-top: 36px; font-weight: 500; }
 .primary, .licensing {
@@ -531,7 +531,7 @@ footer span { margin-right: auto; }
   #product-list { top: calc(100% - 2px); max-height: calc(100dvh - 175px); overflow: auto; }
   .hero { min-height: 0; flex-direction: column; text-align: center; }
   .manifesto { max-width: 540px; grid-template-columns: 100%; gap: 24px; }
-  .manifesto h2 + p { font-size: clamp(25px, 7.6vw, 38px); }
+  .manifesto h2 + h3 { font-size: clamp(25px, 7.6vw, 38px); }
   .manifesto h3 { font-size: 18px; }
   .copy { padding: 52px 0 0; }
   h1 { font-size: clamp(36px, 10.4vw, 60px); }
