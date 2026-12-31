@@ -4,7 +4,7 @@ locales.fr = {
   "supportIntro": "Si nos applications vous sont utiles, vous pouvez nous offrir un café. Votre soutien nous aide à développer et à maintenir nos applications gratuites.",
   "supportMbd": "Mianbaoduo",
   "supportMbdHint": "Connexion requise",
-  "supportPending": "Bientôt disponible",
+  "supportKofiHint": "Avec PayPal",
   "supportNote": "Votre soutien est facultatif. Toutes les fonctionnalités de nos applications gratuites restent accessibles à tous.",
   "termRequirements": "Pour Mac avec puce Apple · Interface en 11 langues",
   "termReleases": "Télécharger sur GitHub",

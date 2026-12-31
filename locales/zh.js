@@ -4,7 +4,7 @@ locales.zh = {
   "supportIntro": "如果我们的应用对你有帮助，<wbr>欢迎请我们喝杯咖啡。<span>你的支持将用于免费应用的开发和维护。</span>",
   "supportMbd": "面包多",
   "supportMbdHint": "登录后赞赏",
-  "supportPending": "暂未开放",
+  "supportKofiHint": "用 PayPal 赞赏",
   "supportNote": "支持完全自愿，不影响任何功能的使用。",
   "termRequirements": "适用于 Apple 芯片 Mac · 支持 11 种界面语言",
   "termReleases": "在 GitHub 下载",

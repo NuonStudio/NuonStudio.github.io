@@ -19,17 +19,19 @@ test('the home footer and nTerm download area share the same support page', () =
   }
 });
 
-test('only the verified NuonStudio tip page is linked while Ko-fi is pending', () => {
+test('both support cards link directly to the verified NuonStudio profiles', () => {
+  const profiles = {
+    mbd: {url: 'https://mbd.pub/o/NuonStudio', hint: /data-i18n="supportMbdHint">Sign in to tip</},
+    'ko-fi': {url: 'https://ko-fi.com/nuonstudio', hint: /data-i18n="supportKofiHint">Tip with PayPal</},
+  };
   const channels = [...page.matchAll(/<a\b([^>]*data-support="([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(channels.map(([, , id]) => id), ['mbd', 'ko-fi']);
-  const [, mbd, , mbdLabel] = channels[0];
-  const [, kofi, , kofiLabel] = channels[1];
-  assert.equal(mbd.match(/\shref="([^"]+)"/)?.[1], 'https://mbd.pub/o/NuonStudio');
-  assert.match(mbd, /\srel="[^"]*\bnoreferrer\b/);
-  assert.doesNotMatch(mbdLabel, /supportPending/);
-  assert.match(mbdLabel, /data-i18n="supportMbdHint">Sign in to tip</);
-  assert.doesNotMatch(kofi, /\bhref\b|tabindex|onclick|role="link"/);
-  assert.match(kofiLabel, /data-i18n="supportPending">Coming soon</);
+  assert.deepEqual(channels.map(([, , id]) => id), Object.keys(profiles));
+  for (const [, attrs, id, body] of channels) {
+    assert.equal(attrs.match(/\shref="([^"]+)"/)?.[1], profiles[id].url, id);
+    assert.match(attrs, /\srel="[^"]*\bnoreferrer\b/, id);
+    assert.match(body, profiles[id].hint, id);
+    assert.doesNotMatch(body, /supportPending|Coming soon/, id);
+  }
 });
 
 test('the support page and entry links have translations for every language', () => {
@@ -40,5 +42,6 @@ test('the support page and entry links have translations for every language', ()
     if (lang === 'en') continue;
     runInNewContext(read('locales/' + lang + '.js'), {locales});
     for (const key of keys) assert.ok(locales[lang][key]?.trim(), lang + ' ' + key);
+    assert.match(locales[lang].supportKofiHint, /PayPal/, lang);
   }
 });

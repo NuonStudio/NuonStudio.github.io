@@ -4,7 +4,7 @@ locales.de = {
   "supportIntro": "Unsere Apps helfen Ihnen im Alltag? Dann spendieren Sie uns gerne einen Kaffee. So können wir unsere kostenlosen Apps weiterentwickeln und pflegen.",
   "supportMbd": "Mianbaoduo",
   "supportMbdHint": "Login nötig",
-  "supportPending": "Demnächst",
+  "supportKofiHint": "Per PayPal",
   "supportNote": "Ihre Unterstützung ist freiwillig. Alle Funktionen bleiben frei zugänglich.",
   "termRequirements": "Für Macs mit Apple Chip · Oberfläche in 11 Sprachen",
   "termReleases": "Auf GitHub laden",
