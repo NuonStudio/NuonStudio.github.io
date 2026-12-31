@@ -19,7 +19,7 @@ locales.ja = {
   "gitGuide": "インストール手順",
   "gitInstall": "nGit をインストール",
   "gitOpenDMG": "DMG を開く",
-  "gitOpenHelp": "<a>GitHub Releases</a> から DMG をダウンロードします。配布元と該当バージョンのチェックサムを確認してから、Finder で DMG を開きます。",
+  "gitOpenHelp": "<a>GitHub Releases</a> から DMG をダウンロードします。ファイルの SHA-256 がダウンロードリンクの横にある値と一致することを確認してから、Finder で開きます。",
   "gitDrag": "アプリケーションに移動",
   "gitDragHelp": "nGit を右側のフォルダにドラッグします。ディスクイメージを取り出し、「アプリケーション」から nGit を開きます。",
   "gitFirst": "開発元を確認できない場合",

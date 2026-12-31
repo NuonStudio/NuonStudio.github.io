@@ -19,7 +19,7 @@ locales.fr = {
   "gitGuide": "Guide d’installation",
   "gitInstall": "Installer nGit",
   "gitOpenDMG": "Ouvrir le DMG",
-  "gitOpenHelp": "Téléchargez le DMG depuis <a>GitHub Releases</a>. Vérifiez sa provenance et la somme de contrôle de cette version avant de l’ouvrir dans le Finder.",
+  "gitOpenHelp": "Téléchargez le DMG depuis <a>GitHub Releases</a>. Avant de l’ouvrir dans le Finder, vérifiez que son empreinte SHA-256 correspond à celle affichée à côté du lien de téléchargement.",
   "gitDrag": "Glisser vers Applications",
   "gitDragHelp": "Faites glisser nGit dans le dossier de droite. Éjectez l’image disque, puis ouvrez nGit depuis Applications.",
   "gitFirst": "Si macOS ne peut pas vérifier le développeur",

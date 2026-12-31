@@ -151,7 +151,20 @@ window.addEventListener('languagechange', () => {
   saveChoice('lang', lang);
   changeLanguage(lang);
 });
-changeLanguage(initialLanguage, localeReady);
+const pageTranslated = changeLanguage(initialLanguage, localeReady);
+
+// Keep saved homepage links working after the product and its heading changed names.
+if (document.getElementById('ngit')) {
+  const redirectGitSection = () => {
+    if (location.hash !== '#gitui' && location.hash !== '#gitui-title') return;
+    const target = document.getElementById(location.hash.slice(1).replace('gitui', 'ngit'));
+    if (!target) return;
+    history.replaceState(history.state, '', '#' + target.id);
+    target.scrollIntoView();
+  };
+  pageTranslated.then(redirectGitSection);
+  window.addEventListener('hashchange', redirectGitSection);
+}
 
 const copyright = document.querySelector('footer > span');
 const currentYear = new Date().getFullYear();

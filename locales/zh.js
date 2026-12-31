@@ -19,7 +19,7 @@ locales.zh = {
   "gitGuide": "安装说明",
   "gitInstall": "安装 nGit",
   "gitOpenDMG": "打开 DMG",
-  "gitOpenHelp": "从 <a>GitHub Releases</a> 下载 DMG。确认来源可信、校验值与对应版本一致后，在访达中双击打开。",
+  "gitOpenHelp": "从 <a>GitHub Releases</a> 下载 DMG。核对文件的 SHA-256 与下载链接旁的摘要，确认一致后再用访达打开。",
   "gitDrag": "拖入「应用程序」",
   "gitDragHelp": "把 nGit 拖到右侧文件夹，推出磁盘映像，然后从「应用程序」打开 nGit。",
   "gitFirst": "如果无法验证开发者",

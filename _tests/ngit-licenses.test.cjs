@@ -1,10 +1,10 @@
-// Run with node --test _tests/gitui-licenses.test.cjs from the site root.
+// Run with node --test _tests/ngit-licenses.test.cjs from the site root.
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {test} = require('node:test');
 
 const read = name => readFileSync('ngit/licenses/' + name, 'utf8');
-const {packages, texts} = JSON.parse(read('notices.js').trim().replace(/^const gituiNotices = /, '').replace(/;$/, ''));
+const {packages, texts} = JSON.parse(read('notices.js').trim().replace(/^const ngitNotices = /, '').replace(/;$/, ''));
 
 test('site includes only the three featured projects and their notices', () => {
   assert.deepEqual(packages.map(p => p.name).sort(), ['OpenSSL', 'libgit2', 'libssh2']);

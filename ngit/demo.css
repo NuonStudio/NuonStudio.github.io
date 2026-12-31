@@ -68,7 +68,7 @@
   background: radial-gradient(ellipse closest-side at 50% 45%, var(--glow) 50%, transparent);
 }
 
-/* The desktop preview follows GitUI's custom dock layout. */
+/* The desktop preview follows nGit's custom dock layout. */
 .scene {
   --row: 1.82em;
   --graph: 5.3em;

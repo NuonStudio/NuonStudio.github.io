@@ -38,7 +38,7 @@
 - Homepage: https://nuonstudio.github.io/
 - Nuon Engine: https://nuonstudio.github.io/nuon/
 - M5Stack Benchmark Report: https://nuonstudio.github.io/nuon/m5stack/
-- nGit: https://nuonstudio.github.io/ngit/ (Releases: https://github.com/NuonStudio/GitUI/releases · Licenses: https://nuonstudio.github.io/ngit/licenses/)
+- nGit: https://nuonstudio.github.io/ngit/ (Releases: https://github.com/NuonStudio/nGit/releases · Licenses: https://nuonstudio.github.io/ngit/licenses/)
 - nTerm: https://nuonstudio.github.io/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.github.io/nterm/licenses/)
 - Support Development: https://nuonstudio.github.io/support/
 - GitHub: https://github.com/NuonStudio

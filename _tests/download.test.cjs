@@ -78,7 +78,13 @@ test('all nTerm translations keep the release link and first launch guidance', (
 
 test('nGit links directly to GitHub Releases without pinning or hosting an installer', () => {
   const gitHtml = readFileSync('ngit/index.html', 'utf8');
-  const gitReleases = 'https://github.com/NuonStudio/GitUI/releases';
+  const gitReleases = 'https://github.com/NuonStudio/nGit/releases';
+  const metadata = JSON.parse(gitHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(metadata.downloadUrl, gitReleases);
+  assert.ok(readFileSync('llms.txt', 'utf8').includes(gitReleases));
+  for (const file of ['index.html', 'ngit/index.html', 'ngit/licenses/index.html', 'llms.txt', 'sitemap.xml']) {
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /gitui/i, file);
+  }
   const buttons = [...gitHtml.matchAll(/<a [^>]*class="primary"[^>]*>/g)].map(m => m[0]);
   assert.equal(buttons.length, 2);
   const guide = gitHtml.match(/<p data-i18n="gitOpenHelp">.*?(<a [^>]*>)/)[1];
@@ -94,7 +100,7 @@ test('nGit links directly to GitHub Releases without pinning or hosting an insta
 
 test('nGit reserves the actual Finder screenshot dimensions and keeps trial and licensing', () => {
   const gitHtml = readFileSync('ngit/index.html', 'utf8');
-  const gitReleases = 'https://github.com/NuonStudio/GitUI/releases';
+  const gitReleases = 'https://github.com/NuonStudio/nGit/releases';
   const png = readFileSync('ngit/installer.png');
   const image = gitHtml.match(/<img src="\.\/installer\.png[^"]*"[^>]*>/)[0];
   assert.equal(Number(image.match(/width="(\d+)"/)[1]), png.readUInt32BE(16));
@@ -113,18 +119,54 @@ test('nGit reserves the actual Finder screenshot dimensions and keeps trial and 
   assert.match(gitHtml, /id="install"[^>]*>[\s\S]*?data-i18n="gitDragHelp"/);
 });
 
-test('legacy /gitui/ URLs redirect to /ngit/ preserving language and fragment online and offline', () => {
-  const legacy = readFileSync('gitui/index.html', 'utf8');
-  const script = legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
-  for (const base of ['https://site.test/', 'file:///preview/']) {
-    for (const suffix of ['', '#pro', '?lang=zh#license']) {
-      const url = new URL('gitui/index.html' + suffix, base);
-      let destination;
-      url.replace = path => { destination = new URL(path, url).href; };
-      runInNewContext(script, {location: url});
-      const page = base.startsWith('file:') ? 'index.html' : '';
-      assert.equal(destination, base + 'ngit/' + page + url.search + url.hash);
+test('legacy product and license URLs preserve language and fragment online and offline', () => {
+  for (const path of ['', 'licenses/']) {
+    const legacy = readFileSync('gitui/' + path + 'index.html', 'utf8');
+    const script = legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
+    for (const base of ['https://site.test/', 'file:///preview/']) {
+      for (const suffix of ['', '#pro', '?lang=zh#license', '?lang=ja#install']) {
+        const url = new URL('gitui/' + path + 'index.html' + suffix, base);
+        let destination;
+        url.replace = next => { destination = new URL(next, url).href; };
+        runInNewContext(script, {location: url});
+        const page = base.startsWith('file:') ? 'index.html' : '';
+        assert.equal(destination, base + 'ngit/' + path + page + url.search + url.hash);
+      }
     }
+  }
+});
+
+test('old homepage bookmarks follow the translated nGit section without a second navigation', async () => {
+  const home = readFileSync('index.html', 'utf8');
+  const section = readFileSync('studio.js', 'utf8').match(/^if \(document\.getElementById\('ngit'\)\) \{[\s\S]*?^\}/m)[0];
+  for (const base of ['https://site.test/', 'file:///preview/index.html']) {
+    const location = new URL(base + '?lang=zh#gitui');
+    const window = new EventTarget();
+    const scrolls = [];
+    const document = {
+      getElementById: id => home.includes('id="' + id + '"') && {
+        id, scrollIntoView() { scrolls.push(id); }
+      }
+    };
+    const history = {
+      state: {lang: 'zh'},
+      replaceState(state, _, hash) {
+        assert.equal(state, this.state);
+        location.href = new URL(hash, location).href;
+      }
+    };
+    const pageTranslated = Promise.resolve();
+    runInNewContext(section, {document, window, history, location, pageTranslated});
+    assert.deepEqual(scrolls, []);
+    await pageTranslated;
+    assert.equal(location.href, base + '?lang=zh#ngit');
+    location.hash = '#gitui-title';
+    window.dispatchEvent(new Event('hashchange'));
+    assert.equal(location.href, base + '?lang=zh#ngit-title');
+    location.hash = '#other';
+    window.dispatchEvent(new Event('hashchange'));
+    assert.equal(location.hash, '#other');
+    assert.deepEqual(scrolls, ['ngit', 'ngit-title']);
   }
 });
 
@@ -145,6 +187,7 @@ test('all nGit translations keep the release link and first launch guidance', ()
     assert.match(phrase('gitInstall', 'h2'), /nGit/, lang);
     assert.ok(phrase('gitOpenDMG', 'h3')?.trim(), lang);
     assert.match(phrase('gitOpenHelp', 'p'), /<a\b[^>]*>GitHub Releases<\/a>/, lang);
+    assert.match(phrase('gitOpenHelp', 'p'), /SHA-256/, lang);
     assert.ok(phrase('gitDrag', 'h3')?.trim(), lang);
     assert.match(phrase('gitDragHelp', 'p'), /nGit/, lang);
     assert.ok(phrase('gitFirst', 'h3')?.trim(), lang);

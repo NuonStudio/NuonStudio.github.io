@@ -3,7 +3,7 @@
   const terminal = document.currentScript.dataset.product === 'nterm';
   const catalog = terminal
     ? (typeof ntermNotices === 'undefined' ? null : ntermNotices)
-    : (typeof gituiNotices === 'undefined' ? null : gituiNotices);
+    : (typeof ngitNotices === 'undefined' ? null : ngitNotices);
   const projects = terminal ? [
     ['portable-pty', 'terminal', 'green', 'termLicensesPty'],
     ['regex-automata', 'search', 'blue', 'termLicensesSearch'],

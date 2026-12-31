@@ -1,4 +1,4 @@
-// One sample repository drives each interactive view. Icons match the native GitUI toolbar.
+// One sample repository drives each interactive view. Icons match the native nGit toolbar.
 (() => {
   const icons = {
     ai: ['0 0 24 24', 0, '<path fill="currentColor" fill-rule="evenodd" d="M1 20L7.1 4H10.4L16.5 20H13.45L11.99 15.8H5.45L3.97 20ZM6.27 13.42H11.15L8.73 6.7ZM19 4H21.92V20H19Z"/>'],

@@ -19,7 +19,7 @@ locales.ko = {
   "gitGuide": "설치 방법",
   "gitInstall": "nGit 설치하기",
   "gitOpenDMG": "DMG 열기",
-  "gitOpenHelp": "<a>GitHub Releases</a>에서 DMG를 다운로드하세요. 출처를 신뢰할 수 있고 해당 버전의 체크섬이 일치하는지 확인한 후 Finder에서 DMG를 여세요.",
+  "gitOpenHelp": "<a>GitHub Releases</a>에서 DMG를 다운로드하세요. 파일의 SHA-256 값이 다운로드 링크 옆에 표시된 값과 일치하는지 확인한 뒤 Finder에서 여세요.",
   "gitDrag": "응용 프로그램으로 드래그",
   "gitDragHelp": "nGit를 오른쪽 폴더로 드래그하세요. 디스크 이미지를 추출한 후 응용 프로그램에서 nGit를 여세요.",
   "gitFirst": "개발자를 확인할 수 없는 경우",

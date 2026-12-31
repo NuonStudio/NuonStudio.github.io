@@ -585,7 +585,8 @@ footer span { margin-right: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
-    transition-duration: .01ms !important;
+    /* Avoid transitioning inherited visibility while localized pages appear in WebKit. */
+    transition-duration: 0s !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
