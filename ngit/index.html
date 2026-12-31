@@ -22,11 +22,12 @@
   <link rel="icon" href="../assets/ngit.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <script src="../preferences.js?v=76"></script>
+  <script src="../preferences.js?v=77"></script>
   <link rel="stylesheet" href="../studio.css?v=34">
-  <link rel="stylesheet" href="../ngit/demo.css?v=22">
+  <link rel="stylesheet" href="../ngit/demo.css?v=23">
   <script src="../locales/en.js?v=33" defer></script>
   <script src="../studio.js?v=22" defer></script>
+  <script src="./checkout.js?v=1" defer></script>
   <script src="../ngit/demo.js?v=14" defer></script>
   <script type="application/ld+json">
   {
@@ -140,14 +141,24 @@
         </h3>
         <p data-i18n="unlockedIntro">Manage unlimited local repositories and use SSH workspaces, a tabbed terminal and visual rebase. Compare Markdown, images, SVGs and text in office documents.</p>
         <p class="store-links">
-          <!-- Add an href to each store only when its product is live. Use the public
-               https://mbd.pub/o/bread/ product URL or the international store’s HTTPS link.
-               Remove the href to disable that store. Never include credentials or order data. -->
-          <a class="link" data-store="mbd" rel="noreferrer"><span data-i18n="mainlandStore">Mainland China · Mianbaoduo</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-          <a class="link" data-store="international" rel="noreferrer"><span data-i18n="internationalStore">International store</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          <!-- Set the verified live product ID to open sales. Clear it to pause sales. -->
+          <span data-store="dodo" data-product-id="" hidden>
+            <label><span data-i18n="checkoutCurrency">Currency</span>
+              <select id="checkout-currency">
+                <option value="USD">USD</option>
+                <option value="CNY">CNY</option>
+              </select>
+            </label>
+            <a class="link" target="_blank" rel="noopener noreferrer"><span data-i18n="buyDodo">Buy via Dodo</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </span>
           <span data-i18n="salesPending">Licenses aren’t on sale yet.</span>
+          <!-- Keep the public customer portal available when sales are paused. -->
+          <span data-portal-id="" hidden>
+            <a class="link" target="_blank" rel="noopener noreferrer"><span data-i18n="recoverLicense">Find my key</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </span>
           <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=nGit%20License"><span data-i18n="contact">Contact</span><svg aria-hidden="true"><use href="#envelope"/></svg></a>
         </p>
+        <p data-i18n="checkoutHelp" hidden>For WeChat Pay, choose CNY and scan the QR code at checkout. Dodo emails your key after payment. Paste it into Manage license in nGit.</p>
         <p data-i18n="trialNote">Try all features free for 14 days in the app. You need an internet connection to start the trial. You can keep using the free features when it ends.</p>
         <details class="license-help">
           <summary data-i18n="licenseHelp">Activation, offline use and switching devices</summary>

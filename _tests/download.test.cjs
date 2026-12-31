@@ -116,8 +116,8 @@ test('nGit reserves the actual Finder screenshot dimensions and keeps trial and 
     assert.ok(gitHtml.includes('id="' + id + '"'), id);
   }
   assert.ok(gitHtml.includes('id="pro"'));
-  assert.ok(gitHtml.includes('data-store="mbd"'));
-  assert.ok(gitHtml.includes('data-store="international"'));
+  assert.deepEqual([...gitHtml.matchAll(/data-store="([^"]+)"/g)].map(m => m[1]), ['dodo']);
+  assert.doesNotMatch(gitHtml, /mbd\.pub|Mianbaoduo|internationalStore|mainlandStore/);
   assert.ok(gitHtml.includes('data-i18n="trialNote"'));
   assert.match(gitHtml, /id="install"[^>]*>[\s\S]*?data-i18n="gitDragHelp"/);
 });
@@ -184,9 +184,14 @@ test('all nGit translations keep the release link and first launch guidance', ()
     const locales = {};
     if (lang !== 'en') runInNewContext(readFileSync('locales/' + lang + '.js', 'utf8'), {locales});
     const phrase = (key, tag = 'span') => lang === 'en'
-      ? gitHtml.match(new RegExp('data-i18n="' + key + '">(.*?)</' + tag + '>'))[1]
+      ? gitHtml.match(new RegExp('data-i18n="' + key + '"[^>]*>(.*?)</' + tag + '>'))[1]
       : locales[lang][key];
     assert.ok(phrase('gitGuide')?.trim(), lang);
+    assert.ok(phrase('checkoutCurrency')?.trim(), lang);
+    assert.match(phrase('buyDodo'), /Dodo/, lang);
+    assert.match(phrase('checkoutHelp', 'p'), /CNY/, lang);
+    assert.match(phrase('checkoutHelp', 'p'), /WeChat Pay|微信支付|위챗페이/, lang);
+    assert.ok(phrase('recoverLicense')?.trim(), lang);
     assert.match(phrase('gitInstall', 'h2'), /nGit/, lang);
     assert.ok(phrase('gitOpenDMG', 'h3')?.trim(), lang);
     assert.match(phrase('gitOpenHelp', 'p'), /<a\b[^>]*>GitHub Releases<\/a>/, lang);

@@ -307,8 +307,13 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 #download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
 #download .store-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 13px; font-size: 15px; }
 .store-links .link { margin-top: 0; min-height: 32px; font-weight: 500; }
-.store-links [data-store]:not([href^="https://"]),
-.store-links [data-store][href^="https://"] ~ [data-i18n="salesPending"] { display: none; }
+.store-links [data-store]:not([hidden]) { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.store-links label { display: inline-flex; align-items: center; gap: 8px; }
+.store-links select {
+  padding: 5px 8px; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--dim); border-radius: 7px; cursor: pointer;
+}
+#download p[data-i18n=checkoutHelp] { margin-top: 8px; font-size: 14px; }
 #download .primary { margin-top: 22px; font-weight: 550; }
 #download p[data-i18n=trialNote] { margin-top: 13px; font-size: 14px; }
 .license-help { margin-top: 12px; font-size: 14px; }
