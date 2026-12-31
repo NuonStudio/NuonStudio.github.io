@@ -29,8 +29,8 @@ main .copy p span { display: block; }
   max-width: 450px;
 }
 .channels a {
-  gap: 10px;
-  padding: 16px 14px;
+  gap: 8px;
+  padding: 16px 10px;
   border-radius: 14px;
   border: 1px solid var(--rule);
   background: var(--surface-muted);
@@ -45,8 +45,8 @@ main .copy p span { display: block; }
 .note { display: block; font-size: 14px; color: var(--dim); text-wrap: pretty; }
 
 @media (max-width: 960px) {
-  .channels a { padding: 14px 10px; gap: 8px; }
-  .channels .icon { width: 30px; height: 30px; }
+  .channels a { padding: 14px 8px; }
+  .channels .icon { width: 28px; height: 28px; }
   .channels strong { font-size: 16px; }
   .channels a[href] > svg:last-child { display: none; }
   .channels a[href] { color: var(--link); }

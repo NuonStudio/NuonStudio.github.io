@@ -3,7 +3,7 @@ locales.ja = {
   "supportTitle": "NuonStudio を支援",
   "supportIntro": "アプリがお役に立ったら、コーヒーを一杯ごちそういただけませんか。ご支援は無料アプリの開発とメンテナンスに役立てます。",
   "supportMbd": "面包多",
-  "supportMbdHint": "ログインして支援",
+  "supportMbdHint": "WeChat Pay・Alipay",
   "supportKofiHint": "PayPal で支援",
   "supportNote": "ご支援は任意です。無料アプリのすべての機能はどなたでもご利用いただけます。",
   "termRequirements": "Apple シリコン搭載 Mac 用 · 11 言語に対応",
