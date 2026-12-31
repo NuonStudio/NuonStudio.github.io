@@ -336,7 +336,7 @@
         ? (focus.id === 'header' ? focus.y + (focus.h - tagH) / 2 : focus.y + 10)
         : focus.y - tagH - 6;
       roundRectPath(tagX, tagY, tagW, tagH, 6);
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#0369a1';
       ctx.fill();
       ctx.fillStyle = '#f8fafc';
       ctx.textAlign = 'center';
@@ -477,6 +477,13 @@
     return null;
   }
 
+  let initialized = false;
+  function ensureInit() {
+    if (initialized) return;
+    initialized = true;
+    paintFrame(0.016);
+  }
+
   for (const btn of overlayButtons) {
     btn.addEventListener('click', () => {
       if (btn.dataset.simOverlay === 'bounds') {
@@ -486,29 +493,32 @@
         showOverdraw = !showOverdraw;
         btn.setAttribute('aria-pressed', String(showOverdraw));
       }
+      initialized = true;
       if (!rafId) paintFrame(0.016);
     });
   }
 
-  actionButtons.lower?.addEventListener('click', () => stepTemp(-0.5));
-  actionButtons.raise?.addEventListener('click', () => stepTemp(0.5));
-  actionButtons.toggle?.addEventListener('click', toggleHeater);
-  actionButtons.pulse?.addEventListener('click', triggerPulse);
+  actionButtons.lower?.addEventListener('click', () => { initialized = true; stepTemp(-0.5); });
+  actionButtons.raise?.addEventListener('click', () => { initialized = true; stepTemp(0.5); });
+  actionButtons.toggle?.addEventListener('click', () => { initialized = true; toggleHeater(); });
+  actionButtons.pulse?.addEventListener('click', () => { initialized = true; triggerPulse(); });
 
   viewport?.addEventListener('pointermove', event => {
     const id = hitNode(event);
     if (id !== hoveredId) {
       hoveredId = id;
+      initialized = true;
       if (!rafId) paintFrame(0.016);
     }
   });
   viewport?.addEventListener('pointerleave', () => {
     if (hoveredId !== null) {
       hoveredId = null;
-      if (!rafId) paintFrame(0.016);
+      if (initialized && !rafId) paintFrame(0.016);
     }
   });
   viewport?.addEventListener('click', event => {
+    initialized = true;
     const id = hitNode(event);
     if (id === 'lower') stepTemp(-0.5);
     else if (id === 'raise') stepTemp(0.5);
@@ -522,16 +532,27 @@
 
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(() => {
-      if (!rafId) paintFrame(0.016);
+      if (initialized && !rafId) paintFrame(0.016);
     }).observe(viewport);
   }
   window.addEventListener('resize', () => {
-    if (!rafId) paintFrame(0.016);
+    if (initialized && !rafId) paintFrame(0.016);
   });
   document.addEventListener('localechange', () => {
-    if (!rafId) paintFrame(0.016);
+    if (initialized && !rafId) paintFrame(0.016);
   });
 
-  // Initial static render -> settles immediately at 0 Hz idle (zero ongoing rAF).
-  paintFrame(0.016);
+  // Defer the initial HiDPI draw until the section approaches the viewport,
+  // then settle immediately at 0 Hz idle (zero ongoing rAF).
+  if (typeof IntersectionObserver === 'function' && rootEl.getBoundingClientRect().top >= window.innerHeight + 400) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        ensureInit();
+      }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(rootEl);
+  } else {
+    ensureInit();
+  }
 })();

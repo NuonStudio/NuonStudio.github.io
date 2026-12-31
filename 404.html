@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — NuonStudio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/nuonstudio.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script>
+    try {
+      const s = JSON.parse(sessionStorage.getItem('nuonstudio_theme'));
+      const sys = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = s?.system === sys ? s.value : sys;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/studio.css?v=30">
+  <style>
+    .not-found {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      padding: 64px 0;
+    }
+    .not-found img { width: 56px; height: 56px; }
+    .not-found .code { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .08em; }
+    .not-found h1 { font-size: clamp(32px, 5vw, 52px); }
+    .not-found p { color: var(--secondary); max-width: 44ch; }
+    .not-found .actions { justify-content: center; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main class="wrap not-found">
+    <img src="/assets/nuonstudio.svg?v=3" width="56" height="56" alt="">
+    <span class="code">404</span>
+    <h1>Page not found</h1>
+    <p>The page you requested does not exist or may have moved.</p>
+    <div class="actions">
+      <a class="primary" href="/">NuonStudio Home</a>
+      <a href="/nuon/">Nuon Engine</a>
+      <a href="/gitui/">GitUI</a>
+      <a href="/nterm/">nTerm</a>
+    </div>
+  </main>
+</body>
+</html>

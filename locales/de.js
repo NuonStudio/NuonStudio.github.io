@@ -341,5 +341,7 @@ locales.de = {
   "drafts": ["## Entwürfe", "[1 Prüfung] nötig", "[2 Prüfungen] nötig"],
   "feedback": ["## Feedback", "Antwort in [3] Tagen.", "Antwort in [2] Tagen."],
   "access": ["## Zugriff", "[Alle] dürfen bearbeiten.", "[Autoren] dürfen bearbeiten."],
-  "changelog": ["# Änderungen", "## Version [1.2]", "## Version [1.3]"]
+  "changelog": ["# Änderungen", "## Version [1.2]", "## Version [1.3]"],
+  "skipToContent": "Zum Hauptinhalt springen",
+  "benchmarkMetric": "Benchmark-Kennzahl"
 };

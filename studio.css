@@ -34,7 +34,39 @@
   --mesh: #55779144;
   --dots: #537c9f25;
 }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-muted: #f7f9fc;
+    --text: #111318;
+    --secondary: #515662;
+    --dim: #616a79;
+    --rule: #e6e8eb;
+    --accent: #155ed3;
+    --on-action: #fff;
+    --glow: #93bbec3a;
+    --glass: #b4d1ef80;
+    --mesh: #55779144;
+    --dots: #537c9f25;
+  }
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--action-radius);
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: translateY(0); color: var(--on-action); }
 html { scroll-behavior: smooth; }
 ::selection { background: var(--accent); color: var(--bg); }
 body {
@@ -305,10 +337,7 @@ h3 { margin: 26px 0 14px; font-size: clamp(21px, 2vw, 28px); line-height: 1.35; 
 .link { color: var(--link); margin-top: 24px; }
 figure { min-width: 0; background: radial-gradient(ellipse, var(--glow), transparent 72%); }
 code, pre { font: 13px/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; }
-.diff { padding: 12px 0 20px; }
 pre { white-space: pre-wrap; padding: 3px 22px; }
-.remove { color: #ffb1ba; background: #f144601f; }
-.add { color: #7ae1ac; background: #1fc8821f; }
 figcaption { text-align: center; margin-top: 20px; font-size: 13px; color: var(--dim); }
 
 #nuon { grid-template-columns: 46% 48%; border-top: 1px solid var(--rule); padding-block: clamp(44px, 6vw, 90px); }
@@ -553,7 +582,11 @@ footer span { margin-right: auto; }
 .art[aria-pressed=true] .front { transform: translate(10%, 3%); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* Shared Mac app introduction */

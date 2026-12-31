@@ -122,7 +122,7 @@
   const plots = document.querySelector('#plots');
   plots.innerHTML = tests.map(({name, frame}, index) => `
     <div class="test">
-      <div class="scenario"><button data-test="${index}">
+      <div class="scenario"><button type="button" data-test="${index}">
         <strong>${name}<svg aria-hidden="true"><use href="#external"/></svg></strong><span></span>
       </button></div>
       <div class="plots">

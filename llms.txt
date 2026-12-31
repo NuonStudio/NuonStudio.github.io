@@ -38,7 +38,8 @@
 - Homepage: https://nuonstudio.github.io/
 - Nuon Engine: https://nuonstudio.github.io/nuon/
 - M5Stack Benchmark Report: https://nuonstudio.github.io/nuon/m5stack/
-- GitUI for Mac: https://nuonstudio.github.io/gitui/
-- nTerm for Mac: https://nuonstudio.github.io/nterm/
+- GitUI for Mac: https://nuonstudio.github.io/gitui/ (Releases: https://github.com/NuonStudio/GitUI/releases · Licenses: https://nuonstudio.github.io/gitui/licenses/)
+- nTerm for Mac: https://nuonstudio.github.io/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.github.io/nterm/licenses/)
+- Support Development: https://nuonstudio.github.io/support/
 - GitHub: https://github.com/NuonStudio
 - Commercial Licensing & Technical Services: mailto:nuonstudio.dev@gmail.com

@@ -39,6 +39,7 @@ function loadLocale(lang) {
   if (!supported(lang) || lang === 'en' || locales[lang]) return Promise.resolve();
   return new Promise(resolve => {
     const script = document.createElement('script');
+    script.fetchPriority = 'high';
     script.src = new URL('locales/' + lang + '.js' + preferencesURL.search, preferencesURL);
     script.onload = script.onerror = resolve;
     document.head.append(script);
@@ -57,5 +58,5 @@ if (initialLanguage !== 'en') {
   document.addEventListener('localechange', reveal, { once: true });
   // Fail open if a script is missing or the request stalls.
   window.addEventListener('load', reveal, { once: true });
-  const timeout = setTimeout(reveal, 3000);
+  const timeout = setTimeout(reveal, 1800);
 }

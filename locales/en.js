@@ -85,5 +85,7 @@ locales.en = {
   "simIdleReadout": "Idle · 0 Hz",
   "simActiveReadout": "Active",
   "simFramesUnit": "frames",
-  "simZeroWakeups": "0 wakeups / s"
+  "simZeroWakeups": "0 wakeups / s",
+  "skipToContent": "Skip to main content",
+  "benchmarkMetric": "Benchmark metric"
 };

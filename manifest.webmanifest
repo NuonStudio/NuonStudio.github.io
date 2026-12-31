@@ -1,0 +1,21 @@
+{
+  "name": "NuonStudio",
+  "short_name": "NuonStudio",
+  "description": "Embedded graphics rendering engine and native desktop apps for Mac.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#155ed3",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/nuonstudio.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -126,22 +126,22 @@
   const action = (name, symbol) => `<button type="button" data-action="${name}">${icon(symbol)}</button>`;
   const bars = `<div class="toolbar">
     <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="project">${icon('repository')}Studio${icon('chevron_down')}</span>
-    <span class="branch-name">${icon('branch')}main</span>
-    <i></i>
-    <span class="tool">${icon('pull')}<span>Pull</span>${icon('chevron_down')}</span>
-    <span class="tool">${icon('push')}<span>Push</span>${icon('chevron_down')}</span>
-    <span class="tool fetch-btn">${icon('fetch')}<span>Fetch</span></span>
-    <i class="extra"></i>
-    <span class="tool extra disabled">${icon('stash')}<span>Stash</span></span>
-    <span class="tool extra disabled">${icon('pop')}<span>Pop</span></span>
-    <i class="extra"></i>${icon('refresh')}${icon('terminal')}
-    <span class="ai-tool">${icon('ai')}${icon('chevron_down')}</span>
-    <span class="spacer"></span>
+    <span class="project" aria-hidden="true">${icon('repository')}Studio${icon('chevron_down')}</span>
+    <span class="branch-name" aria-hidden="true">${icon('branch')}main</span>
+    <i aria-hidden="true"></i>
+    <span class="tool" aria-hidden="true">${icon('pull')}<span>Pull</span>${icon('chevron_down')}</span>
+    <span class="tool" aria-hidden="true">${icon('push')}<span>Push</span>${icon('chevron_down')}</span>
+    <span class="tool fetch-btn" aria-hidden="true">${icon('fetch')}<span>Fetch</span></span>
+    <i class="extra" aria-hidden="true"></i>
+    <span class="tool extra disabled" aria-hidden="true">${icon('stash')}<span>Stash</span></span>
+    <span class="tool extra disabled" aria-hidden="true">${icon('pop')}<span>Pop</span></span>
+    <i class="extra" aria-hidden="true"></i>${icon('refresh')}${icon('terminal')}
+    <span class="ai-tool" aria-hidden="true">${icon('ai')}${icon('chevron_down')}</span>
+    <span class="spacer" aria-hidden="true"></span>
     ${action('search', 'search')}
-    <button type="button" data-action="theme">${icon('sun')}${icon('moon')}</button><i class="extra"></i>
+    <button type="button" data-action="theme">${icon('sun')}${icon('moon')}</button><i class="extra" aria-hidden="true"></i>
     ${action('side', 'sidebar')}${icon('terminal_panel')}${icon('layout_custom')}
-    <span class="git-mode"><b>Git</b>IDE</span>
+    <span class="git-mode" aria-hidden="true"><b>Git</b>IDE</span>
     ${icon('settings')}${icon('more_horizontal')}
   </div>`;
 
@@ -217,6 +217,8 @@
   }
 
   function mount(stage) {
+    if (stage.dataset.mounted) return;
+    stage.dataset.mounted = '1';
     const full = stage.classList.contains('workspace');
     const closeup = stage.classList.contains('closeup');
     const count = full ? 10 : closeup ? 6 : 7;
@@ -236,7 +238,7 @@
             </div>
           </div>
         </div>
-        <div class="inspector" aria-live="polite"></div>
+        <div class="inspector"></div>
       </div>`);
     const find = selector => stage.querySelector(selector);
     const scene = find('.scene'), inspector = find('.inspector'), side = find('.side');
@@ -352,5 +354,43 @@
     translateDemo();
     document.addEventListener('localechange', translateDemo);
   }
-  document.querySelectorAll('.stage').forEach(mount);
+  function initStages() {
+    const stages = [...document.querySelectorAll('.stage')];
+    if (!stages.length) return;
+    if (typeof IntersectionObserver !== 'function') {
+      stages.forEach(mount);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        mount(entry.target);
+      }
+    }, { rootMargin: '500px 0px' });
+    const mountForHash = () => {
+      const id = location.hash ? location.hash.slice(1) : '';
+      if (!id) return;
+      for (const stage of stages) {
+        if (stage.dataset.mounted) continue;
+        const container = stage.closest('section[id], [role="tabpanel"][id]');
+        if (container?.id === id) {
+          observer.unobserve(stage);
+          mount(stage);
+        }
+      }
+    };
+    const hash = location.hash ? location.hash.slice(1) : '';
+    for (const stage of stages) {
+      const container = stage.closest('section[id], [role="tabpanel"][id]');
+      const eager = stage.classList.contains('workspace')
+        || Boolean(stage.closest('#desktop'))
+        || (hash && container?.id === hash)
+        || stage.getBoundingClientRect().top < window.innerHeight + 500;
+      if (eager) mount(stage);
+      else observer.observe(stage);
+    }
+    window.addEventListener('hashchange', mountForHash);
+  }
+  initStages();
 })();

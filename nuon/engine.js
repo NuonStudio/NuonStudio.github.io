@@ -75,7 +75,29 @@ window.addEventListener('hashchange', () => {
   }
 });
 
+let desktopDemoLoaded = false;
+function ensureDesktopDemo() {
+  if (desktopDemoLoaded) return;
+  const panel = document.getElementById('desktop');
+  if (!panel?.dataset.demoCss || !panel.dataset.demoJs) return;
+  desktopDemoLoaded = true;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = panel.dataset.demoCss;
+  document.head.append(link);
+  const script = document.createElement('script');
+  script.src = panel.dataset.demoJs;
+  document.head.append(script);
+}
+
+const desktopTab = document.getElementById('desktop-tab');
+if (desktopTab) {
+  desktopTab.addEventListener('pointerenter', ensureDesktopDemo, { once: true });
+  desktopTab.addEventListener('focus', ensureDesktopDemo, { once: true });
+}
+
 function activateDevice(selected) {
+  if (selected.id === 'desktop-tab') ensureDesktopDemo();
   for (const tab of devices) {
     const active = tab === selected;
     tab.setAttribute('aria-selected', String(active));

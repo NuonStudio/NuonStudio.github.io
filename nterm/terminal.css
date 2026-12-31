@@ -268,3 +268,26 @@
   .results tbody th { font-size: 14px; }
   .results th, .results td { padding-inline: .25em; }
 }
+
+/* Download actions and platform requirements (folded from installer.css) */
+#download { gap: 8px 26px; }
+#download .guide-link svg { transform: rotate(90deg); }
+.requirements {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+@media (max-width: 900px) {
+  /* Keep the download on its own line and wrap the other links as units. */
+  #download { gap: 2px 16px; }
+  #download .primary { order: -1; }
+  #download::before { content: ""; flex-basis: 100%; }
+}
+@media (max-width: 700px) {
+  .requirements { font-size: 13px; margin-top: 4px; }
+}
+@media (max-width: 380px) {
+  #download { font-size: 13px; column-gap: 10px; }
+}

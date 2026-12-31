@@ -5,21 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="termTitleTag">nTerm — Free native terminal for Mac</title>
   <meta name="description" content="A free native terminal for Mac. Split panes, scroll through logs, choose a pet cursor and give your text a haircut.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://nuonstudio.github.io/nterm/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuonStudio">
   <meta property="og:title" content="nTerm — Free native terminal for Mac">
   <meta property="og:description" content="A free native terminal for Apple silicon Macs. On our test Mac, nTerm opened in 210 ms and used 0.27% CPU while running htop.">
   <meta property="og:url" content="https://nuonstudio.github.io/nterm/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nuonstudio.github.io/assets/og-studio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="nTerm for Mac by NuonStudio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nuonstudio.github.io/assets/og-studio.png">
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=62"></script>
-  <link rel="stylesheet" href="../studio.css?v=29">
-  <link rel="stylesheet" href="./terminal.css?v=10">
-  <link rel="stylesheet" href="./download/installer.css?v=9">
-  <script src="../locales/en.js?v=31" defer></script>
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script src="../preferences.js?v=63"></script>
+  <link rel="stylesheet" href="../studio.css?v=30">
+  <link rel="stylesheet" href="./terminal.css?v=11">
+  <script src="../locales/en.js?v=32" defer></script>
   <script src="../studio.js?v=19" defer></script>
   <script src="./terminal.js?v=2" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "nTerm for Mac",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://nuonstudio.github.io/nterm/",
+    "downloadUrl": "https://github.com/NuonStudio/nTerm/releases",
+    "publisher": { "@type": "Organization", "name": "NuonStudio", "url": "https://nuonstudio.github.io/" }
+  }
+  </script>
   <noscript>
     <style>
       .terminal .titlebar > *, .terminal figcaption { display: none; }
@@ -29,6 +50,7 @@
   </noscript>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to main content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -73,7 +95,7 @@
       </div>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap app-hero">
       <div class="copy">
         <div class="product-name">
@@ -167,7 +189,7 @@ test result: <b>ok</b>. 3 passed; 0 failed
           <button type="button" data-view="cursor" aria-controls="looks-image" aria-pressed="false" data-i18n="termCursorView">Cursor</button>
           <button type="button" data-view="hair" aria-controls="looks-image" aria-pressed="false" data-i18n="termHairView">Hair salon</button>
         </div>
-        <img id="looks-image" src="./looks/dark-prompt.webp" width="1168" height="704" loading="lazy" alt="An orange cat sits at the prompt below “Hello, nTerm!” in mixed hairstyles.">
+        <img id="looks-image" src="./looks/dark-prompt.webp" width="1168" height="704" loading="lazy" decoding="async" alt="An orange cat sits at the prompt below “Hello, nTerm!” in mixed hairstyles.">
         <figcaption data-i18n="termLooksGuide">Open Settings with <kbd>⌘,</kbd> and press <kbd>⌘3</kbd> for cursors or <kbd>⌘4</kbd> for hairstyles.</figcaption>
       </figure>
     </section>
@@ -282,7 +304,10 @@ test result: <b>ok</b>. 3 passed; 0 failed
     <section class="wrap story install-guide" id="install" aria-labelledby="install-heading">
       <div>
         <h2 id="install-heading" data-i18n="termInstall">Installing nTerm</h2>
-        <img src="./download/installer.png?v=6" alt="" width="960" height="520" loading="lazy">
+        <picture>
+          <source srcset="./download/installer.webp?v=1" type="image/webp">
+          <img src="./download/installer.png?v=6" alt="" width="960" height="520" loading="lazy" decoding="async">
+        </picture>
       </div>
       <ol>
         <li>

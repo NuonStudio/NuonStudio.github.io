@@ -5,28 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="gitTitleTag">GitUI — Native Git for Mac</title>
   <meta name="description" content="Trace changes to documents, designs and code with GitUI, a native Git client for Mac.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://nuonstudio.github.io/gitui/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuonStudio">
   <meta property="og:title" content="GitUI — Native Git for Mac">
   <meta property="og:description" content="Browse Git history, review changes and work over SSH. On our test Mac, GitUI averaged 0.1 ms of drawing time per frame while scrolling commits.">
   <meta property="og:url" content="https://nuonstudio.github.io/gitui/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nuonstudio.github.io/assets/og-studio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GitUI for Mac by NuonStudio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nuonstudio.github.io/assets/og-studio.png">
   <link rel="icon" href="../assets/gitui.svg" type="image/svg+xml">
-  <script src="../preferences.js?v=62"></script>
-  <link rel="stylesheet" href="../studio.css?v=29">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <script src="../preferences.js?v=63"></script>
+  <link rel="stylesheet" href="../studio.css?v=30">
   <link rel="stylesheet" href="../gitui/demo.css?v=21">
-  <script src="../locales/en.js?v=31" defer></script>
+  <script src="../locales/en.js?v=32" defer></script>
   <script src="../studio.js?v=19" defer></script>
-  <script src="../gitui/demo.js?v=13" defer></script>
+  <script src="../gitui/demo.js?v=14" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GitUI for Mac",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS",
+    "url": "https://nuonstudio.github.io/gitui/",
+    "downloadUrl": "https://github.com/NuonStudio/GitUI/releases",
+    "publisher": { "@type": "Organization", "name": "NuonStudio", "url": "https://nuonstudio.github.io/" }
+  }
+  </script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to main content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
@@ -63,7 +83,7 @@
       </div>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap app-hero git-hero">
       <div class="copy">
         <div class="product-name"><img src="../assets/gitui.svg" width="42" height="42" alt="">GitUI <span>for Mac</span></div>
@@ -141,7 +161,10 @@
     <section class="wrap story install-guide" id="install" aria-labelledby="install-heading">
       <div>
         <h2 id="install-heading" data-i18n="gitInstall">Installing GitUI</h2>
-        <img src="./installer.png?v=1" alt="" width="960" height="520" loading="lazy">
+        <picture>
+          <source srcset="./installer.webp?v=1" type="image/webp">
+          <img src="./installer.png?v=1" alt="" width="960" height="520" loading="lazy" decoding="async">
+        </picture>
       </div>
       <ol>
         <li>

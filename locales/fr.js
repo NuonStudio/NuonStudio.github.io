@@ -341,5 +341,7 @@ locales.fr = {
   "drafts": ["## Brouillons", "[1 relecture] requise", "[2 relectures] requises"],
   "feedback": ["## Retours", "Répondre sous [3] jours.", "Répondre sous [2] jours."],
   "access": ["## Accès", "[Tous] peuvent modifier.", "[Les auteurs] peuvent modifier."],
-  "changelog": ["# Historique", "## Version [1.2]", "## Version [1.3]"]
+  "changelog": ["# Historique", "## Version [1.2]", "## Version [1.3]"],
+  "skipToContent": "Aller au contenu principal",
+  "benchmarkMetric": "Indicateur de référence"
 };
