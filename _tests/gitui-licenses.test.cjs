@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {test} = require('node:test');
 
-const read = name => readFileSync('gitui/licenses/' + name, 'utf8');
+const read = name => readFileSync('ngit/licenses/' + name, 'utf8');
 const {packages, texts} = JSON.parse(read('notices.js').trim().replace(/^const gituiNotices = /, '').replace(/;$/, ''));
 
 test('site includes only the three featured projects and their notices', () => {

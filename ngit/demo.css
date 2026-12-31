@@ -1,21 +1,21 @@
-/* GitUI product page and studio feature */
+/* nGit product page and studio feature */
 .workspace { max-width: 1140px; margin: auto; }
-#gitui .feature { grid-template-columns: 38% 57%; }
-#gitui-title { font-size: clamp(32px, 3.3vw, 46px); }
-#gitui-title span { font-size: .6em; font-weight: 450; color: var(--secondary); letter-spacing: -.025em; }
-#gitui h3 { font-size: clamp(21px, 2.18vw, 30px); line-height: 1.32; font-weight: 600; }
-#gitui h3:lang(zh) { line-height: 1.45; }
+#ngit .feature { grid-template-columns: 38% 57%; }
+#ngit-title { font-size: clamp(32px, 3.3vw, 46px); }
+#ngit-title span { font-size: .6em; font-weight: 450; color: var(--secondary); letter-spacing: -.025em; }
+#ngit h3 { font-size: clamp(21px, 2.18vw, 30px); line-height: 1.32; font-weight: 600; }
+#ngit h3:lang(zh) { line-height: 1.45; }
 .review { grid-template-columns: 54% 40%; }
 .review .intro { grid-column: 2; grid-row: 1; }
 .review h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.12; }
 .review h2 span { color: var(--accent); }
 .review h2:lang(zh) span { display: inline-block; }
 @media (max-width: 900px) {
-  #gitui .feature, .review { grid-template-columns: 100%; gap: 36px; max-width: 650px; margin: auto; padding-block: 56px; }
+  #ngit .feature, .review { grid-template-columns: 100%; gap: 36px; max-width: 650px; margin: auto; padding-block: 56px; }
   .review .intro { grid-column: auto; grid-row: auto; }
 }
 
-/* Keep GitUI's own colors inside its previews, including the studio page. */
+/* Keep nGit's own colors inside its previews, including the studio page. */
 .stage {
   --surface: #13151f;
   --panel: #1c202c;

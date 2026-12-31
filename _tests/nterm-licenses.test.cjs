@@ -33,7 +33,7 @@ test('both nTerm pages point to the localized catalog and share the GitUI reader
   assert.match(read('nterm/download/index.html'), /href="\.\.\/licenses\/"/);
   assert.ok(page.includes('https://nuonstudio.github.io/nterm/licenses/'));
   assert.match(page, /assets\/licenses\.js[^>]+data-product="nterm"/);
-  assert.match(read('gitui/licenses/index.html'), /assets\/licenses\.js/);
+  assert.match(read('ngit/licenses/index.html'), /assets\/licenses\.js/);
   const locales = {};
   const keys = [...(page + read('assets/licenses.js')).matchAll(/['"](termLicenses\w+)['"]/g)];
   assert.deepEqual(keys.map(([, key]) => key).sort(), [
@@ -52,10 +52,10 @@ test('both catalogs share the localized acknowledgment and keep per-project read
   for (const lang of ['en', 'zh', 'ja', 'ko', 'fr', 'de']) {
     runInNewContext(read('locales/' + lang + '.js'), {locales});
     assert.ok(locales[lang].licensesThanks, lang);
-    assert.doesNotMatch(locales[lang].licensesThanks, /GitUI|nTerm/);
+    assert.doesNotMatch(locales[lang].licensesThanks, /nGit|GitUI|nTerm/);
   }
   assert.equal(locales.zh.licensesThanks, '感谢以下开源项目的维护者和贡献者。');
-  for (const html of [page, read('gitui/licenses/index.html')]) {
+  for (const html of [page, read('ngit/licenses/index.html')]) {
     assert.ok(html.includes('data-i18n="licensesThanks">' + locales.en.licensesThanks + '</p>'));
     assert.doesNotMatch(html, /id="download|[Ll]icensesDownload/);
     assert.match(html, /<details>/);

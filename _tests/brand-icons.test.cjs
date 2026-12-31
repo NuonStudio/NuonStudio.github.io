@@ -10,8 +10,8 @@ const pages = {
   'support/index.html': studio,
   'nuon/index.html': engine,
   'nuon/m5stack/index.html': engine,
-  'gitui/index.html': 'gitui.svg',
-  'gitui/licenses/index.html': 'gitui.svg',
+  'ngit/index.html': 'ngit.svg',
+  'ngit/licenses/index.html': 'ngit.svg',
   'nterm/index.html': 'nterm.svg',
   'nterm/licenses/index.html': 'nterm.svg',
 };
@@ -45,7 +45,7 @@ test('each page pairs the studio navigation mark with its own favicon', () => {
 test('the studio animation uses the navigation artwork and all engine stacks use the dark icon', () => {
   const home = readFileSync('index.html', 'utf8');
   checkAsset('index.html', home.match(/<image [^>]*href="([^"]+)"/)?.[1], studio);
-  for (const page of ['index.html', 'nuon/index.html', 'gitui/licenses/index.html', 'nterm/licenses/index.html']) {
+  for (const page of ['index.html', 'nuon/index.html', 'ngit/licenses/index.html', 'nterm/licenses/index.html']) {
     const html = readFileSync(page, 'utf8');
     checkAsset(page, html.match(/class="lid"[^>]*>\s*<img [^>]*src="([^"]+)"/)?.[1], engine);
   }

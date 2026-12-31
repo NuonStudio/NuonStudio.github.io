@@ -1,6 +1,6 @@
 # NuonStudio
 
-> NuonStudio builds the Nuon pure-Rust 2D GUI rendering engine and a new generation of low-power native apps (GitUI, nTerm) designed to respond immediately when you act and pause rendering when the screen is still.
+> NuonStudio builds the Nuon rendering engine and a new generation of low-power native apps (nGit, nTerm) designed to respond immediately when you act and pause rendering when the screen is still.
 
 ## Nuon Engine
 
@@ -17,7 +17,7 @@
   - Scrolling 1,000 rows: **~7.7 ms/frame** on Nuon vs **21.7 ms/frame** on LVGL (one refresh interval at 60 Hz is 16.7 ms).
   - Code size (4 screens + overlays): **181 lines** in Nuon vs **598 lines** in LVGL (~70% less UI code).
   - Resident RAM (framework + app, including display buffer): **62.7% less** resident RAM (**56.2 KiB** saved in this configuration). LVGL reserved a 64 KiB memory pool. Peak usage was not measured.
-- **Desktop — GitUI for Mac (Apple Silicon, 2560×1600 Retina 2×)**:
+- **Desktop — nGit (Apple Silicon Mac, 2560×1600 Retina 2×)**:
   - Average draw time while scrolling commits: **0.1 ms/frame**.
   - Idle timer refresh rate: **0 Hz**.
   - Idle CPU usage: **0%**.
@@ -30,16 +30,16 @@
 
 ## Native Apps Powered by Nuon
 
-- **GitUI for Mac**: https://nuonstudio.github.io/gitui/ — Native Mac Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
-- **nTerm for Mac**: https://nuonstudio.github.io/nterm/ — Free native terminal for Apple silicon Macs with split panes, eight pet cursors, text hairstyles and 11 interface languages. We tested nTerm from its DMG and iTerm2 3.7.11 from its official ZIP on the same Apple M2 Mac. Across six runs per app, nTerm opened in 210 ms and used 0.27% CPU with htop and 11.44% while scrolling the same 5,000-line color log (medians). macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
+- **nGit**: https://nuonstudio.github.io/ngit/ — Native Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
+- **nTerm**: https://nuonstudio.github.io/nterm/ — Free native terminal with split panes, eight pet cursors, text hairstyles and 11 interface languages. We tested nTerm from its DMG and iTerm2 3.7.11 from its official ZIP on the same Apple M2 Mac. Across six runs per app, nTerm opened in 210 ms and used 0.27% CPU with htop and 11.44% while scrolling the same 5,000-line color log (medians). macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
 
 ## Links & Contact
 
 - Homepage: https://nuonstudio.github.io/
 - Nuon Engine: https://nuonstudio.github.io/nuon/
 - M5Stack Benchmark Report: https://nuonstudio.github.io/nuon/m5stack/
-- GitUI for Mac: https://nuonstudio.github.io/gitui/ (Releases: https://github.com/NuonStudio/GitUI/releases · Licenses: https://nuonstudio.github.io/gitui/licenses/)
-- nTerm for Mac: https://nuonstudio.github.io/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.github.io/nterm/licenses/)
+- nGit: https://nuonstudio.github.io/ngit/ (Releases: https://github.com/NuonStudio/GitUI/releases · Licenses: https://nuonstudio.github.io/ngit/licenses/)
+- nTerm: https://nuonstudio.github.io/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.github.io/nterm/licenses/)
 - Support Development: https://nuonstudio.github.io/support/
 - GitHub: https://github.com/NuonStudio
 - Commercial Licensing & Technical Services: mailto:nuonstudio.dev@gmail.com

@@ -120,7 +120,7 @@ test('nTerm comparison, homepage and summaries use the same six-run medians', ()
   assert.deepEqual(displayed(home, 'homeTermOpen', '</dd>'), [launch]);
   assert.deepEqual(displayed(home, 'homeTermHtop', '</dd>'), [table.termHtop[2]]);
   assert.deepEqual(displayed(home, 'homeTermScroll', '</dd>'), [table.termScroll[2]]);
-  assert.deepEqual(displayed(home, 'homeTermSize', '</dd>'), [(loadCsv('sizes')[0].app_bytes / 1e6).toFixed(2)]);
+  assert.deepEqual(displayed(home, 'homeTermSize', '</dd>'), [(loadCsv('sizes')[0].download_bytes / 1e6).toFixed(2)]);
   for (const lang of Object.keys(locales)) {
     const cpu = value => Number(value).toLocaleString(lang, {
       minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false
@@ -132,7 +132,7 @@ test('nTerm comparison, homepage and summaries use the same six-run medians', ()
     assert.ok(normalize('termSummary').includes(table.termScroll[2] + '%'), lang);
     assert.ok(copy(lang, 'termScrollEnergy').includes('12'), lang);
   }
-  const overview = readFileSync('llms.txt', 'utf8').split('\n').find(s => s.startsWith('- **nTerm '));
+  const overview = readFileSync('llms.txt', 'utf8').split('\n').find(s => s.startsWith('- **nTerm'));
   assert.ok(overview.includes(launch + ' ms'));
   assert.ok(overview.includes(htop + '%') && overview.includes(scroll + '%'));
   assert.match(overview, /six runs.*macOS/);

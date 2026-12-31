@@ -1,7 +1,7 @@
 {
   "name": "NuonStudio",
   "short_name": "NuonStudio",
-  "description": "Embedded graphics rendering engine and native desktop apps for Mac.",
+  "description": "Embedded graphics rendering engine and native desktop apps.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#ffffff",

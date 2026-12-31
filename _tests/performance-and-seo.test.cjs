@@ -8,8 +8,8 @@ const pages = [
   'index.html',
   'nuon/index.html',
   'nuon/m5stack/index.html',
-  'gitui/index.html',
-  'gitui/licenses/index.html',
+  'ngit/index.html',
+  'ngit/licenses/index.html',
   'nterm/index.html',
   'nterm/licenses/index.html',
   'support/index.html',
@@ -37,9 +37,9 @@ test('non-English locale scripts load with high fetch priority', () => {
 
 test('Nuon engine page defers hidden desktop demo and lazy-loads hidden watch image', () => {
   const nuon = readFileSync('nuon/index.html', 'utf8');
-  assert.doesNotMatch(nuon, /<link[^>]+gitui\/demo\.css/);
-  assert.doesNotMatch(nuon, /<script[^>]+gitui\/demo\.js/);
-  assert.match(nuon, /id="desktop"[^>]*data-demo-css="\.\.\/gitui\/demo\.css\?v=\d+"[^>]*data-demo-js="\.\.\/gitui\/demo\.js\?v=\d+"/);
+  assert.doesNotMatch(nuon, /<link[^>]+ngit\/demo\.css/);
+  assert.doesNotMatch(nuon, /<script[^>]+ngit\/demo\.js/);
+  assert.match(nuon, /id="desktop"[^>]*data-demo-css="\.\.\/ngit\/demo\.css\?v=\d+"[^>]*data-demo-js="\.\.\/ngit\/demo\.js\?v=\d+"/);
   assert.match(nuon, /src="\.\.\/assets\/nuon-watch\.webp"[^>]*loading="lazy"/);
   const cssLinks = nuon.match(/<link rel="stylesheet"/g) || [];
   assert.ok(cssLinks.length <= 4, `Expected <= 4 stylesheets on nuon/index.html, got ${cssLinks.length}`);
@@ -47,7 +47,7 @@ test('Nuon engine page defers hidden desktop demo and lazy-loads hidden watch im
 
 test('installer screenshots provide lightweight WebP sources alongside PNG fallbacks', () => {
   for (const [page, webp, png] of [
-    ['gitui/index.html', 'gitui/installer.webp', 'gitui/installer.png'],
+    ['ngit/index.html', 'ngit/installer.webp', 'ngit/installer.png'],
     ['nterm/index.html', 'nterm/download/installer.webp', 'nterm/download/installer.png'],
   ]) {
     const html = readFileSync(page, 'utf8');

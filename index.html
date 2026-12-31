@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="homeTitleTag">NuonStudio — Embedded graphics and native desktop apps</title>
-  <meta name="description" content="NuonStudio builds Nuon, a pure-Rust rendering engine for embedded devices and desktops, alongside native Mac apps GitUI and nTerm.">
+  <meta name="description" content="NuonStudio builds Nuon, a rendering engine for embedded devices and desktops, alongside native apps nGit and nTerm.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://nuonstudio.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuonStudio">
   <meta property="og:title" content="NuonStudio — Embedded graphics and native desktop apps">
-  <meta property="og:description" content="NuonStudio builds Nuon, a Rust rendering engine for embedded devices and desktops, and two native Mac apps, GitUI and nTerm.">
+  <meta property="og:description" content="NuonStudio builds Nuon, a rendering engine for embedded devices and desktops, and native apps nGit and nTerm.">
   <meta property="og:url" content="https://nuonstudio.github.io/">
   <meta property="og:image" content="https://nuonstudio.github.io/assets/og-studio.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="NuonStudio — Built for speed. Tuned to the byte.">
+  <meta property="og:image:alt" content="NuonStudio — Light software, built from the ground up.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://nuonstudio.github.io/assets/og-studio.png">
   <link rel="icon" href="./assets/nuonstudio.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./preferences.js?v=63"></script>
-  <link rel="stylesheet" href="./studio.css?v=30">
-  <link rel="stylesheet" href="./gitui/demo.css?v=21">
-  <script src="./locales/en.js?v=32" defer></script>
-  <script src="./studio.js?v=19" defer></script>
-  <script src="./gitui/demo.js?v=14" defer></script>
+  <script src="./preferences.js?v=67"></script>
+  <link rel="stylesheet" href="./studio.css?v=32">
+  <link rel="stylesheet" href="./ngit/demo.css?v=22">
+  <script src="./locales/en.js?v=33" defer></script>
+  <script src="./studio.js?v=20" defer></script>
+  <script src="./ngit/demo.js?v=14" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,7 +63,7 @@
       <a class="brand" href="#top"><img src="./assets/nuonstudio.svg?v=3" width="36" height="36" alt="">NuonStudio</a>
       <nav id="nav">
         <a href="./nuon/">Nuon <span data-i18n="engine">Engine</span></a>
-        <a data-product href="./gitui/">GitUI</a>
+        <a data-product href="./ngit/">nGit</a>
         <a data-product="nterm" href="./nterm/">nTerm</a>
         <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
       </nav>
@@ -96,11 +96,11 @@
   <main id="main">
     <section class="wrap hero">
       <div class="copy">
-        <h1 data-i18n="homeHero">Built for speed.<br><span>Tuned to the byte.</span></h1>
+        <h1 data-i18n="homeHero">Light software,<br><span>built from the ground up.</span></h1>
         <p data-i18n="homeIntro">We refuse to waste a single byte or a single CPU cycle. <span>That’s why we built the <a href="./nuon/#design">n series</a>, a new generation of native apps powered by our own Nuon rendering engine.</span></p>
         <div class="actions">
           <a class="primary" href="./nuon/"><span data-i18n="exploreNuon">Nuon Engine</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="#gitui"><span data-i18n="exploreGit">Explore GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a href="#ngit"><span data-i18n="exploreGit">Explore nGit</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
       </div>
       <button class="art" type="button" aria-pressed="false" aria-label="Separate the NuonStudio logo layers" data-aria="logoLayers">
@@ -121,11 +121,11 @@
     <section class="wrap manifesto" aria-labelledby="why">
       <div>
         <h2 id="why" data-i18n="whyStudio">Why NuonStudio?</h2>
-        <p data-i18n="studioStance">It’s time to move past Electron and Tauri.</p>
+        <p data-i18n="studioStance">Electron and Tauri on desktop.<br>LVGL on embedded.<br>It’s time to move on.</p>
       </div>
       <div>
         <h3 data-i18n="studioQuestion">Hardware gets faster every year. Why should software get slower?</h3>
-        <p data-i18n="studioProof">Our Nuon engine draws GitUI’s interface. Scrolling through commits on our test Mac took just <strong>0.1&nbsp;ms</strong> of drawing time per frame on average. When we stopped to read the code, GitUI’s CPU usage dropped to <strong>0%</strong>.</p>
+        <div class="proof" data-i18n="studioProof"><p>The problem is layers of abstraction — every gain in hardware speed gets swallowed by heavy wrappers and legacy frameworks.</p><p><b>Why are we faster?</b><br>The answer is the underlying architecture. Our in-house Nuon rendering engine spans embedded devices and desktops: up to <strong>6.96×</strong> faster than LVGL on ESP32, <strong>0.1&nbsp;ms</strong> average draw time per frame during fast full-screen scrolling on our test Mac, <strong>0%</strong> idle CPU, and minimal RAM.</p><p>It isn’t a one-off tweak for a single app — it’s built into every product powered by Nuon.</p></div>
       </div>
     </section>
 
@@ -133,7 +133,7 @@
       <div class="intro">
         <h2>Nuon <span data-i18n="engine">Engine</span></h2>
         <h3 data-i18n="benefits">Fluid motion. Minimal power.</h3>
-        <p data-i18n="nuonSummary">Nuon is a pure Rust rendering engine for wearables, medical devices and industrial instruments. Its embedded rendering core has no third-party dependencies, pauses when the screen is still to save power, and runs with <a href="./nuon/#memory">zero runtime heap allocations</a> so teams can plan memory use for vehicle displays and spacecraft instruments.</p>
+        <p data-i18n="nuonSummary">Nuon is a rendering engine for wearables, consumer electronics, medical devices and industrial instruments, and works on desktops as well. Built entirely in-house, its rendering core is fast, power-efficient, and runs with <a href="./nuon/#memory">zero runtime heap allocations</a> so vehicle and aerospace teams can plan memory up front.</p>
         <a class="home-benchmark" href="./nuon/#m5stack">
           <strong data-number="6.96">6.96×</strong>
           <span>
@@ -170,13 +170,13 @@
       </div>
     </section>
 
-    <section class="wrap" id="gitui" aria-labelledby="gitui-title">
+    <section class="wrap" id="ngit" aria-labelledby="ngit-title">
       <div class="feature">
         <div class="intro">
-          <h2 id="gitui-title"><img src="./assets/gitui.svg" width="60" height="60" loading="lazy" decoding="async" alt="">GitUI <span>for Mac</span></h2>
-          <h3 data-i18n="homeGitTitle">AI changed a thousand lines.<br>One might matter most.</h3>
-          <p data-i18n="homeGitIntro">Follow the history of your documents, designs and code. See how your project evolved and find the one line that made a difference.</p>
-          <a class="link" href="./gitui/"><span data-i18n="gitLink">Discover GitUI</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <h2 id="ngit-title"><img src="./assets/ngit.svg" width="60" height="60" loading="lazy" decoding="async" alt="">nGit</h2>
+          <h3 data-i18n="homeGitTitle">Let AI write the code.<br>Keep your eyes on what matters.</h3>
+          <p data-i18n="homeGitIntro">In the age of AI, boilerplate can run on autopilot — your core codebase cannot. Built on Nuon, nGit lets you glide through history and diffs to review every change that counts.</p>
+          <a class="link" href="./ngit/"><span data-i18n="gitLink">Discover nGit</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
         <figure class="stage compact">
           <figcaption><span data-i18n="chooseCommit">Select a commit to see what changed.</span></figcaption>
@@ -187,9 +187,9 @@
     <section class="wrap" id="nterm" aria-labelledby="nterm-title">
       <div class="feature">
         <div class="intro">
-          <h2 id="nterm-title"><img src="./assets/nterm.svg" width="60" height="60" loading="lazy" decoding="async" alt="">nTerm <span>for Mac</span></h2>
-          <h3 data-i18n="homeTermTitle">Responsive typing.<br>Light on CPU and RAM.</h3>
-          <p data-i18n="homeTermIntro">A free native terminal for Apple silicon Macs, built on Nuon. Split the window to watch a build and htop side by side. Make the cursor a cat or give your text a haircut.</p>
+          <h2 id="nterm-title"><img src="./assets/nterm.svg" width="60" height="60" loading="lazy" decoding="async" alt="">nTerm</h2>
+          <h3 data-i18n="homeTermTitle">Instant launch.<br>Light on CPU and RAM.</h3>
+          <p data-i18n="homeTermIntro">A free native terminal built on Nuon. Split panes effortlessly and scroll smoothly through heavy color logs while keeping CPU and memory usage remarkably low.</p>
           <a class="link" href="./nterm/"><span data-i18n="termLink">Discover nTerm</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
         <figure>
@@ -207,8 +207,8 @@
               <dd><span data-number="61">61</span><small>%</small></dd>
             </div>
             <div>
-              <dt data-i18n="homeTermSize">Installed app size</dt>
-              <dd><span data-number="3.51">3.51</span> <small>MB</small></dd>
+              <dt data-i18n="homeTermSize">Download size</dt>
+              <dd><span data-number="2.03">2.03</span> <small>MB</small></dd>
             </div>
           </dl>
           <figcaption>

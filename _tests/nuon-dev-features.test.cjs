@@ -98,7 +98,7 @@ test('Nuon developer experience section covers inspector, hot reload, AI/MCP, pr
   assert.ok(homeHtml.includes('id="nterm"'), 'homepage should feature nTerm');
 });
 
-test('site root provides factual llms.txt covering Nuon, Nuon MCP, nTrace, GitUI and nTerm', () => {
+test('site root provides factual llms.txt covering Nuon, Nuon MCP, nTrace, nGit and nTerm', () => {
   const llms = readFileSync('llms.txt', 'utf8');
   const summary = homeHtml.match(/<meta property="og:description" content="([^"]+)"/)?.[1];
   assert.ok(summary?.includes('nTerm'));
@@ -108,7 +108,7 @@ test('site root provides factual llms.txt covering Nuon, Nuon MCP, nTrace, GitUI
     'Nuon Engine',
     'Nuon MCP',
     'nTrace',
-    'GitUI',
+    'nGit',
     'nTerm',
     '6.96×',
     '0.1 ms',
@@ -125,8 +125,8 @@ test('all HTML pages use consistent cache-busting versions and complete locale k
     'nuon/m5stack/index.html',
     'nterm/index.html',
     'nterm/licenses/index.html',
-    'gitui/index.html',
-    'gitui/licenses/index.html',
+    'ngit/index.html',
+    'ngit/licenses/index.html',
     'support/index.html',
   ];
   const versions = {};

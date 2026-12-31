@@ -76,8 +76,8 @@ test('all nTerm translations keep the release link and first launch guidance', (
   }
 });
 
-test('GitUI links directly to GitHub Releases without pinning or hosting an installer', () => {
-  const gitHtml = readFileSync('gitui/index.html', 'utf8');
+test('nGit links directly to GitHub Releases without pinning or hosting an installer', () => {
+  const gitHtml = readFileSync('ngit/index.html', 'utf8');
   const gitReleases = 'https://github.com/NuonStudio/GitUI/releases';
   const buttons = [...gitHtml.matchAll(/<a [^>]*class="primary"[^>]*>/g)].map(m => m[0]);
   assert.equal(buttons.length, 2);
@@ -88,14 +88,14 @@ test('GitUI links directly to GitHub Releases without pinning or hosting an inst
   }
   assert.doesNotMatch(gitHtml, /download\.js|download-status|api\.github\.com|data-release|data-installer|data-bytes|download-(tag|hash)|releases\/download/);
   assert.doesNotMatch(gitHtml, /v\d+\.\d+\.\d+|\d+(\.\d+)? MB|[0-9a-f]{64}|\.dmg|shasum|Verify SHA-256/i);
-  const packages = readdirSync('gitui', {recursive: true}).filter(file => /\.(dmg|pkg|zip|sha256)$/i.test(file));
+  const packages = readdirSync('ngit', {recursive: true}).filter(file => /\.(dmg|pkg|zip|sha256)$/i.test(file));
   assert.deepEqual(packages, []);
 });
 
-test('GitUI reserves the actual Finder screenshot dimensions and keeps trial and licensing', () => {
-  const gitHtml = readFileSync('gitui/index.html', 'utf8');
+test('nGit reserves the actual Finder screenshot dimensions and keeps trial and licensing', () => {
+  const gitHtml = readFileSync('ngit/index.html', 'utf8');
   const gitReleases = 'https://github.com/NuonStudio/GitUI/releases';
-  const png = readFileSync('gitui/installer.png');
+  const png = readFileSync('ngit/installer.png');
   const image = gitHtml.match(/<img src="\.\/installer\.png[^"]*"[^>]*>/)[0];
   assert.equal(Number(image.match(/width="(\d+)"/)[1]), png.readUInt32BE(16));
   assert.equal(Number(image.match(/height="(\d+)"/)[1]), png.readUInt32BE(20));
@@ -113,8 +113,23 @@ test('GitUI reserves the actual Finder screenshot dimensions and keeps trial and
   assert.match(gitHtml, /id="install"[^>]*>[\s\S]*?data-i18n="gitDragHelp"/);
 });
 
-test('all GitUI translations keep the release link and first launch guidance', () => {
-  const gitHtml = readFileSync('gitui/index.html', 'utf8');
+test('legacy /gitui/ URLs redirect to /ngit/ preserving language and fragment online and offline', () => {
+  const legacy = readFileSync('gitui/index.html', 'utf8');
+  const script = legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
+  for (const base of ['https://site.test/', 'file:///preview/']) {
+    for (const suffix of ['', '#pro', '?lang=zh#license']) {
+      const url = new URL('gitui/index.html' + suffix, base);
+      let destination;
+      url.replace = path => { destination = new URL(path, url).href; };
+      runInNewContext(script, {location: url});
+      const page = base.startsWith('file:') ? 'index.html' : '';
+      assert.equal(destination, base + 'ngit/' + page + url.search + url.hash);
+    }
+  }
+});
+
+test('all nGit translations keep the release link and first launch guidance', () => {
+  const gitHtml = readFileSync('ngit/index.html', 'utf8');
   const enLocales = {};
   runInNewContext(readFileSync('locales/en.js', 'utf8'), {locales: enLocales});
   assert.equal(enLocales.en.downloadPending, undefined);
@@ -127,13 +142,13 @@ test('all GitUI translations keep the release link and first launch guidance', (
       ? gitHtml.match(new RegExp('data-i18n="' + key + '">(.*?)</' + tag + '>'))[1]
       : locales[lang][key];
     assert.ok(phrase('gitGuide')?.trim(), lang);
-    assert.match(phrase('gitInstall', 'h2'), /GitUI/, lang);
+    assert.match(phrase('gitInstall', 'h2'), /nGit/, lang);
     assert.ok(phrase('gitOpenDMG', 'h3')?.trim(), lang);
     assert.match(phrase('gitOpenHelp', 'p'), /<a\b[^>]*>GitHub Releases<\/a>/, lang);
     assert.ok(phrase('gitDrag', 'h3')?.trim(), lang);
-    assert.match(phrase('gitDragHelp', 'p'), /GitUI/, lang);
+    assert.match(phrase('gitDragHelp', 'p'), /nGit/, lang);
     assert.ok(phrase('gitFirst', 'h3')?.trim(), lang);
-    assert.match(phrase('gitFirstHelp', 'p'), /GitUI/, lang);
+    assert.match(phrase('gitFirstHelp', 'p'), /nGit/, lang);
     assert.ok(phrase('gitApple')?.trim(), lang);
     for (const key of ['downloadPending', 'downloadError']) {
       assert.equal(locales[lang]?.[key], undefined, lang);
