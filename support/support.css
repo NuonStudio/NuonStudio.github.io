@@ -29,8 +29,8 @@ main .copy p span { display: block; }
   max-width: 450px;
 }
 .channels a {
-  gap: 14px;
-  padding: 16px 20px;
+  gap: 10px;
+  padding: 16px 14px;
   border-radius: 14px;
   border: 1px solid var(--rule);
   background: var(--surface-muted);
@@ -39,15 +39,17 @@ main .copy p span { display: block; }
 .channels strong { font-size: 17px; font-weight: 600; }
 .channels small { display: block; color: var(--dim); font-size: 13px; }
 .channels a:not([href]) { cursor: default; color: inherit; }
-.channels a:not([href]) > svg:last-child, .channels a[href] small { display: none; }
+.channels a:not([href]) > svg:last-child { display: none; }
 .channels a[href] > svg:last-child { margin-left: auto; color: var(--link); }
 .channels a[href]:hover { border-color: var(--link); }
 .note { display: block; font-size: 14px; color: var(--dim); text-wrap: pretty; }
 
 @media (max-width: 960px) {
-  .channels a { padding: 14px 12px; gap: 8px; }
+  .channels a { padding: 14px 10px; gap: 8px; }
   .channels .icon { width: 30px; height: 30px; }
   .channels strong { font-size: 16px; }
+  .channels a[href] > svg:last-child { display: none; }
+  .channels a[href] { color: var(--link); }
 }
 @media (max-width: 760px) {
   main { grid-template-columns: 100%; align-content: center; padding-block: 24px 44px; text-align: center; }
@@ -61,6 +63,4 @@ main .copy p span { display: block; }
 }
 @media (max-width: 430px) {
   .channels a { flex-direction: column; text-align: center; padding: 12px 4px; gap: 4px; }
-  .channels a[href] > svg:last-child { display: none; }
-  .channels a[href] { color: var(--link); }
 }

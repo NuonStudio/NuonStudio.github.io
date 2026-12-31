@@ -3,6 +3,7 @@ locales.ko = {
   "supportTitle": "NuonStudio 후원하기",
   "supportIntro": "앱이 유용했다면 커피 한 잔으로 응원해 주세요. 후원금은 무료 앱 개발과 유지 보수에 쓰입니다.",
   "supportMbd": "面包多",
+  "supportMbdHint": "로그인 후 후원",
   "supportPending": "준비 중",
   "supportNote": "후원은 선택 사항입니다. 후원 여부와 관계없이 무료 앱의 모든 기능을 사용할 수 있습니다.",
   "termRequirements": "Apple Silicon Mac용 · 11개 언어 지원",
