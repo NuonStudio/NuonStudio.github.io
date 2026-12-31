@@ -243,16 +243,19 @@
 .results thead th { font-weight: 600; padding-top: 0; }
 .results thead th:last-child { white-space: nowrap; }
 .results .version { color: var(--dim); font-size: .8em; font-weight: 500; }
-.results tbody th { font-size: 16px; font-weight: 500; }
+.results tbody th { font-size: 16px; font-weight: 500; text-wrap: balance; }
+.results tbody th:lang(de) { hyphens: auto; overflow-wrap: anywhere; }
 .results tbody tr { border-top: 1px solid var(--rule); }
 .results td { font-size: 19px; white-space: nowrap; color: var(--secondary); }
 .results td small { font-size: .7em; font-weight: 500; color: var(--dim); }
 .measurement-files { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
 .measurement-files .link { margin-top: 0; }
-.results :is(th, td):nth-last-child(3) { color: var(--link); font-weight: 600; }
-.results td[data-number]:last-child { color: #63d7ab; font-weight: 600; }
-[data-theme="light"] .results td[data-number]:last-child { color: #08764f; }
+.results :is(th, td):nth-child(2) { color: var(--link); font-weight: 600; }
+.results td:nth-child(4):is([data-number], .gain) { color: #63d7ab; font-weight: 600; }
+[data-theme="light"] .results td:nth-child(4):is([data-number], .gain) { color: #08764f; }
 .results details { border-top: 1px solid var(--rule); color: var(--dim); font-size: 14px; }
+.results .throughput { padding-bottom: 1em; }
+.throughput table { margin-top: 1.25em; color: var(--text); }
 .results summary { padding-top: 1em; cursor: pointer; }
 .results summary:hover { color: var(--link); }
 .results details p { margin-top: .8em; line-height: 1.65; }

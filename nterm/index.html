@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NuonStudio">
   <meta property="og:title" content="nTerm — Free native terminal">
-  <meta property="og:description" content="A free native terminal built on Nuon. On our test Mac, nTerm opened in 210 ms and used 0.27% CPU while running htop.">
+  <meta property="og:description" content="A free native terminal built on Nuon. On our M2 Mac, the nTerm preview opened in 232 ms and used 0.25% CPU with htop (medians over six runs).">
   <meta property="og:url" content="https://nuonstudio.github.io/nterm/">
   <meta property="og:image" content="https://nuonstudio.github.io/assets/og-studio.png">
   <meta property="og:image:width" content="1200">
@@ -22,9 +22,9 @@
   <link rel="icon" href="../assets/nterm.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <script src="../preferences.js?v=70"></script>
+  <script src="../preferences.js?v=72"></script>
   <link rel="stylesheet" href="../studio.css?v=33">
-  <link rel="stylesheet" href="./terminal.css?v=11">
+  <link rel="stylesheet" href="./terminal.css?v=13">
   <script src="../locales/en.js?v=33" defer></script>
   <script src="../studio.js?v=22" defer></script>
   <script src="./terminal.js?v=2" defer></script>
@@ -177,6 +177,148 @@ test result: <b>ok</b>. 3 passed; 0 failed
       </figure>
     </section>
 
+    <section class="wrap story" id="performance" aria-labelledby="comparison">
+      <div class="intro">
+        <div id="comparison"><span>nTerm</span> <span class="versus">vs</span> iTerm2</div>
+        <h2 data-i18n="termResult"><span>96% less CPU</span><br>with htop running.</h2>
+        <p data-i18n="termSummary">On our test Mac, nTerm took 232&nbsp;ms to open after warm-up. Fast scrolling through a color log used 11.55% CPU, about 64% less than iTerm2.</p>
+        <p class="sample-note" data-i18n="termSampleNote">We compared the nTerm prerelease and iTerm2 on the same Mac, scrolling the same 5,000-line color log. We retested sizes and batch output with the release build. macOS can assign different cores to each app. These results apply to this setup.</p>
+        <a class="link" href="../nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+      </div>
+      <div class="results">
+        <table aria-labelledby="comparison">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="termScenario">Everyday use</th>
+              <th scope="col">nTerm <span class="version">v0.1.0</span></th>
+              <th scope="col">iTerm2 <span class="version">3.7.11</span></th>
+              <th scope="col" data-i18n="termSavings">Savings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="termCursorBlink">Idle CPU with a blinking cursor</th>
+              <td data-number="0.29">0.29%</td>
+              <td data-number="5.43">5.43%</td>
+              <td data-number="95">95%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termHtop">CPU with htop</th>
+              <td data-number="0.25">0.25%</td>
+              <td data-number="7.16">7.16%</td>
+              <td data-number="96">96%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termScroll">CPU during fast scrolling</th>
+              <td data-number="11.55">11.55%</td>
+              <td data-number="32.20">32.20%</td>
+              <td data-number="64">64%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termScrollP">Share of CPU time on performance cores while scrolling</th>
+              <td data-number="86.8">86.8%</td>
+              <td data-number="99.9">99.9%</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termScrollEnergy">Estimated energy for 12 seconds of scrolling</th>
+              <td data-number="0.77">0.77&nbsp;J</td>
+              <td data-number="4.37">4.37&nbsp;J</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termMemory">Idle memory</th>
+              <td data-number="70.6">70.6&nbsp;MiB</td>
+              <td data-number="113.4">113.4&nbsp;MiB</td>
+              <td data-number="38">38%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termHtopMemory">Memory with htop</th>
+              <td data-number="61.8">61.8&nbsp;MiB</td>
+              <td data-number="119.4">119.4&nbsp;MiB</td>
+              <td data-number="48">48%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termScrollMemory">Memory during fast scrolling</th>
+              <td data-number="132.5">132.5&nbsp;MiB</td>
+              <td data-number="198.3">198.3&nbsp;MiB</td>
+              <td data-number="33">33%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termOpen">Warm start</th>
+              <td data-number="232">232&nbsp;ms</td>
+              <td data-number="1184">1184&nbsp;ms</td>
+              <td data-number="80">80%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termClose">Close window</th>
+              <td data-number="67">67&nbsp;ms</td>
+              <td data-number="104">104&nbsp;ms</td>
+              <td data-number="36">36%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termDownloadSize">Test package size</th>
+              <td><small>DMG</small> <span data-number="2.03">2.03&nbsp;MB</span></td>
+              <td><small>ZIP</small> <span data-number="85.86">85.86&nbsp;MB</span></td>
+              <td data-number="98">98%</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="termAppSize">Installed app size</th>
+              <td data-number="3.43">3.43&nbsp;MB</td>
+              <td data-number="310.43">310.43&nbsp;MB</td>
+              <td data-number="99">99%</td>
+            </tr>
+          </tbody>
+        </table>
+        <details class="throughput" open>
+          <summary id="output-speed" data-i18n="termOutput">Batch output speed</summary>
+          <table aria-labelledby="output-speed">
+            <thead>
+              <tr>
+                <th scope="col">MiB/s ↑</th>
+                <th scope="col">nTerm</th>
+                <th scope="col">iTerm2</th>
+                <th scope="col" data-i18n="termRateChange">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="termChinese">UTF-8 Chinese logs</th>
+                <td data-number="34.34">34.34</td>
+                <td data-number="3.79">3.79</td>
+                <td class="gain">+<span data-number="807.2">807.2%</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="termAnsi">ANSI color logs</th>
+                <td data-number="37.28">37.28</td>
+                <td data-number="8.72">8.72</td>
+                <td class="gain">+<span data-number="327.6">327.6%</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p data-i18n="termOutputNote">We measured UTF-8 Chinese logs and ANSI color logs. Each sample contained 6 MiB in 65,536 lines. We varied the output order and report the median of 6 runs. We timed the interval from the first write until the terminal reported the correct final cursor position. Higher values indicate faster output. Screen refresh rate was outside the scope of this test. The percentages use unrounded medians with iTerm2 as the baseline.</p>
+        </details>
+        <details>
+          <summary data-i18n="termTest">How we tested</summary>
+          <p>Apple M2 · 16 GiB · macOS 27.0.1<br>1920 × 1080 pt (2×) · 3840 × 2160 px · 60 Hz<br>nTerm v0.1.0 · iTerm2 3.7.11 · htop 3.5.0<br>2026-12-31</p>
+          <p data-i18n="termBuilds">We measured package sizes and batch output again with the release build of nTerm v0.1.0. The CPU, memory, energy and timing figures come from the earlier prerelease tests on the same Mac. Run numbers count separately for each test.</p>
+          <p data-i18n="termRetest">We tested the Apple silicon build of nTerm from its DMG with the sidebar, status bar, pet cursor and text hairstyles off. We extracted iTerm2 from its official universal ZIP. Both apps ran natively with fresh settings and automatic update checks off.</p>
+          <p data-i18n="termSetup">Each app used one foreground window, Menlo 14, a light theme and 5,000 lines of scrollback. The grid was 209 × 50 for scrolling and 117 × 32 otherwise. Isolated zsh sessions skipped personal startup scripts. After one warm-up per app, we took the median of 6 runs per scenario. Each app ran before the other 3 times. The core time CSV lists the gaps between runs. Some gaps include separate tests of another nTerm build.</p>
+          <p data-i18n="termSavingsNote">CPU, memory and time savings compare unrounded medians against iTerm2. We show core use and estimated energy without calculating savings.</p>
+          <p data-i18n="termWorkloads">We enabled cursor blinking in both apps and measured idle use at a foreground prompt with no input. Blinking is on by default in nTerm and off in iTerm2 3.7.11. htop refreshed 22 test processes once a second. Wheel events at 120 Hz scrolled both apps back 360 lines per second, or 4,320 lines in 12 seconds. We set each wheel step to 36 points in nTerm and 30 in iTerm2 to move 3 lines in both. Screenshots confirmed the start and end positions.</p>
+          <p data-i18n="termResources">We measured the terminal’s main process for 12 seconds per run, with one full CPU core at 100%. Memory is the median of 13 physical footprint readings over the same interval.</p>
+          <p data-i18n="termCoreNote">Performance-core share is the fraction of main-process CPU time spent on performance cores. The rest ran on efficiency cores. Energy is the macOS estimate for the main process over 12 seconds. It excludes child processes and other system activity. Scheduling and clock speed affect CPU time and energy, so these figures cannot predict battery life.</p>
+          <p data-i18n="termTiming">Warm start measures the time from launching a new process until the window is visible and zsh has produced output. After htop exited, we measured the time from asking zsh to exit until the window disappeared.</p>
+          <p data-i18n="termSizeMethod">We measured the original DMG or ZIP in decimal MB, as in Finder. App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>
+          <div class="measurement-files">
+            <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
+            <a class="link" href="./scheduling.csv" download><span data-i18n="termSchedulingData">Core time and energy</span> (CSV)</a>
+            <a class="link" href="./sizes.csv" download><span data-i18n="termSizeData">File sizes</span> (CSV)</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <section class="wrap story" id="personalize" aria-labelledby="looks-title">
       <div class="intro">
         <h2 id="looks-title" data-i18n="termLooks">A cat at the prompt.<br><span>A haircut for your text.</span></h2>
@@ -192,113 +334,6 @@ test result: <b>ok</b>. 3 passed; 0 failed
         <img id="looks-image" src="./looks/dark-prompt.webp" width="1168" height="704" loading="lazy" decoding="async" alt="An orange cat sits at the prompt below “Hello, nTerm!” in mixed hairstyles.">
         <figcaption data-i18n="termLooksGuide">Open Settings with <kbd>⌘,</kbd> and press <kbd>⌘3</kbd> for cursors or <kbd>⌘4</kbd> for hairstyles.</figcaption>
       </figure>
-    </section>
-
-    <section class="wrap story" id="performance" aria-labelledby="comparison">
-      <div class="intro">
-        <div id="comparison"><span>nTerm</span> <span class="versus">vs</span> iTerm2</div>
-        <h2 data-i18n="termResult"><span>96% less CPU</span><br>with htop running.</h2>
-        <p data-i18n="termSummary">On our test Mac, nTerm opened a window in 210&nbsp;ms. Scrolling quickly through a color log used 11.44% CPU, about 61% less than iTerm2.</p>
-        <p class="sample-note" data-i18n="termSampleNote">We alternated nTerm and iTerm2 on the same Mac using the same 5,000-line color log. macOS scheduled each app across performance and efficiency cores. Core use can differ between apps, so the figures apply to these runs.</p>
-        <a class="link" href="../nuon/"><span data-i18n="insideNuon">Inside Nuon</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
-      </div>
-      <div class="results">
-        <table aria-labelledby="comparison">
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="termScenario">Everyday use</th>
-              <th scope="col">nTerm</th>
-              <th scope="col">iTerm2 <span class="version">3.7.11</span></th>
-              <th scope="col" data-i18n="termSavings">Savings</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" data-i18n="termCursorBlink">Idle CPU with a blinking cursor</th>
-              <td data-number="0.33">0.33%</td>
-              <td data-number="6.43">6.43%</td>
-              <td data-number="95">95%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termHtop">CPU with htop</th>
-              <td data-number="0.27">0.27%</td>
-              <td data-number="7.31">7.31%</td>
-              <td data-number="96">96%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termScroll">CPU during fast scrolling</th>
-              <td data-number="11.44">11.44%</td>
-              <td data-number="29.13">29.13%</td>
-              <td data-number="61">61%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termScrollP">Share of CPU time on performance cores while scrolling</th>
-              <td data-number="41.2">41.2%</td>
-              <td data-number="99.8">99.8%</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termScrollEnergy">Estimated energy for 12 seconds of scrolling</th>
-              <td data-number="0.56">0.56&nbsp;J</td>
-              <td data-number="5.03">5.03&nbsp;J</td>
-              <td>—</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termMemory">Idle memory</th>
-              <td data-number="39.1">39.1&nbsp;MiB</td>
-              <td data-number="77.0">77.0&nbsp;MiB</td>
-              <td data-number="49">49%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termHtopMemory">Memory with htop</th>
-              <td data-number="39.7">39.7&nbsp;MiB</td>
-              <td data-number="81.4">81.4&nbsp;MiB</td>
-              <td data-number="51">51%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termOpen">Open window</th>
-              <td data-number="210">210&nbsp;ms</td>
-              <td data-number="1084">1084&nbsp;ms</td>
-              <td data-number="81">81%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termClose">Close window</th>
-              <td data-number="56">56&nbsp;ms</td>
-              <td data-number="107">107&nbsp;ms</td>
-              <td data-number="48">48%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termDownloadSize">Download size</th>
-              <td><small>DMG</small> <span data-number="2.03">2.03&nbsp;MB</span></td>
-              <td><small>ZIP</small> <span data-number="85.86">85.86&nbsp;MB</span></td>
-              <td data-number="98">98%</td>
-            </tr>
-            <tr>
-              <th scope="row" data-i18n="termAppSize">Installed app size</th>
-              <td data-number="3.51">3.51&nbsp;MB</td>
-              <td data-number="310.43">310.43&nbsp;MB</td>
-              <td data-number="99">99%</td>
-            </tr>
-          </tbody>
-        </table>
-        <details>
-          <summary data-i18n="termTest">How we tested</summary>
-          <p>Apple M2 · macOS 27.0.1 · 1920 × 1080 (1×) · 60 Hz<br>nTerm 0.1.0 · iTerm2 3.7.11 · htop 3.5.0<br>2026-12-30</p>
-          <p data-i18n="termRetest">We installed nTerm from the DMG and used the classic cursor with text hairstyles off. We extracted iTerm2 from its official ZIP. Both apps used fresh settings with automatic update checks off.</p>
-          <p data-i18n="termSetup">Each app used one foreground window, Menlo 14, a light theme and 5,000 lines of scrollback. The grid was 209 × 50 for scrolling and 117 × 32 otherwise. Isolated zsh sessions skipped personal startup scripts. We warmed up both apps and alternated them in one session. We report medians of 6 runs per scenario. Each app went first 3 times. The core time CSV lists the gap between apps in each pair.</p>
-          <p data-i18n="termSavingsNote">CPU, memory and time savings compare unrounded medians against iTerm2. We show core use and estimated energy without calculating savings.</p>
-          <p data-i18n="termWorkloads">We enabled cursor blinking in both apps and measured idle use at a foreground prompt with no input. Blinking is on by default in nTerm and off in iTerm2 3.7.11. htop refreshed 22 test processes once a second. Wheel events at 120 Hz scrolled both apps back 360 lines per second, or 4,320 lines in 12 seconds. We set each wheel step to 36 points in nTerm and 30 in iTerm2 to move 3 lines in both. Screenshots confirmed the start and end positions.</p>
-          <p data-i18n="termResources">Each CPU sample covers 12 seconds of the terminal’s main process, with one core at 100%. For idle and htop memory, we took the median of 13 physical footprint readings during each sample.</p>
-          <p data-i18n="termCoreNote">Performance-core share is the fraction of main-process CPU time spent on performance cores. The rest ran on efficiency cores. Energy is the macOS estimate for the main process over 12 seconds. It excludes child processes and other system activity. Scheduling and clock speed affect CPU time and energy, so these figures cannot predict battery life.</p>
-          <p data-i18n="termTiming">Opening runs from process launch until the window is visible and zsh has produced output. Closing runs from the exit request until the window disappears.</p>
-          <p data-i18n="termSizeMethod">Download size is the size of the original DMG or ZIP, reported in decimal MB (matching Finder). App size is the sum of regular files in the extracted .app bundle, excluding symbolic links. We calculated savings from exact byte counts.</p>
-          <div class="measurement-files">
-            <a class="link" href="./measurements.csv" download><span data-i18n="termData">Individual runs</span> (CSV)</a>
-            <a class="link" href="./scheduling.csv" download><span data-i18n="termSchedulingData">Core time and energy</span> (CSV)</a>
-            <a class="link" href="./sizes.csv" download><span data-i18n="termSizeData">File sizes</span> (CSV)</a>
-          </div>
-        </details>
-      </div>
     </section>
 
     <section class="wrap story install-guide" id="install" aria-labelledby="install-heading">

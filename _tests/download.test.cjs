@@ -17,7 +17,10 @@ test('nTerm links to GitHub Releases without pinning or hosting an installer', (
   assert.doesNotMatch(html, /download\.js|api\.github\.com|data-installer|data-bytes|download-(tag|hash)|releases\/download/);
   // The interactive terminal contains a sample Cargo build with its own version.
   const releaseCopy = html.replace(/<figure class="terminal">[\s\S]*?<\/figure>/, '');
-  assert.doesNotMatch(releaseCopy, /v\d+\.\d+\.\d+|\d+(\.\d+)? MB|[0-9a-f]{64}|\.dmg|shasum|Verify SHA-256/i);
+  // Tested versions belong in the comparison. Download and installation copy stay version-independent.
+  const comparison = releaseCopy.match(/<section [^>]*id="performance"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(releaseCopy.replace(comparison, ''), /v\d+\.\d+\.\d+/i);
+  assert.doesNotMatch(releaseCopy, /\d+(\.\d+)? MB|[0-9a-f]{64}|\.dmg|shasum|Verify SHA-256/i);
   const packages = readdirSync('nterm', {recursive: true}).filter(file => /\.(dmg|pkg|zip|sha256)$/i.test(file));
   assert.deepEqual(packages, []);
 });

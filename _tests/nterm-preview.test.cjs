@@ -23,6 +23,12 @@ function displayed(html, key, end) {
   });
 }
 
+test('the comparison precedes personalization, and both previews remain directly linked', () => {
+  const sections = [...page.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(sections, ['performance', 'personalize', 'install']);
+  for (const id of sections) assert.ok(page.includes('href="#' + id + '"'));
+});
+
 test('nTerm screenshots cover both themes and match the selected interface language', () => {
   assert.match(page, /class="cursor" href="#personalize"/);
   assert.match(page, /id="looks-image".*width="1168" height="704"/);
@@ -75,19 +81,29 @@ const scheduling = loadCsv('scheduling');
 
 test('nTerm identifies both test packages, the shared workload and scheduling limits', () => {
   const [nt, it] = loadCsv('sizes');
-  assert.ok(page.includes('nTerm ' + nt.version + ' · iTerm2 ' + it.version));
-  assert.match(page, /Apple M2 .*1920 × 1080 \(1×\) · 60 Hz/);
+  assert.ok(page.includes('nTerm v' + nt.version + ' · iTerm2 ' + it.version));
+  assert.ok(page.includes('nTerm <span class="version">v' + nt.version + '</span>'));
+  assert.ok(page.includes('iTerm2 <span class="version">' + it.version + '</span>'));
+  assert.match(page, /Apple M2 · 16 GiB .*1920 × 1080 pt \(2×\) · 3840 × 2160 px · 60 Hz/);
   assert.match(home, /href="\.\/nterm\/#performance"><span data-i18n="homeTermBasis"/);
   assert.match(page, /href="\.\/scheduling\.csv" download/);
+  const prerelease = { en: /prerelease/, zh: /预发布版/, ja: /プレビュー版/, ko: /사전 출시/, fr: /préversion/i, de: /Vorabversion/ };
   for (const lang of Object.keys(locales)) {
     const basis = lang === 'en' ? home.split('data-i18n="homeTermBasis">')[1].split('<')[0] : locales[lang].homeTermBasis;
     assert.ok(basis.includes('iTerm2 ' + it.version) && basis.includes('M2') && basis.includes('6'), lang);
+    assert.ok(basis.includes('nTerm v' + nt.version), lang);
+    assert.match(basis, prerelease[lang], lang);
+    assert.match(copy(lang, 'termBuilds'), prerelease[lang], lang);
+    assert.ok(copy(lang, 'termBuilds').includes('nTerm v' + nt.version), lang);
+    assert.match(copy(lang, 'termSampleNote'), prerelease[lang], lang);
     assert.match(copy(lang, 'termRetest'), /nTerm.*DMG.*iTerm2.*ZIP/, lang);
     assert.match(copy(lang, 'termSampleNote'), /nTerm.*iTerm2.*5[,. ]000.*macOS/, lang);
     assert.match(copy(lang, 'termSetup'), /Menlo 14.*209.*50.*117.*32.*6.*3/, lang);
     assert.ok(copy(lang, 'termCursorBlink')?.trim(), lang);
     assert.match(copy(lang, 'termHtopMemory'), /htop/, lang);
+    assert.ok(copy(lang, 'termScrollMemory')?.trim(), lang);
     assert.match(copy(lang, 'termResources'), /12.*13/, lang);
+    assert.match(copy(lang, 'termTiming'), /zsh.*htop/, lang);
     assert.match(copy(lang, 'termWorkloads'), /nTerm.*iTerm2 3\.7\.11.*120.*360.*4[,. ]320.*36.*30/, lang);
     assert.match(copy(lang, 'termCoreNote'), /macOS/, lang);
     for (const key of ['termScrollP', 'termScrollEnergy', 'termSchedulingData']) {
@@ -106,6 +122,7 @@ test('nTerm comparison, homepage and summaries use the same six-run medians', ()
     ['termScroll', 'scroll_cpu_percent', 2],
     ['termMemory', 'idle_footprint_MiB', 1],
     ['termHtopMemory', 'htop_footprint_MiB', 1],
+    ['termScrollMemory', 'scroll_footprint_MiB', 1],
     ['termOpen', 'launch_ms', 0],
     ['termClose', 'close_ms', 0]
   ];
@@ -135,8 +152,47 @@ test('nTerm comparison, homepage and summaries use the same six-run medians', ()
   const overview = readFileSync('llms.txt', 'utf8').split('\n').find(s => s.startsWith('- **nTerm'));
   assert.ok(overview.includes(launch + ' ms'));
   assert.ok(overview.includes(htop + '%') && overview.includes(scroll + '%'));
+  assert.ok(overview.includes(table.termHtop[1] + '%') && overview.includes(table.termScroll[1] + '%'));
+  assert.ok(overview.includes(page.match(/\d{4}-\d{2}-\d{2}/)[0]));
   assert.match(overview, /six runs.*macOS/);
   assert.ok(page.includes('opened in ' + launch + ' ms and used ' + htop + '% CPU'));
+});
+
+test('batch output starts expanded and the test method starts collapsed', () => {
+  assert.match(page, /<details class="throughput" open>\s*<summary id="output-speed"/);
+  assert.match(page, /<details>\s*<summary data-i18n="termTest"/);
+});
+
+test('batch output compares UTF-8 Chinese logs and ANSI color logs using six runs per app', () => {
+  const formats = [
+    ['termChinese', 'chinese_utf8_MiB_s', /UTF-8/],
+    ['termAnsi', 'ansi_color_MiB_s', /ANSI/]
+  ];
+  assert.match(page, /aria-labelledby="output-speed"[\s\S]*?MiB\/s ↑/);
+  const columns = Object.keys(measurements[0]).filter(key => key.endsWith('_MiB_s'));
+  assert.deepEqual(columns, formats.map(([, column]) => column));
+  const outputTable = page.split('aria-labelledby="output-speed"')[1].split('</table>')[0];
+  const rows = [...outputTable.matchAll(/<th scope="row" data-i18n="([^"]+)"/g)];
+  assert.deepEqual(rows.map(match => match[1]), formats.map(([key]) => key));
+  assert.equal(copy('zh', 'termChinese'), 'UTF-8 中文日志');
+  assert.ok(outputTable.includes('>UTF-8 Chinese logs</th>'));
+  for (const [key, column, label] of formats) {
+    const rates = terminals.map(app => median(measurements.filter(row => row.terminal === app), column));
+    assert.ok(rates.every(rate => rate > 0));
+    const change = 100 * (rates[0] / rates[1] - 1);
+    assert.deepEqual(displayed(page, key, '</tr>'), [
+      ...rates.map(rate => rate.toFixed(2)), Math.abs(change).toFixed(1)
+    ], key);
+    const row = page.split('data-i18n="' + key + '"')[1].split('</tr>')[0];
+    assert.ok(row.includes(change < 0 ? '<td class="loss">−' : '<td class="gain">+'), key);
+    assert.ok(row.includes(Math.abs(change).toFixed(1) + '%</span>'), key);
+    for (const lang of Object.keys(locales)) assert.match(copy(lang, key), label, lang);
+  }
+  for (const lang of Object.keys(locales)) {
+    assert.ok(copy(lang, 'termOutput')?.trim(), lang);
+    assert.ok(copy(lang, 'termRateChange')?.trim(), lang);
+    assert.match(copy(lang, 'termOutputNote'), /UTF-8.*ANSI.*6 MiB.*65[,. ]536.*6.*iTerm2/, lang);
+  }
 });
 
 test('core time and energy readings match each paired CPU sample and the scrolling table', () => {

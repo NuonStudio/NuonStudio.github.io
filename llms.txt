@@ -31,7 +31,7 @@
 ## Native Apps Powered by Nuon
 
 - **nGit**: https://nuonstudio.github.io/ngit/ — Native Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
-- **nTerm**: https://nuonstudio.github.io/nterm/ — Free native terminal with split panes, eight pet cursors, text hairstyles and 11 interface languages. We tested nTerm from its DMG and iTerm2 3.7.11 from its official ZIP on the same Apple M2 Mac. Across six runs per app, nTerm opened in 210 ms and used 0.27% CPU with htop and 11.44% while scrolling the same 5,000-line color log (medians). macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
+- **nTerm**: https://nuonstudio.github.io/nterm/ — Free native terminal with split panes, eight pet cursors, text hairstyles and 11 interface languages. On 2026-12-31 we compared a prerelease build of nTerm v0.1.0 with iTerm2 3.7.11 on the same Apple M2 Mac at 2× scaling and 60 Hz. Across six runs per app after warm-up, nTerm opened in 232 ms and used 0.25% CPU with htop and 11.55% while scrolling a 5,000-line color log (medians). iTerm2 used 7.16% and 32.20% CPU respectively. We retested file sizes and batch output with the nTerm v0.1.0 release build. Compared with iTerm2, nTerm’s median throughput was 807.2% higher for UTF-8 Chinese logs and 327.6% higher for ANSI color logs. macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
 
 ## Links & Contact
 
