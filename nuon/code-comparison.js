@@ -47,8 +47,7 @@
 <span>	<em>pub</em> <em>component</em> <b>Toggle</b>(on: <em>bool</em> = <i>true</i>) {</span>
 <span>		<b>Row</b>(gap: <i>8</i>) {</span>
 <span>			<b>Switch</b>(checked: <em>bind</em>(on))</span>
-<span>			<b>Text</b>(<em>if</em> on { <i class="when-on">"ON"</i> } <em>else</em> { <i class="when-off">"OFF"</i> },</span>
-<span>			     max_bytes: <i>3</i>)</span>
+<span>			<b>Text</b>(<em>if</em> on { <i class="when-on">"ON"</i> } <em>else</em> { <i class="when-off">"OFF"</i> }, max_bytes: <i>3</i>)</span>
 <span>		}</span>
 <span>	}</span>
 <span>}</span></code></pre>

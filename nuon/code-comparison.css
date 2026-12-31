@@ -34,8 +34,15 @@
 .code-pane h3::before { content: ""; width: 9px; height: 9px; background: var(--dim); border-radius: 50%; }
 .nuon-code h3::before { background: var(--link); }
 .code-pane h3 span { color: var(--secondary); margin-left: auto; font-size: 13px; font-weight: 450; letter-spacing: 0; }
-.code-view pre { padding: 18px 12px 18px 0; white-space: normal; counter-reset: line; }
-.code-view pre code { display: block; font-size: clamp(12px, 1.13vw, 14px); line-height: 1.46; tab-size: 4; }
+.code-view pre { container-type: inline-size; padding: 18px 12px 18px 0; white-space: normal; }
+.code-view pre code {
+  display: block;
+  counter-reset: line;
+  font-size: clamp(11px, 2.65cqw, 14px);
+  line-height: 1.46;
+  tab-size: 2;
+  letter-spacing: -.02em;
+}
 .code-view code > span {
   position: relative;
   display: block;
@@ -44,6 +51,8 @@
   padding-left: 10ch;
   text-indent: -4ch;
 }
+.nuon-code pre { overflow-x: auto; }
+.nuon-code code > span { white-space: pre; }
 .code-view code > span::before {
   content: counter(line);
   counter-increment: line;
@@ -80,12 +89,9 @@
 }
 #development .snippet-note { font-size: 13px; color: var(--dim); margin-top: 12px; line-height: 1.75; }
 
-@media (max-width: 1060px) {
-  .code-view pre code { tab-size: 2; }
-}
-@media (max-width: 940px) {
+@media (max-width: 1000px) {
   .code-view pre { padding: 18px 10px; }
-  .code-view pre code { font-size: clamp(11px, 1.43vw, 13px); letter-spacing: -.02em; }
+  .code-view pre code { font-size: clamp(10px, 3cqw, 15px); letter-spacing: -.04em; }
   .code-view code > span { padding-left: 4ch; }
   .code-view code > span::before { display: none; }
 }
@@ -96,7 +102,10 @@
   .code-view { grid-template-columns: 100%; margin-top: 22px; }
   .code-pane + .code-pane { border-left: 0; border-top: 1px solid var(--rule); }
   .code-pane h3 { padding: 14px 16px; font-size: 16px; }
-  .code-view pre code { font-size: clamp(11px, 2.92vw, 15px); line-height: 1.55; }
+  .code-view pre code { line-height: 1.55; }
   .binding-preview { gap: 12px; }
   .binding-preview p { font-size: 13px; }
+}
+@container (max-width: 324px) {
+  .code-view pre code { tab-size: 1; }
 }

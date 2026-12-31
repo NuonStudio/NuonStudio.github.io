@@ -1,6 +1,6 @@
 // Run with node --test _tests/nuon-dev-features.test.cjs from the site root.
 const assert = require('node:assert/strict');
-const {readFileSync} = require('node:fs');
+const {readdirSync, readFileSync} = require('node:fs');
 const path = require('node:path');
 const {test} = require('node:test');
 const {runInNewContext} = require('node:vm');
@@ -96,6 +96,31 @@ test('Nuon developer experience section covers inspector, hot reload, AI/MCP, pr
     assert.ok(dict.ntraceIntro.includes('nTrace'), `${lang}.js ntraceIntro must mention nTrace`);
   }
   assert.ok(homeHtml.includes('id="nterm"'), 'homepage should feature nTerm');
+});
+
+test('Nuon previews ship without WebAssembly, Rust sources or source maps', () => {
+  const files = readdirSync('nuon', {recursive: true});
+  assert.deepEqual(files.filter(file => /\.(wasm|wat|rs|map)(\.(br|gz))?$/i.test(file)), []);
+  for (const file of files.filter(file => /\.(html|m?js|css)$/.test(file))) {
+    const source = readFileSync(path.join('nuon', file), 'utf8');
+    assert.doesNotMatch(source, /\bWebAssembly\b|\.wasm\b|application\/wasm|AGFzbQEAAA|sourceMappingURL\s*=/, file);
+  }
+});
+
+test('the DevTools dial uses the M5 temperature colors in order', () => {
+  const control = readFileSync('nuon/m5stack/control.js', 'utf8');
+  const preview = readFileSync('nuon/profiling-demo.js', 'utf8');
+  const scale = control.match(/<linearGradient id="m5-scale".*?<\/linearGradient>/s)[0];
+  const colors = [...scale.matchAll(/stop-color="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(colors.length, 4);
+  const stops = [...preview.matchAll(/\.addColorStop\([^,]+,\s*['"](#[\da-f]{6})['"]\)/gi)];
+  assert.deepEqual(stops.map(m => m[1]).filter(color => colors.includes(color)), colors);
+});
+
+test('the shared switch example keeps the Text arguments on one line', () => {
+  const comparison = readFileSync('nuon/code-comparison.js', 'utf8');
+  const lines = [...comparison.matchAll(/<span>(.*?)<\/span>/g)].map(m => m[1].replace(/<[^>]+>/g, '').trim());
+  assert.ok(lines.includes('Text(if on { "ON" } else { "OFF" }, max_bytes: 3)'));
 });
 
 test('site root provides factual llms.txt covering Nuon, Nuon MCP, nTrace, nGit and nTerm', () => {

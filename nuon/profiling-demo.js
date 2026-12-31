@@ -23,6 +23,8 @@
   // Crisp logical coordinate space rendered natively at devicePixelRatio (up to 3x).
   const W = 640;
   const H = 416;
+  // The arc spans 1/8 to 7/8 of a turn. The linear fallback uses the M5 SVG offsets.
+  const dialStops = ctx.createConicGradient ? [0.22, 0.40, 0.52, 0.82] : [0, 0.32, 0.68, 1];
 
   // Interactive widgets in logical 640x416 coordinates.
   const NODES = {
@@ -37,6 +39,7 @@
   let showBounds = true;
   let showOverdraw = false;
   let temp = 24.0;
+  let dialTemp = temp;
   let heating = true;
   let switchPos = 1;
   let switchVel = 0;
@@ -193,13 +196,13 @@
 
     const cx = 168;
     const cy = 204;
-    const r = 72;
-    const frac = (temp - 16) / 14;
+    const r = 76;
+    const frac = (dialTemp - 16) / 14;
     const startA = Math.PI * 0.75;
     const sweep = Math.PI * 1.5;
 
     // Dial track
-    ctx.lineWidth = 13;
+    ctx.lineWidth = 16;
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#1e2c44';
     ctx.beginPath();
@@ -207,29 +210,37 @@
     ctx.stroke();
     trackLayer(cx - r - 8, cy - r - 8, (r + 8) * 2, (r + 8) * 2, r);
 
-    // Active arc with rich smooth gradient
-    const arcGrad = ctx.createLinearGradient(cx - r, cy + r, cx + r, cy - r);
-    arcGrad.addColorStop(0, '#38bdf8');
-    arcGrad.addColorStop(0.55, heating ? '#34d399' : '#64748b');
-    arcGrad.addColorStop(1, heating ? '#fbbf24' : '#94a3b8');
+    // Keep the M5 colors fixed to the scale, with the gradient seam in the bottom gap.
+    const arcGrad = ctx.createConicGradient
+      ? ctx.createConicGradient(Math.PI / 2, cx, cy)
+      : ctx.createLinearGradient(cx - r, cy, cx + r, cy - r * 0.32);
+    if (heating) {
+      arcGrad.addColorStop(dialStops[0], '#2199ff');
+      arcGrad.addColorStop(dialStops[1], '#10e1c5');
+      arcGrad.addColorStop(dialStops[2], '#ffc443');
+      arcGrad.addColorStop(dialStops[3], '#ff572b');
+    } else {
+      arcGrad.addColorStop(0.125, '#475569');
+      arcGrad.addColorStop(0.875, '#94a3b8');
+    }
+    const endA = startA + sweep * frac;
     ctx.strokeStyle = arcGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, r, startA, startA + sweep * frac);
+    ctx.arc(cx, cy, r, startA, endA);
     ctx.stroke();
 
     // End cap highlight dot
-    const endA = startA + sweep * frac;
     const endX = cx + Math.cos(endA) * r;
     const endY = cy + Math.sin(endA) * r;
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath();
-    ctx.arc(endX, endY, 4.5, 0, Math.PI * 2);
+    ctx.arc(endX, endY, 4, 0, Math.PI * 2);
     ctx.fill();
 
     // Crisp temperature text
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = '700 36px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '700 32px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillStyle = '#f8fafc';
     ctx.fillText(temp.toFixed(1) + '°C', cx, cy - 2);
     trackLayer(cx - 64, cy - 22, 128, 36, 6);
@@ -349,6 +360,14 @@
 
   function paintFrame(dtSec) {
     let activeAnim = false;
+    // Show the setpoint immediately and ease the dial toward it, even on repeated taps.
+    if (!reducedMotion?.matches && Math.abs(temp - dialTemp) > 0.005) {
+      dialTemp += (temp - dialTemp) * (1 - Math.exp(-22 * dtSec));
+      activeAnim = true;
+    } else {
+      dialTemp = temp;
+    }
+
     const targetSwitch = heating ? 1 : 0;
     if (reducedMotion && reducedMotion.matches) {
       switchPos = targetSwitch;
