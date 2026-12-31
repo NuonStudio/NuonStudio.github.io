@@ -66,7 +66,7 @@
 }
 .switch-title { margin-top: 12px; }
 .binding-preview { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
-.binding-preview p { font-size: 16px; line-height: 1.6; }
+.binding-preview p { font-size: 14px; line-height: 1.55; color: var(--dim); }
 #binding-switch { flex: none; gap: 10px; min-height: 44px; font: 600 16px ui-monospace, monospace; }
 #binding-switch span[aria-hidden] { width: 3ch; text-align: left; }
 #binding-switch i { width: 52px; border-radius: 18px; padding: 3px; background: var(--dim); }
@@ -98,5 +98,5 @@
   .code-pane h3 { padding: 14px 16px; font-size: 16px; }
   .code-view pre code { font-size: clamp(11px, 2.92vw, 15px); line-height: 1.55; }
   .binding-preview { gap: 12px; }
-  .binding-preview p { font-size: 14px; }
+  .binding-preview p { font-size: 13px; }
 }

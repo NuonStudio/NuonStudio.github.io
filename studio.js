@@ -153,6 +153,12 @@ window.addEventListener('languagechange', () => {
 });
 changeLanguage(initialLanguage, localeReady);
 
+const copyright = document.querySelector('footer > span');
+const currentYear = new Date().getFullYear();
+if (copyright && currentYear > 2026) {
+  copyright.textContent = copyright.textContent.replace('2026', '2026–' + currentYear);
+}
+
 const logoLayers = document.querySelector('.hero .art');
 logoLayers?.addEventListener('click', () => {
   logoLayers.setAttribute('aria-pressed', String(logoLayers.getAttribute('aria-pressed') !== 'true'));

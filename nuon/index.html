@@ -22,15 +22,15 @@
   <link rel="icon" href="../assets/nuon-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <script src="../preferences.js?v=67"></script>
+  <script src="../preferences.js?v=69"></script>
   <link rel="stylesheet" href="../studio.css?v=32">
   <link rel="stylesheet" href="./m5stack/benchmark.css?v=10">
   <link rel="stylesheet" href="./engine.css?v=21">
-  <link rel="stylesheet" href="./code-comparison.css?v=1">
+  <link rel="stylesheet" href="./code-comparison.css?v=2">
   <script src="../locales/en.js?v=33" defer></script>
-  <script src="./code-comparison.js?v=1" defer></script>
+  <script src="./code-comparison.js?v=2" defer></script>
   <script src="./m5stack/widget.js?v=3" defer></script>
-  <script src="../studio.js?v=20" defer></script>
+  <script src="../studio.js?v=21" defer></script>
   <script src="./profiling-demo.js?v=4" defer></script>
   <noscript><style>#profiler-lab{display:none}</style></noscript>
   <script src="./thermostat.js?v=3" defer></script>
@@ -113,7 +113,7 @@
           </button>
         </div>
         <h1 data-i18n="nuonHero">Fluid motion.<br><span>Minimal power.</span></h1>
-        <p data-i18n="nuonIntro">Build smooth, responsive interfaces for wearables, medical devices and industrial instruments, even on modest chips. The same engine runs from ESP32 boards to macOS and Linux desktops, with an embedded rendering core built <strong>entirely in Rust with no third-party dependencies.</strong></p>
+        <p data-i18n="nuonIntro">Built for wearables, consumer electronics, medical devices and industrial instruments, and desktops as well. Deliver peak performance and fluid UIs even on modest chips — one engine from ESP32 to macOS and Linux, with a rendering core <strong>built entirely in-house with zero third-party dependencies.</strong></p>
         <div class="actions">
           <div class="licensing">
             <a href="mailto:nuonstudio.dev@gmail.com?subject=Nuon%20Licensing%20and%20Services">
@@ -238,8 +238,8 @@
       </div>
       <div role="tabpanel" id="desktop" aria-labelledby="desktop-tab" tabindex="0" data-demo-css="../ngit/demo.css?v=22" data-demo-js="../ngit/demo.js?v=14" hidden>
         <div class="intro">
-          <h3 data-i18n="desktopTitle">Years of changes.<br>One smooth scroll.</h3>
-          <p data-i18n="desktopIntro">As we scrolled through nGit’s commit history on our test Mac, Nuon took an average of 0.1&nbsp;ms to draw each frame. When we stopped to read a diff, idle CPU usage dropped to zero.</p>
+          <h3 data-i18n="desktopTitle">AI changed a thousand lines.<br>0.1&nbsp;ms per frame at full-screen scroll.</h3>
+          <p data-i18n="desktopIntro">As AI accelerates code changes, your desktop tools shouldn’t slow you down. Take nGit, built on Nuon: during fast full-screen scrolling through commits and diffs on our test Mac, it averaged just 0.1&nbsp;ms per frame — dropping to 0% CPU with minimal RAM the moment you pause to review core code.</p>
           <a class="link" href="../ngit/"><span data-i18n="gitMac">Explore nGit</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
         <figure class="stage compact">
@@ -262,7 +262,7 @@
 
     <section class="wrap" id="development">
       <div class="dev-heading"><span data-i18n="development">Developer experience</span></div>
-      <h2 class="switch-title" data-i18n="switchTitle">One switch. <span>Two ways to build it.</span></h2>
+      <h2 class="switch-title" data-i18n="switchTitle">One switch. <span>LVGL and Nuon.</span></h2>
       <noscript><p>LVGL updates the label in a C++ callback. Nuon binds the switch and its label to the same Rust state.</p></noscript>
 
       <div class="dev-title" id="code-size">
@@ -376,7 +376,7 @@
         </div>
         <p data-i18n="nameIntro">Nu comes from the Greek letter ν. In physics, it stands for the neutrino. In Nuon, it stands for lightness. On means always ready to respond.</p>
         <p data-i18n="nameExperience">From the small screen on your wrist to desktop apps, we’ve built 20 years of rendering experience into Nuon.</p>
-        <p data-i18n="nameApps">We pronounce Nuon <strong>New On</strong>. The name reflects our ambition to usher in a new era of native apps. The lowercase n in nTerm and nRead comes from the word new. We believe the next generation of native apps should respond the instant you act and save power the moment you pause.</p>
+        <p data-i18n="nameApps">We pronounce Nuon <strong>New On</strong>. The name reflects our ambition to usher in a new era of native apps. The lowercase n in nGit, nTerm and nRead comes from the word new. We believe the next generation of native apps should stay fluid in motion and minimal in power.</p>
       </div>
     </section>
 
