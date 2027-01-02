@@ -22,9 +22,9 @@
   <link rel="icon" href="../assets/ngit.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <script src="../preferences.js?v=77"></script>
-  <link rel="stylesheet" href="../studio.css?v=34">
-  <link rel="stylesheet" href="../ngit/demo.css?v=23">
+  <script src="../preferences.js?v=78"></script>
+  <link rel="stylesheet" href="../studio.css?v=35">
+  <link rel="stylesheet" href="../ngit/demo.css?v=24">
   <script src="../locales/en.js?v=33" defer></script>
   <script src="../studio.js?v=22" defer></script>
   <script src="./checkout.js?v=1" defer></script>
@@ -92,12 +92,14 @@
         <p data-i18n="gitIntro">Trace years of changes to your documents, designs and code, down to a single digit.</p>
         <div class="actions">
           <a href="https://github.com/NuonStudio/nGit/releases" class="primary" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="trial">Download and try for free</span><svg aria-hidden="true"><use href="#external"/></svg>
+            <span>GitHub Releases</span><svg aria-hidden="true"><use href="#external"/></svg>
           </a>
           <a href="#install" class="guide-link"><span data-i18n="gitGuide">Installation guide</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
-          <a href="#license"><span data-i18n="lifetimeLicense">Lifetime license</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+          <a href="#license"><span data-i18n="pricing">Pricing and license</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
           <a href="#performance"><span data-i18n="performance">Performance</span><svg aria-hidden="true"><use href="#forward"/></svg></a>
         </div>
+        <small class="git-requirements" data-i18n="gitRequirements">Apple silicon · macOS 12 or later</small>
+        <small class="git-availability" data-i18n="gitAvailability">The public download is not available yet.</small>
       </div>
       <figure class="stage workspace">
         <figcaption><span data-i18n="chooseCommit">Select a commit to see what changed.</span></figcaption>
@@ -126,20 +128,24 @@
       </figure>
     </section>
 
-    <section class="wrap story">
+    <section class="wrap story git-plans" id="download">
       <div class="intro">
         <h2 data-i18n="sshTitle">Same workspace.<br>Different machine.</h2>
         <p data-i18n="sshIntro">Connect to a remote machine over SSH. A lightweight Rust agent runs Git there. Use the same commit graph, diff viewer, editor and terminal without cloning the repository to your Mac.</p>
-      </div>
-      <div class="points" id="download">
         <h3 data-i18n="freeUse">Free to use</h3>
         <p data-i18n="freeIntro">Manage up to three local repositories. Browse history, edit text, resolve conflicts and commit changes without signing in or going online.</p>
+        <p data-i18n="trialNote">Try all features free for 14 days in the app. You need an internet connection to start the trial. You can keep using the free features when it ends.</p>
+        <a class="primary" href="https://github.com/NuonStudio/nGit/releases" target="_blank" rel="noopener noreferrer"><span>GitHub Releases</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="points license-offer">
         <h3 class="unlock-heading" id="license">
           <!-- The purchase button in the desktop app links to this fragment. -->
           <span id="pro" data-i18n="lifetimeLicense">Lifetime license</span>
-          <small data-i18n="payment">Pay once · 3 devices · Free updates for life</small>
         </h3>
+        <p class="license-price"><strong>US$19.99</strong> <span data-i18n="priceOr">or</span> <strong>CN¥99</strong> <small data-i18n="taxIncluded">Tax included</small></p>
+        <p class="license-scope" data-i18n="payment">Pay once · 3 devices · Free updates for life</p>
         <p data-i18n="unlockedIntro">Manage unlimited local repositories and use SSH workspaces, a tabbed terminal and visual rebase. Compare Markdown, images, SVGs and text in office documents.</p>
+        <p class="delivery" data-i18n="keyDelivery">After payment is confirmed, Dodo Payments emails your key. Paste it into Manage license in nGit and activate online. There is no automatic renewal.</p>
         <p class="store-links">
           <!-- Set the verified live product ID to open sales. Clear it to pause sales. -->
           <span data-store="dodo" data-product-id="" hidden>
@@ -158,14 +164,18 @@
           </span>
           <a class="link" href="mailto:nuonstudio.dev@gmail.com?subject=nGit%20License"><span data-i18n="contact">Contact</span><svg aria-hidden="true"><use href="#envelope"/></svg></a>
         </p>
-        <p data-i18n="checkoutHelp" hidden>For WeChat Pay, choose CNY and scan the QR code at checkout. Dodo emails your key after payment. Paste it into Manage license in nGit.</p>
-        <p data-i18n="trialNote">Try all features free for 14 days in the app. You need an internet connection to start the trial. You can keep using the free features when it ends.</p>
+        <p data-i18n="checkoutHelp" hidden>For WeChat Pay, choose CNY and scan the QR code at checkout.</p>
         <details class="license-help">
           <summary data-i18n="licenseHelp">Activation, offline use and switching devices</summary>
           <p data-i18n="licenseOffline">Activate your key online once, then use nGit offline. On an offline Mac, open Manage license, choose Offline activation and copy the machine ID. Obtain a signed certificate for that Mac and import it there.</p>
           <p data-i18n="licenseTransfer">To free a slot, connect your old Mac to the internet and choose Manage license → Deactivate this device. Confirm, then activate the same key on your new Mac. Switching keys or clearing a local certificate won’t free a slot.</p>
+          <p data-i18n="keyHelp">Missing the email? Check your spam folder. If you still need your key or can’t access an old Mac, <a href="mailto:nuonstudio.dev@gmail.com?subject=nGit%20License">contact support</a> with your payment ID. Keep your full key private.</p>
         </details>
-        <a class="primary" href="https://github.com/NuonStudio/nGit/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="download">Download nGit</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="policy-links">
+          <a href="./terms/" data-i18n="terms">Terms of Service</a>
+          <a href="./privacy/" data-i18n="privacy">Privacy Policy</a>
+          <a href="./refunds/" data-i18n="refunds">Refunds and cancellations</a>
+        </div>
       </div>
     </section>
 
@@ -199,6 +209,12 @@
     <a href="./licenses/" data-i18n="licensesHeading">Components and licenses</a>
     <a href="https://github.com/NuonStudio" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     <a href="mailto:nuonstudio.dev@gmail.com">nuonstudio.dev@gmail.com</a>
+    <div class="policy-links">
+      <a href="../ngit/#license" data-i18n="gitPricing">nGit pricing</a>
+      <a href="../ngit/terms/" data-i18n="terms">Terms of Service</a>
+      <a href="../ngit/privacy/" data-i18n="privacy">Privacy Policy</a>
+      <a href="../ngit/refunds/" data-i18n="refunds">Refunds and cancellations</a>
+    </div>
   </footer>
 </body>
 </html>

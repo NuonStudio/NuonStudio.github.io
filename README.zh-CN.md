@@ -20,3 +20,13 @@
 ```sh
 node --test _tests/*.test.cjs
 ```
+
+## Cloudflare Pages
+
+在干净的检出中，使用 Pages 分配的正式主机名，为同一份官网生成直接上传目录。
+
+```sh
+node _scripts/build-pages.mjs nuonstudio.pages.dev
+```
+
+命令会输出新建的本地目录，复制 Git 跟踪的站点资源，并替换页面元数据、站点地图、robots.txt 和 llms.txt 中的官网地址。命令不会部署。上传前请核对目录内容。安装包仍从 GitHub Releases 下载。

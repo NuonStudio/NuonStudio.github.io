@@ -303,8 +303,34 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 
 #download, #license, #pro, #install { scroll-margin-top: 32px; }
 .git-hero .actions { gap: 8px 26px; }
-#download .unlock-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
-#download .unlock-heading small { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--accent); }
+.git-hero .git-requirements, .git-hero .git-availability {
+  display: inline-block; margin-top: 12px; color: var(--dim); font-size: 14px;
+}
+.git-hero .git-availability { margin-inline-start: 8px; }
+.git-plans { grid-template-columns: 42% 51%; }
+.license-offer {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 38px);
+  background: var(--surface-muted);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+.license-offer .unlock-heading { margin-bottom: 6px; font-size: 21px; }
+.license-offer .license-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.license-price strong { font-size: clamp(26px, 2.65vw, 38px); letter-spacing: -.04em; color: var(--text); font-weight: 640; }
+.license-price small { font-size: 14px; }
+.license-price:lang(zh) strong:last-of-type { order: -2; }
+.license-price:lang(zh) span { order: -1; }
+.license-offer .license-scope { margin: 6px 0 16px; color: var(--accent); font-size: 15px; font-weight: 550; }
+.license-offer .delivery { margin-top: 12px; }
+.license-offer .policy-links { border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 20px; color: var(--link); font-size: 14px; }
 #download .store-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 13px; font-size: 15px; }
 .store-links .link { margin-top: 0; min-height: 32px; font-weight: 500; }
 .store-links [data-store]:not([hidden]) { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
@@ -320,11 +346,18 @@ button .stat > span:first-child { width: 4.8em; overflow: hidden; }
 .license-help summary { color: var(--link); cursor: pointer; font-weight: 500; }
 .license-help summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .license-help p { margin-top: 10px; }
+.license-help a { display: inline; color: var(--link); }
 @media (max-width: 900px) {
+  .git-plans { grid-template-columns: 100%; gap: 32px; max-width: 650px; }
   .git-hero .actions { gap: 2px 16px; }
   .git-hero .actions .primary { order: -1; }
   .git-hero .actions::before { content: ""; flex-basis: 100%; }
 }
 @media (max-width: 620px) {
+  .git-hero .git-availability { display: block; margin: 2px 0 0; }
   .git-hero .actions { gap: 4px 14px; }
+}
+@media (max-width: 380px) {
+  .license-offer .license-price { column-gap: 7px; }
+  .license-price strong { font-size: 22px; }
 }

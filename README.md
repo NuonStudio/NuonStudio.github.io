@@ -20,3 +20,13 @@
 ```sh
 node --test _tests/*.test.cjs
 ```
+
+## Cloudflare Pages
+
+To prepare the same site for Direct Upload, run the following from a clean checkout with the production hostname assigned by Pages.
+
+```sh
+node _scripts/build-pages.mjs nuonstudio.pages.dev
+```
+
+The command prints the path to a new local directory. It copies tracked site assets and updates the site URLs in page metadata, the sitemap, robots.txt and llms.txt. It does not deploy. Check the directory before uploading its contents. GitHub Releases remains the download source.

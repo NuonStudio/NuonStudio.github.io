@@ -12,6 +12,9 @@ const pages = {
   'nuon/m5stack/index.html': engine,
   'ngit/index.html': 'ngit.svg',
   'ngit/licenses/index.html': 'ngit.svg',
+  'ngit/terms/index.html': 'ngit.svg',
+  'ngit/privacy/index.html': 'ngit.svg',
+  'ngit/refunds/index.html': 'ngit.svg',
   'nterm/index.html': 'nterm.svg',
   'nterm/licenses/index.html': 'nterm.svg',
 };
