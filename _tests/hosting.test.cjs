@@ -42,6 +42,16 @@ test('GitHub Pages has a redirect for each main page, old bookmark and the 404 f
 });
 
 const built = process.env.GITHUB_PAGES_DIR;
+test('GitHub Pages keeps every linked nTerm CSV available for direct download', () => {
+  const links = [...read('nterm/index.html').matchAll(/href="\.\/([^"/]+\.csv)"\s+download\b/g)];
+  assert.ok(links.length > 0);
+  const config = read('_config.yml').split(/\r?\n/);
+  for (const [, file] of links) {
+    assert.ok(config.includes('  - ' + file), file);
+    if (built) assert.equal(read(join(built, 'nterm', file)), read(join('nterm', file)), file);
+  }
+});
+
 if (built) test('Jekyll output forwards paths, languages and fragments to a fixed origin', () => {
   const routes = new Map([...pages.map(u => [u.pathname, u.pathname]), ...aliases]);
   for (const [path, to] of routes) {
@@ -60,9 +70,7 @@ if (built) test('Jekyll output forwards paths, languages and fragments to a fixe
   for (const path of ['/new/page/?lang=zh#details', '//other.example/?next=https://other.example/']) {
     check(fallback, new URL('https://nuonstudio.github.io' + path), main + path);
   }
-  for (const name of ['nterm/measurements.csv', 'nterm/sizes.csv', 'robots.txt']) {
-    assert.equal(read(join(built, name)), read(name));
-  }
+  assert.equal(read(join(built, 'robots.txt')), read('robots.txt'));
 
   function check(html, location, expected) {
     const targets = [];
