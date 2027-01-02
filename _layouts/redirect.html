@@ -1,0 +1,33 @@
+{% assign path = page.url | replace_first: '/gitui/', '/ngit/' -%}
+{% if page.url == '/nterm/download/' -%}
+  {% assign path = '/nterm/' -%}
+  {% assign fragment = '#download' -%}
+{% elsif page.url == '/404.html' -%}
+  {% assign path = '/' -%}
+{% endif -%}
+{% assign target = 'https://nuonstudio.pages.dev' | append: path -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NuonStudio has moved</title>
+  {% if page.url == '/404.html' -%}
+  <meta name="robots" content="noindex">
+  {% else -%}
+  <link rel="canonical" href="{{ target }}">
+  {% endif -%}
+  <script>
+    const target = new URL('{{ target }}');
+    {% if page.url == '/404.html' -%}
+    target.pathname = location.pathname;
+    {% endif -%}
+    target.search = location.search;
+    target.hash = location.hash || '{{ fragment }}';
+    location.replace(target.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ target }}{{ fragment }}"></noscript>
+</head>
+<body>
+  <a href="{{ target }}{{ fragment }}">Continue to NuonStudio</a>
+</body>
+</html>

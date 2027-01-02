@@ -152,7 +152,7 @@ test('site root provides factual llms.txt covering Nuon, Nuon MCP, nTrace, nGit 
     'nTerm',
     '6.96×',
     '0.1 ms',
-    'nuonstudio.github.io',
+    'nuonstudio.pages.dev',
   ]) {
     assert.ok(llms.includes(required), `llms.txt missing "${required}"`);
   }

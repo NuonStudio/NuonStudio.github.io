@@ -1,0 +1,21 @@
+# GitHub Pages only. The Cloudflare upload uses _scripts/build-pages.mjs.
+plugins:
+  - jekyll-redirect-from
+redirect_from:
+  json: false
+
+# Keep the redirect layout and old direct links to public data and share images.
+exclude: ["*"]
+include:
+  - legacy.html
+  - redirect.html
+  - robots.txt
+  - sitemap.xml
+  - llms.txt
+  - nterm
+  - measurements.csv
+  - sizes.csv
+  - terminal.js
+  - assets
+  - og-studio.png
+  - apple-touch-icon.png

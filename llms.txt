@@ -4,14 +4,14 @@
 
 ## Nuon Engine
 
-- URL: https://nuonstudio.github.io/nuon/
+- URL: https://nuonstudio.pages.dev/nuon/
 - Core: Embedded rendering core and compile-time UI macro written in pure Rust with zero third-party dependencies and **0 B** runtime heap allocations.
 - Rendering: Nuon supports CPU rendering and desktop GPU acceleration. The same engine runs on ESP32, macOS and Linux.
 - Power & Efficiency: Event-driven rendering that pauses at **0 Hz** when the interface is still.
 
 ### Verified Benchmarks
 
-- **M5StickC Plus2 (ESP32-PICO-V3-02, 240×135 ST7789V2 over 80 MHz SPI) — Nuon vs LVGL 9.6.1** (https://nuonstudio.github.io/nuon/m5stack/):
+- **M5StickC Plus2 (ESP32-PICO-V3-02, 240×135 ST7789V2 over 80 MHz SPI) — Nuon vs LVGL 9.6.1** (https://nuonstudio.pages.dev/nuon/m5stack/):
   - Up to **6.96×** rendering speed: stereo meters + heatmap took **1.10–1.17 ms/frame** on Nuon vs **7.81–8.06 ms/frame** on LVGL (85.7% less time).
   - First frame ready **52.8 ms** sooner.
   - Scrolling 1,000 rows: **~7.7 ms/frame** on Nuon vs **21.7 ms/frame** on LVGL (one refresh interval at 60 Hz is 16.7 ms).
@@ -30,18 +30,18 @@
 
 ## Native Apps Powered by Nuon
 
-- **nGit**: https://nuonstudio.github.io/ngit/ — Native Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
-- **nTerm**: https://nuonstudio.github.io/nterm/ — Free native terminal with split panes, eight pet cursors, text hairstyles and 11 interface languages. On 2026-12-31 we compared a prerelease build of nTerm v0.1.0 with iTerm2 3.7.11 on the same Apple M2 Mac at 2× scaling and 60 Hz. Across six runs per app after warm-up, nTerm opened in 232 ms and used 0.25% CPU with htop and 11.55% while scrolling a 5,000-line color log (medians). iTerm2 used 7.16% and 32.20% CPU respectively. We retested file sizes and batch output with the nTerm v0.1.0 release build. Compared with iTerm2, nTerm’s median throughput was 807.2% higher for UTF-8 Chinese logs and 327.6% higher for ANSI color logs. macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
+- **nGit**: https://nuonstudio.pages.dev/ngit/ — Native Git client with SSH remote workspaces, a tabbed terminal, visual rebase and diffs for Markdown, images, SVGs and text in office documents. Free for up to 3 local repositories.
+- **nTerm**: https://nuonstudio.pages.dev/nterm/ — Free native terminal with split panes, eight pet cursors, text hairstyles and 11 interface languages. On 2026-12-31 we compared a prerelease build of nTerm v0.1.0 with iTerm2 3.7.11 on the same Apple M2 Mac at 2× scaling and 60 Hz. Across six runs per app after warm-up, nTerm opened in 232 ms and used 0.25% CPU with htop and 11.55% while scrolling a 5,000-line color log (medians). iTerm2 used 7.16% and 32.20% CPU respectively. We retested file sizes and batch output with the nTerm v0.1.0 release build. Compared with iTerm2, nTerm’s median throughput was 807.2% higher for UTF-8 Chinese logs and 327.6% higher for ANSI color logs. macOS assigned cores dynamically. The results apply to this setup. The product page includes per-run measurements, CPU time by core type and estimated process energy.
 
 ## Links & Contact
 
-- Homepage: https://nuonstudio.github.io/
-- Nuon Engine: https://nuonstudio.github.io/nuon/
-- M5Stack Benchmark Report: https://nuonstudio.github.io/nuon/m5stack/
-- nGit: https://nuonstudio.github.io/ngit/ (Releases: https://github.com/NuonStudio/nGit/releases · Licenses: https://nuonstudio.github.io/ngit/licenses/)
-- nGit pricing and delivery: https://nuonstudio.github.io/ngit/#license — One-time license for up to 3 devices with lifetime updates. Dodo Payments delivers the key by email after payment.
-- nGit policies: https://nuonstudio.github.io/ngit/terms/ · https://nuonstudio.github.io/ngit/privacy/ · https://nuonstudio.github.io/ngit/refunds/
-- nTerm: https://nuonstudio.github.io/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.github.io/nterm/licenses/)
-- Support Development: https://nuonstudio.github.io/support/
+- Homepage: https://nuonstudio.pages.dev/
+- Nuon Engine: https://nuonstudio.pages.dev/nuon/
+- M5Stack Benchmark Report: https://nuonstudio.pages.dev/nuon/m5stack/
+- nGit: https://nuonstudio.pages.dev/ngit/ (Releases: https://github.com/NuonStudio/nGit/releases · Licenses: https://nuonstudio.pages.dev/ngit/licenses/)
+- nGit pricing and delivery: https://nuonstudio.pages.dev/ngit/#license — One-time license for up to 3 devices with lifetime updates. Dodo Payments delivers the key by email after payment.
+- nGit policies: https://nuonstudio.pages.dev/ngit/terms/ · https://nuonstudio.pages.dev/ngit/privacy/ · https://nuonstudio.pages.dev/ngit/refunds/
+- nTerm: https://nuonstudio.pages.dev/nterm/ (Releases: https://github.com/NuonStudio/nTerm/releases · Licenses: https://nuonstudio.pages.dev/nterm/licenses/)
+- Support Development: https://nuonstudio.pages.dev/support/
 - GitHub: https://github.com/NuonStudio
 - Commercial Licensing & Technical Services: mailto:nuonstudio.dev@gmail.com

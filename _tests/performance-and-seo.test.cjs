@@ -71,7 +71,7 @@ test('all main pages provide OG image, touch icon, skip link, and valid JSON-LD 
   const sitemap = readFileSync('sitemap.xml', 'utf8');
   for (const file of pages) {
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /property="og:image" content="https:\/\/nuonstudio\.github\.io\/assets\/og-studio\.png"/, file);
+    assert.match(html, /property="og:image" content="https:\/\/nuonstudio\.pages\.dev\/assets\/og-studio\.png"/, file);
     assert.match(html, /name="twitter:card" content="summary_large_image"/, file);
     assert.match(html, /rel="apple-touch-icon"/, file);
     assert.match(html, /name="theme-color"/, file);

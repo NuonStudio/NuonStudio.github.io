@@ -13,7 +13,7 @@ test('the home footer and nTerm download area share the same support page', () =
     const link = [...section.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
       .find(([, , content]) => content.includes('data-i18n="supportDevelopment"'));
     assert.ok(link, base);
-    const target = new URL(link[1], 'https://nuonstudio.github.io' + base);
+    const target = new URL(link[1], 'https://nuonstudio.pages.dev' + base);
     assert.equal(target.pathname, '/support/');
     assert.ok(page.includes('rel="canonical" href="' + target.href + '"'));
   }

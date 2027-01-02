@@ -31,7 +31,7 @@ test('the public catalog includes only the four featured projects and their own 
 test('both nTerm pages point to the localized catalog and share the nGit reader', () => {
   assert.match(read('nterm/index.html'), /href="\.\/licenses\/"/);
   assert.match(read('nterm/download/index.html'), /href="\.\.\/licenses\/"/);
-  assert.ok(page.includes('https://nuonstudio.github.io/nterm/licenses/'));
+  assert.ok(page.includes('https://nuonstudio.pages.dev/nterm/licenses/'));
   assert.match(page, /assets\/licenses\.js[^>]+data-product="nterm"/);
   assert.match(read('ngit/licenses/index.html'), /assets\/licenses\.js/);
   const locales = {};

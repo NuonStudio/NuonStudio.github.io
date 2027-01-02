@@ -4,9 +4,10 @@ import {copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, writeFile
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 
-const host = process.argv[2];
+const primary = 'nuonstudio.pages.dev';
+const host = process.argv[2] ?? primary;
 if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.pages\.dev$/.test(host)) {
-  throw new Error('Supply the production hostname, e.g. nuonstudio.pages.dev');
+  throw new Error('Supply a valid project hostname, e.g. ' + primary);
 }
 const root = join(import.meta.dirname, '..');
 const output = mkdtempSync(join(tmpdir(), 'nuonstudio-pages-'));
@@ -21,9 +22,9 @@ for (const path of files) {
   if (!lstatSync(source).isFile()) throw new Error('Expected a regular file at ' + path);
   const target = join(output, path);
   mkdirSync(dirname(target), {recursive: true});
-  if (/\.(html|txt|xml)$/.test(path)) {
+  if (host !== primary && /\.(html|txt|xml)$/.test(path)) {
     const text = readFileSync(source, 'utf8');
-    writeFileSync(target, text.replaceAll('https://nuonstudio.github.io/', 'https://' + host + '/'));
+    writeFileSync(target, text.replaceAll('https://' + primary + '/', 'https://' + host + '/'));
   } else {
     copyFileSync(source, target);
   }
